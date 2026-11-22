@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manual de Tarot · DEVA ARCHIVE</title>
+<meta name="description" content="Manual de tarot: dicionário das 78 cartas, tiragens, baralhos, Cabala, astrologia, sorteador, diário e quiz.">
+<meta name="theme-color" content="#050811">
+<link rel="icon" href="assets/deva/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eff8;--surface:#fff;--ink:#1d1833;--mute:#5d5675;--line:#d9d2e6;--gold:#8a6a1c;--rose:#a63a56;--night:#1d1833;--on-night:#f3eff8;--chip:#e7e0f2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+header{background:var(--night);color:var(--on-night);padding:34px 20px 22px;text-align:center}
+header h1{font-weight:700}
+header p{margin:0 auto;max-width:560px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--night);display:flex;gap:2px;overflow-x:auto;padding:6px 8px;border-bottom:1px solid var(--deva-border-gold)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--deva-bg-surface)}
+nav button{flex:none;background:none;border:0;padding:8px 14px;border-radius:20px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--chip);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}nav button{min-height:44px}
+nav button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 40px}
+section{display:none}section.on{display:block}
+h2{font-size:2rem;color:var(--rose)}h3{font-size:1.4rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.muted{color:var(--mute)}
+.chip{display:inline-block;background:var(--chip);border-radius:14px;padding:1px 10px;font-size:.88rem;margin:0 4px 4px 0}
+input,select{width:100%;padding:11px 14px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.row>*{flex:1 1 180px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:0 0 8px}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary .n{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:1.3rem;min-width:2.2ch}
+details>div{padding:0 16px 14px}
+.up{color:var(--gold);font-weight:700}.rv{color:var(--rose);font-weight:700}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--gold);font-weight:700}
+.spread{display:grid;gap:6px;justify-content:center;margin:12px 0}
+.pos{background:var(--chip);border:1px dashed var(--gold);border-radius:8px;padding:8px;text-align:center;font-size:.85rem;min-width:84px}
+.pos b{display:block;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:1.3rem}
+.tl{border-left:2px solid var(--gold);padding-left:16px;margin-left:6px}.tl h3{margin:14px 0 2px}
+ol.steps li{margin-bottom:8px}
+.btn{background:var(--night);color:var(--on-night);border:1px solid var(--gold);border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer;margin:4px 6px 4px 0}.btn.ghost{background:var(--chip);color:var(--ink);border-color:var(--line)}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px;font:inherit;min-height:44px}.opt.ok{border-color:#2e8b57;background:rgba(46,139,87,.2)}.opt.no{border-color:var(--rose);background:rgba(166,58,86,.2)}
+textarea{width:100%;padding:11px 14px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-bottom:10px}.pw{white-space:pre-wrap}
+svg.viz{display:block;width:100%;max-width:440px;margin:0 auto;font-family:"Alegreya Sans",sans-serif}svg.viz text{fill:var(--ink);pointer-events:none}svg.viz [data-s],svg.viz [data-p],svg.viz [data-g]{cursor:pointer}
+.te{stroke:var(--mute);stroke-width:1;opacity:.55}.tn{fill:var(--surface);stroke:var(--gold);stroke-width:1.5}.tp{fill:var(--chip);stroke:var(--gold);stroke-width:1}
+.wf{fill:rgba(214,84,66,.3)}.wt{fill:rgba(160,125,50,.3)}.wa{fill:rgba(60,150,150,.28)}.ww{fill:rgba(70,100,200,.28)}.wf,.wt,.wa,.ww{stroke:var(--line);stroke-width:1}
+svg.viz .on>circle,svg.viz path.on{stroke:var(--rose);stroke-width:3}
+/* DEVA, Manual de Marca v1.3: tokens oficiais; espaçamento/raio/movimento são derivados */
+:root{color-scheme:dark;--deva-bg-canvas:#050811;--deva-bg-surface:#0B111E;--deva-bg-elevated:#0F172A;--deva-border-subtle:#1E293B;--deva-border-line:rgba(141,169,196,.2);--deva-border-gold:rgba(223,177,91,.35);--deva-border-control:#5B7490;--deva-gold-primary:#DFB15B;--deva-gold-hover:#E2B857;--deva-blue-celestial:#8DA9C4;--deva-white-parchment:#E2E8F0;--deva-text-muted:#94A3B8;--deva-silver:#CBD5E1;--deva-success:#7FC4A0;--deva-warning:#E9A64A;--deva-error:#E8837C;--deva-font-serif:'Cinzel','Cormorant Garamond',Georgia,serif;--deva-font-mono:'JetBrains Mono','Fira Code','Courier New',monospace;--deva-font-sans:'Inter','Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--deva-glow-gold:0 0 15px rgba(223,177,91,.15);--deva-glow-blue:0 0 12px rgba(141,169,196,.12);--deva-focus-ring:0 0 0 2px #050811,0 0 0 4px #DFB15B;--deva-radius-sm:2px;--deva-radius:4px;--deva-dur-fast:200ms;--deva-ease:cubic-bezier(.4,0,.2,1);
+--bg:var(--deva-bg-canvas);--surface:var(--deva-bg-surface);--chip:var(--deva-bg-elevated);--ink:var(--deva-white-parchment);--mute:var(--deva-text-muted);--line:var(--deva-border-subtle);--gold:var(--deva-gold-primary);--rose:var(--deva-blue-celestial);--night:var(--deva-bg-surface);--on-night:var(--deva-white-parchment)}
+body{font-family:var(--deva-font-sans);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:var(--deva-font-serif);text-transform:uppercase}
+h2{color:var(--deva-gold-primary);letter-spacing:.15em;font-size:1.5rem;border-bottom:1px solid var(--deva-border-gold);padding-bottom:6px}
+h3{font-family:var(--deva-font-mono);color:var(--deva-blue-celestial);letter-spacing:.12em;font-size:.875rem;font-weight:500}
+.card h3,details h3{font-family:var(--deva-font-serif);color:var(--deva-gold-primary);letter-spacing:.1em;text-transform:none;font-size:1.05rem;font-weight:600}
+header{background:var(--deva-bg-canvas);color:var(--deva-white-parchment);border-bottom:1px solid var(--deva-border-gold)}
+header h1{font-size:clamp(1.25rem,5.2vw,2.3rem);letter-spacing:.2em;color:var(--deva-gold-primary);margin:.4em 0}
+header p{color:var(--deva-silver)}.hd-label{font-family:var(--deva-font-mono);font-size:.75rem;letter-spacing:.25em;color:var(--deva-blue-celestial);margin-top:8px}
+.astronomical-divider{text-align:center;color:var(--deva-blue-celestial);font-family:var(--deva-font-mono);letter-spacing:.3em;margin:12px 0;font-size:.8rem}
+.tag{font-family:var(--deva-font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:2px;background:var(--deva-bg-elevated);border:1px solid var(--deva-success);color:var(--deva-success);display:inline-flex;align-items:center;gap:6px;margin-top:10px}.tag i{width:5px;height:5px;border-radius:50%;background:var(--deva-success)}
+nav{border-top:1px solid var(--deva-border-gold)}
+nav button{font:500 12px/1 var(--deva-font-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--deva-blue-celestial);border-radius:2px}
+nav button[aria-current="true"]{background:transparent;color:var(--deva-gold-primary);box-shadow:inset 0 -2px 0 var(--deva-gold-primary)}
+.card,details{background:var(--deva-bg-surface);border:1px solid rgba(223,177,91,.2);border-radius:var(--deva-radius);box-shadow:var(--deva-glow-blue);transition:all var(--deva-dur-fast) var(--deva-ease)}
+.card:hover,details:hover{border-color:var(--deva-gold-primary);box-shadow:var(--deva-glow-gold)}
+summary .n{font-family:var(--deva-font-serif);color:var(--deva-gold-primary)}
+.chip{font-family:var(--deva-font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;background:var(--deva-bg-elevated);border:1px solid var(--deva-border-line);color:var(--deva-blue-celestial);border-radius:2px;padding:4px 8px}
+.up{color:var(--deva-gold-primary)}.rv{color:var(--deva-blue-celestial)}
+th{font-family:var(--deva-font-mono);color:var(--deva-blue-celestial);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;background:var(--deva-bg-canvas);border-bottom:1px solid var(--deva-border-gold)}td{border-bottom:1px solid var(--deva-border-subtle)}tr:hover td{background:var(--deva-bg-elevated)}
+input,select,textarea{font-family:var(--deva-font-sans);min-height:44px;background:var(--deva-bg-elevated);border:1px solid var(--deva-border-control);border-radius:2px;color:var(--deva-white-parchment)}input::placeholder,textarea::placeholder{color:var(--deva-text-muted)}input:hover,select:hover,textarea:hover{border-color:var(--deva-blue-celestial)}
+.btn{font:700 .8rem/1 var(--deva-font-serif);text-transform:uppercase;letter-spacing:.15em;color:var(--deva-bg-canvas);background:var(--deva-gold-primary);border:1px solid var(--deva-gold-primary);border-radius:2px;min-height:44px;padding:.75rem 1.2rem;transition:all var(--deva-dur-fast) var(--deva-ease)}
+.btn:hover{background:var(--deva-gold-hover);border-color:var(--deva-gold-hover);box-shadow:var(--deva-glow-gold)}
+.btn.ghost{background:transparent;color:var(--deva-gold-primary);border-color:var(--deva-gold-primary)}.btn.ghost:hover{background:var(--deva-gold-primary);color:var(--deva-bg-canvas)}
+.opt{border-radius:2px;background:var(--deva-bg-elevated);border-color:var(--deva-border-control)}.opt:hover:not(:disabled){border-color:var(--deva-blue-celestial)}.opt.ok{border-color:var(--deva-success);background:rgba(127,196,160,.14)}.opt.no{border-color:var(--deva-error);background:rgba(232,131,124,.14)}
+.pos{border-radius:2px;border:1px dashed var(--deva-border-gold);background:var(--deva-bg-elevated)}.pos b{font-family:var(--deva-font-serif);color:var(--deva-gold-primary)}
+.tl{border-left:1px solid var(--deva-border-gold)}
+.wf{fill:rgba(223,177,91,.25)}.wt{fill:rgba(203,213,225,.14)}.wa{fill:rgba(141,169,196,.26)}.ww{fill:rgba(91,116,144,.38)}
+svg.viz,svg.viz text{font-family:var(--deva-font-sans)}.tn{stroke:var(--deva-gold-primary)}.te{stroke:var(--deva-blue-celestial)}.tp{stroke:var(--deva-border-gold)}
+nav button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:none;box-shadow:var(--deva-focus-ring)}
+.deva-footer{max-width:860px;margin:0 auto;padding:1rem 16px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px dashed rgba(141,169,196,.25);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--deva-font-mono);font-size:.75rem;color:var(--deva-blue-celestial);text-transform:uppercase;letter-spacing:.1em}
+.cf{fill:var(--deva-bg-elevated);stroke:var(--deva-gold-primary);stroke-width:1.2}.cl{fill:none;stroke:var(--deva-border-gold)}.cg{fill:var(--deva-gold-primary)}.cb{fill:var(--deva-blue-celestial)}.cw{fill:var(--deva-white-parchment)}.rg{fill:none;stroke:var(--deva-blue-celestial);stroke-width:.8}.rd{fill:none;stroke:var(--deva-gold-primary);stroke-width:1;stroke-dasharray:.6 3;stroke-linecap:round}
+.s0,.s1,.s2,.s3{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.s0{stroke:var(--deva-gold-primary)}.s1{stroke:var(--deva-blue-celestial)}.s2{stroke:var(--deva-silver)}.s3{stroke:var(--deva-text-muted)}.s0 path,.s1 path,.s2 path,.s3 path{vector-effect:non-scaling-stroke}
+.cimg{float:right;margin:0 0 8px 12px}.cimg svg{width:96px;height:152px;display:block}.cimg text{font-family:var(--deva-font-serif)}.cimg .hb,.cimg .sy{font-family:var(--deva-font-sans)}details>div::after{content:"";display:block;clear:both}
+.sc{fill:var(--deva-bg-elevated);stroke:var(--deva-gold-primary);stroke-width:1.2}.sn{fill:var(--deva-gold-primary);font:700 18px var(--deva-font-serif)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important;scroll-behavior:auto!important}}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--deva-blue-celestial);cursor:pointer}
+svg.viz g:focus-visible{outline:none}svg.viz g:focus-visible>circle,svg.viz g:focus-visible>path{stroke:var(--deva-gold-primary);stroke-width:3}
+</style>
+</head>
+<body>
+<header>
+<svg width="64" height="64" viewBox="0 0 200 200" role="img" aria-label="Sigilo DEVA"><circle cx="100" cy="100" r="92" fill="none" stroke="#DFB15B" stroke-width="1.4"/><circle cx="100" cy="100" r="88" fill="none" stroke="#DFB15B" stroke-width="1.2" stroke-dasharray="0.6 2.6" stroke-linecap="round"/><circle cx="100" cy="100" r="68" fill="none" stroke="#DFB15B" stroke-width="1.3"/><circle cx="100" cy="100" r="45" fill="none" stroke="#DFB15B" stroke-width="0.6" stroke-dasharray="0.6 2.4" stroke-linecap="round" opacity="0.7"/><g fill="none" stroke="#8DA9C4" stroke-linecap="round"><path d="M133.81 27.49 A80 80 0 0 1 133.81 172.51 M66.19 172.51 A80 80 0 0 1 66.19 27.49" stroke-width="1.2"/><path d="M131.9 31 A76 76 0 0 1 131.9 169 M68.1 169 A76 76 0 0 1 68.1 31" stroke-width="0.8" stroke-dasharray="0.6 2.2"/></g><g transform="rotate(-35 100 100)"><ellipse cx="100" cy="100" rx="62" ry="17" fill="none" stroke="#8DA9C4" stroke-width="1.6"/><circle cx="162" cy="100" r="3.2" fill="#8DA9C4"/><circle cx="38" cy="100" r="3.2" fill="#8DA9C4"/></g><circle cx="71" cy="53" r="2.6" fill="#8DA9C4"/><polygon fill="#DFB15B" points="100,38 103.83,90.76 126.87,73.13 109.24,96.17 162,100 109.24,103.83 126.87,126.87 103.83,109.24 100,162 96.17,109.24 73.13,126.87 90.76,103.83 38,100 90.76,96.17 73.13,73.13 96.17,90.76"/><g fill="#B88A3E"><polygon points="100,38 103.83,90.76 100,100"/><polygon points="162,100 109.24,103.83 100,100"/><polygon points="100,162 96.17,109.24 100,100"/><polygon points="38,100 90.76,96.17 100,100"/></g></svg>
+<div class="hd-label">DEVA ARCHIVE</div>
+<h1>Manual de Tarot</h1>
+<p>Cartografia simbólica do tarot: do Marselha ao Wild Unknown.</p>
+<div class="astronomical-divider" aria-hidden="true">✦ . * . ⟡ . * . ✦</div>
+<span class="tag"><i></i>STATUS: ATIVO</span>
+</header>
+<nav id="nav" aria-label="Seções"></nav>
+<main>
+
+<section id="comecar">
+<h2>Por onde começar</h2>
+<div class="card"><p>O tarot tem <b>78 cartas</b>: 22 <b>Arcanos Maiores</b> (grandes temas e lições de vida) e 56 <b>Arcanos Menores</b> (o dia a dia), divididos em quatro naipes de 14 cartas. Ele funciona melhor como espelho para refletir sobre uma situação do que como previsão fixa.</p></div>
+<h3>Passo a passo de uma leitura</h3>
+<ol class="steps card">
+<li><b>Formule a pergunta.</b> Prefira “O que preciso entender sobre…?” a perguntas de sim ou não.</li>
+<li><b>Embaralhe</b> pensando na pergunta e corte o baralho como preferir.</li>
+<li><b>Escolha uma tiragem</b> (aba Leituras) e distribua as cartas.</li>
+<li><b>Olhe a imagem primeiro:</b> cores, olhares, gestos, direção. Só depois consulte o significado.</li>
+<li><b>Leia o conjunto:</b> proporção de Maiores (peso), naipe dominante, números repetidos.</li>
+<li><b>Conte a história</b> ligando as cartas em uma frase e termine com um conselho prático.</li>
+</ol>
+<h3>Dicas de iniciante</h3>
+<div class="grid">
+<div class="card"><b>Comece com 1 carta por dia.</b> Anote a carta, o que sentiu e o que aconteceu. Em um mês você terá vocabulário próprio.</div>
+<div class="card"><b>Não decore tudo.</b> Aprenda a lógica: naipe (área da vida) + número (estágio) = significado.</div>
+<div class="card"><b>Cartas invertidas são opcionais.</b> Podem indicar bloqueio, excesso, falta ou energia interna. Muitos leitores não as usam.</div>
+<div class="card"><b>Cartas “difíceis” raramente são literais.</b> A Morte fala de transformação, a Torre de ruptura necessária, o Diabo de apegos.</div>
+</div>
+<p class="muted">Aviso: o tarot é uma ferramenta de reflexão e não substitui orientação médica, jurídica, financeira ou psicológica.</p>
+</section>
+
+<section id="manual">
+<h2>Manual de leitura</h2>
+<p class="muted">Do olhar à interpretação: como transformar cartas soltas em uma leitura útil.</p>
+<details open><summary>1. Formular boas perguntas</summary><div>
+<p>A pergunta define a qualidade da leitura. Boas perguntas são abertas, no presente e sobre o que você pode influenciar.</p>
+<p><b>Prefira:</b> “O que preciso entender sobre este conflito?”, “Como posso me preparar para essa mudança?”, “O que está me bloqueando neste projeto?”</p>
+<p><b>Evite:</b> “Ele vai voltar?”, “Vou ficar rico?”, “O que o outro está pensando?”. São perguntas de sim ou não, ou sobre a vida de terceiros, e levam a respostas vagas.</p>
+<p>Troque “vai acontecer?” por “o que posso fazer para que aconteça, ou como lidar se não acontecer?”</p></div></details>
+<details><summary>2. Ler a imagem antes do significado</summary><div>
+<p>Antes de consultar o livro, olhe a carta por alguns segundos e responda:</p>
+<ul><li><b>O que está acontecendo?</b> Quem faz o quê?</li><li><b>Para onde as figuras olham?</b> O olhar indica o foco ou a direção da energia.</li><li><b>Que clima as cores passam?</b> Calor, frio, abertura, tensão.</li><li><b>O que você sente?</b> A primeira sensação costuma ser informação.</li></ul>
+<p>Só depois compare com o significado tradicional. Em baralhos sem cenas (como o Marselha), olhe as posições, as cores e os números.</p></div></details>
+<details><summary>3. Cartas vizinhas e combinações</summary><div>
+<p>Uma carta muda de sentido conforme as que estão ao lado. Leia em pares ou trios, como uma frase: sujeito, verbo e complemento.</p>
+<p><b>Elementos que se reforçam (tradição Golden Dawn):</b> Fogo e Ar (Paus e Espadas) se alimentam; Água e Terra (Copas e Ouros) se sustentam.</p>
+<p><b>Elementos que se desafiam:</b> Fogo e Água (Paus e Copas) e Ar e Terra (Espadas e Ouros) trazem tensão. Isso não é “ruim”: mostra onde há trabalho a fazer.</p>
+<p><b>Exemplo:</b> Torre ao lado de 5 de Espadas indica ruptura por um conflito aberto. A Torre ao lado de A Estrela mostra que, depois da queda, a esperança volta.</p>
+<p><b>Para o conjunto:</b> muitos Maiores sugerem um tema maior que o dia a dia; muitos de um mesmo naipe mostram a área da vida em foco; números repetidos reforçam o tema do número.</p></div></details>
+<details><summary>4. Cartas invertidas</summary><div>
+<p>Invertida não significa “ruim”. Há várias maneiras de ler, e você pode escolher uma e manter nela:</p>
+<ul><li><b>Bloqueio:</b> a energia da carta está presa ou atrasada.</li><li><b>Interior:</b> o tema acontece dentro de você, e não no mundo.</li><li><b>Excesso ou falta:</b> a qualidade da carta está demais ou de menos.</li><li><b>Oposto:</b> o contrário do significado (menos recomendado, pode simplificar).</li></ul>
+<p>Quem não gosta de invertidas pode simplesmente não usá-las: o tarot funciona igual.</p></div></details>
+<details><summary>5. Sim ou não</summary><div>
+<p>O tarot não foi feito para respostas binárias, mas se quiser usar, há um método simples: tire três cartas e conte tendências.</p>
+<p><b>Mais favoráveis:</b> Sol, Estrela, Mundo, Imperatriz, Áses, 3 e 6 de Copas e 10 de Ouros. <b>Mais desafiadoras:</b> Torre, 5 de Espadas, 3 de Espadas, 10 de Espadas. Outras dependem do contexto.</p>
+<p>Duas ou mais favoráveis tendem ao sim; duas ou mais desafiadoras tendem ao não; mistas indicam “depende”. Use como convite para investigar, e não como veredito.</p></div></details>
+<details><summary>6. Contar a história</summary><div>
+<p>Depois de ler cada carta, junte tudo em uma frase. Uma fórmula útil é: <i>situação + desafio + conselho</i>.</p>
+<p><b>Exemplo (Situação, Desafio, Conselho):</b> 3 de Copas, 5 de Espadas e A Temperança.</p>
+<p>“Houve alegria e vínculo entre vocês, mas uma briga deixou marcas. O caminho é ir com paciência e equilíbrio, sem forçar uma solução rápida.”</p>
+<p>Termine sempre com um passo prático que a pessoa possa dar nos próximos dias.</p></div></details>
+<details><summary>7. Erros comuns</summary><div>
+<ul><li>Decorar significados em vez de entender a lógica de naipe e número.</li><li>Ler carta por carta, sem ligar as que estão ao lado.</li><li>Repetir a mesma pergunta até aparecer a resposta desejada.</li><li>Ler literalmente as cartas difíceis (Morte, Torre, Diabo).</li><li>Prever fatos fechados em vez de mostrar tendências e escolhas.</li><li>Ignorar o corpo e a intuição: se algo não fez sentido, anote.</li></ul></div></details>
+<details><summary>8. Cuidados e ética</summary><div>
+<p>Ao ler para outras pessoas, peça licença, seja claro de que é uma ferramenta de reflexão e valorize a autonomia de quem pergunta. Não faça diagnósticos médicos, não aponte morte ou doença como certeza e não indique decisões financeiras ou jurídicas. Ao ler sobre terceiros, foque no que a pessoa pode fazer. Se a pessoa estiver em sofrimento intenso, o melhor conselho do tarot é procurar apoio profissional ou de pessoas próximas.</p></div></details>
+<details><summary>9. Plano de prática de 4 semanas</summary><div>
+<p><b>Semana 1:</b> uma carta por dia, anotando imagem, sensação e o que aconteceu. <b>Semana 2:</b> tiragens de três cartas (situação, desafio, conselho). <b>Semana 3:</b> leia pares de cartas e pratique as combinações de naipes. <b>Semana 4:</b> faça uma Cruz Celta e compare com o que aconteceu nas semanas anteriores. Registre tudo no Diário e use o Quiz para fixar.</p></div></details>
+</section>
+
+<section id="cartas">
+<h2>Dicionário das cartas</h2>
+<div class="row"><input id="q" type="search" placeholder="Buscar carta ou palavra-chave (ex.: amor, Lua, mudança)" aria-label="Buscar"></div>
+<p class="muted">As ilustrações são esquemas simbólicos gerados para estudo (letra hebraica, glifo astrológico e naipes). Não reproduzem a arte de nenhum baralho.</p>
+<div id="majors"></div>
+<h3 style="margin-top:24px">Arcanos Menores</h3>
+<div id="minors"></div>
+<h3 style="margin-top:18px">As 56 cartas</h3><div id="minorcards"></div>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<div class="grid">
+<div class="card"><h3>Naipes</h3>
+<p><b>Paus</b> (Bastões): fogo, ação, paixão, carreira, criatividade.<br>
+<b>Copas</b>: água, emoções, relações, intuição.<br>
+<b>Espadas</b>: ar, mente, conflito, verdade, decisões.<br>
+<b>Ouros</b> (Pentáculos): terra, dinheiro, corpo, trabalho, resultados.</p>
+<p class="muted">Em Marselha: Bastões, Copas, Espadas, Moedas. No Thoth: Bastões, Taças, Espadas, Discos.</p></div>
+<div class="card"><h3>Números</h3>
+<p><b>Ás:</b> semente, oportunidade · <b>2:</b> escolha, dualidade · <b>3:</b> crescimento, colaboração · <b>4:</b> estabilidade, pausa · <b>5:</b> conflito, perda · <b>6:</b> harmonia, troca · <b>7:</b> teste, estratégia · <b>8:</b> movimento, domínio · <b>9:</b> quase lá, solidão · <b>10:</b> ciclo completo, excesso</p></div>
+<div class="card"><h3>Corte</h3>
+<p><b>Pajem (Princesa no Thoth):</b> mensagem, aprendizado.<br><b>Cavaleiro (Príncipe no Thoth):</b> ação, busca, movimento.<br><b>Rainha:</b> domínio interno, cuidado, maturidade.<br><b>Rei (Cavaleiro no Thoth):</b> domínio externo, autoridade, liderança.</p></div>
+<div class="card"><h3>Maiores: a Jornada do Louco</h3>
+<p><b>0–7:</b> formação do eu e do mundo · <b>8–14:</b> prova interior e equilíbrio · <b>15–21:</b> crise, revelação e integração.</p></div>
+<div class="card"><h3>Leitura rápida de conjunto</h3>
+<p>Muitos Maiores: o assunto é maior que você. Muito de um naipe: foco naquela área. Muitas Espadas: tensão mental. Muitas Copas: emoção em primeiro plano. Muitos Ouros: questão material. Muitos Paus: movimento e energia.</p></div>
+<div class="card"><h3>Elementos e tempo</h3>
+<p>Paus: dias a semanas · Copas: semanas a meses · Espadas: dias, rápido · Ouros: meses a anos. É indicação simbólica, não regra fixa.</p></div>
+<div class="card"><h3>Pergunta-chave por naipe</h3>
+<p><b>Paus:</b> o que eu quero fazer?<br><b>Copas:</b> o que eu sinto?<br><b>Espadas:</b> o que eu penso e preciso dizer?<br><b>Ouros:</b> o que posso construir?</p></div>
+<div class="card"><h3>Roteiro de leitura em 6 passos</h3>
+<ol style="margin:0;padding-left:20px"><li>Olhe as imagens e a sensação geral</li><li>Conte os Maiores</li><li>Veja o naipe dominante</li><li>Procure números repetidos</li><li>Leia em pares ou trios</li><li>Feche com uma frase e um conselho</li></ol></div>
+<div class="card"><h3>Tom da carta pela posição</h3>
+<p><b>Passado:</b> o que sustenta a situação. <b>Presente:</b> o que está ativo agora. <b>Futuro:</b> tendência se nada mudar. <b>Conselho:</b> o que fazer. <b>Obstáculo:</b> o que trava.</p></div>
+<div class="card"><h3>Cartas “difíceis”, leitura prática</h3>
+<p><b>Morte:</b> fim e renascimento. <b>Torre:</b> ruptura que revela. <b>Diabo:</b> apego, vício, sombra. <b>3, 5 e 10 de Espadas:</b> dor que esclarece. <b>9 de Espadas:</b> ansiedade. Quase nunca são literais.</p></div>
+<div class="card"><h3>Invertidas em 4 leituras</h3>
+<p>Bloqueio · energia interior · excesso ou falta · oposto. Escolha uma e mantenha nela durante a leitura.</p></div>
+<div class="card" style="grid-column:1/-1"><h3>Os 22 Maiores de relance</h3><div id="cmaj"></div></div>
+<div class="card" style="grid-column:1/-1"><h3>Correspondências astrológicas dos Maiores</h3>
+<p><b>Planetas:</b> Mago (Mercúrio), Sacerdotisa (Lua), Imperatriz (Vênus), Roda da Fortuna (Júpiter), Torre (Marte), Sol (Sol), Mundo (Saturno).<br>
+<b>Signos:</b> Imperador (Áries), Hierofante (Touro), Enamorados (Gêmeos), Carro (Câncer), Força (Leão), Eremita (Virgem), Justiça (Libra), Morte (Escorpião), Temperança (Sagitário), Diabo (Capricórnio), Estrela (Aquário), Lua (Peixes).<br>
+<span class="muted">As correspondências variam entre as tradições (Golden Dawn, Thoth, Marselha).</span></p></div>
+</div>
+</section>
+
+<section id="leituras">
+<h2>Tiragens</h2>
+<p class="muted">Escolha uma tiragem para ver as posições.</p>
+<div class="row"><select id="sp" aria-label="Tiragem"></select></div>
+<div class="card" id="spbox"></div>
+</section>
+
+<section id="baralhos">
+<h2>Baralhos</h2>
+<h3>Comparação</h3>
+<div class="tw card"><table>
+<thead><tr><th>Baralho</th><th>Origem</th><th>Característica</th><th>Menores</th><th>Bom para</th></tr></thead>
+<tbody>
+<tr><td><b>Tarot de Marselha</b></td><td>França, séc. XVII–XVIII</td><td>Simbolismo clássico, cores planas, nomes e números sobre as cartas</td><td>Naipes só com símbolos repetidos, sem cenas</td><td>Intuição visual, leitura estrutural, estudo histórico</td></tr>
+<tr><td><b>Rider-Waite-Smith</b></td><td>Inglaterra, 1909</td><td>Pamela Colman Smith ilustrou todas as 78 cartas com cenas</td><td>Ilustrados, com cena em cada carta</td><td>Iniciantes, base da maioria dos baralhos modernos</td></tr>
+<tr><td><b>Thoth</b></td><td>Aleister Crowley e Lady Frieda Harris, pintado em 1938–1943, publicado em 1969</td><td>Densamente simbólico: Cabala, astrologia, alquimia, Thelema</td><td>Títulos temáticos (Domínio, Prazer, Derrota…)</td><td>Estudo esotérico profundo</td></tr>
+<tr><td><b>Tarot das Bruxas</b></td><td>Ellen Dugan e Mark Evans, 2000</td><td>Estética wiccana, ligada a ervas, ciclos e magia natural</td><td>Seguem a lógica Waite</td><td>Quem pratica bruxaria e ritos sazonais</td></tr>
+<tr><td><b>Tarot dos Gatos</b></td><td>Vários (ex.: Tarot of the Cat People)</td><td>Gatos nas cenas do sistema Waite; leve e acolhedor</td><td>Estrutura Waite</td><td>Início tranquilo, leituras afetivas</td></tr>
+<tr><td><b>Wild Unknown</b></td><td>Kim Krans, 2012</td><td>Animais e natureza, abstrato e minimalista, sem figuras humanas</td><td>Naipes com animais e cenas naturais</td><td>Leitura intuitiva e poética, autoconhecimento</td></tr>
+<tr><td><b>Tarot Mitológico</b></td><td>Liz Greene e Juliet Sharman-Burke, 1986</td><td>Mitos gregos ilustrando cada arcano</td><td>Mitos para cada carta</td><td>Quem gosta de mitologia e psicologia junguiana</td></tr>
+<tr><td><b>Tarot de Visconti-Sforza</b></td><td>Itália, séc. XV</td><td>Um dos mais antigos conhecidos, pintado à mão</td><td>Cartas numéricas só com símbolos</td><td>História e estudo</td></tr>
+<tr><td><b>Morgan-Greer</b></td><td>EUA, 1979</td><td>Imagens em close, cores intensas, base Waite</td><td>Cenas ampliadas</td><td>Leitura emocional e direta</td></tr>
+<tr><td><b>Marselha Camoin-Jodorowsky</b></td><td>França, restauração de 1997</td><td>Reconstrução das cores e traços do Marselha de Nicolas Conver (1760), com estudo de Alejandro Jodorowsky</td><td>Símbolos repetidos, sem cenas</td><td>Tarologia, leitura simbólica e terapêutica</td></tr><tr><td><b>Universal Waite</b></td><td>EUA, 1990</td><td>Arte de Pamela Colman Smith recolorida por Mary Hanson-Roberts, cores mais vivas</td><td>Cenas Waite</td><td>Iniciantes que preferem cores suaves</td></tr><tr><td><b>Tarot de Etteilla</b></td><td>França, 1788</td><td>Primeiro baralho feito para adivinhação, com ordem própria de cartas</td><td>Significados próprios</td><td>História da cartomancia</td></tr><tr><td><b>Outros baralhos autorais</b></td><td>Variadas</td><td>Releituras temáticas autorais</td><td>Geralmente base Waite</td><td>Afinidade estética pessoal</td></tr>
+</tbody></table></div>
+<h3>A mesma carta em baralhos diferentes</h3>
+<p class="muted">Descrições variam por edição. Para ver a imagem exata, consulte o seu baralho.</p>
+<details><summary>O Louco</summary><div>
+<p><b>Marselha:</b> andarilho sem número, de roupa rasgada, mordido por um animal. Leitura mais crua: errarência, desordem, vulnerabilidade.</p>
+<p><b>Waite:</b> jovem alegre à beira do penhasco, com um cão e uma rosa branca. Tom otimista e de confiança no salto.</p>
+<p><b>Thoth:</b> o “tolo sagrado”, ligado ao elemento Ar e ao princípio de tudo, com simbologia densa e esotérica.</p></div></details>
+<details><summary>A Morte</summary><div>
+<p><b>Marselha:</b> carta sem nome, apenas o número XIII. Um esqueleto ceifa o solo com cabeças e mãos espalhadas: corte e renovação da terra.</p>
+<p><b>Waite:</b> esqueleto cavaleiro com uma bandeira de rosa branca e o sol nascendo ao fundo. Ênfase na transformação inevitável e na esperança depois dela.</p>
+<p><b>Thoth:</b> esqueleto dançante com símbolos de escorpião, serpente e águia, ligado a Escorpião: putrefação e renascimento.</p></div></details>
+<details><summary>A Força, A Justiça e a Luxúria</summary><div>
+<p><b>Marselha:</b> A Força é a XI, com uma mulher e um leão, e a Justiça é a VIII.</p>
+<p><b>Waite:</b> invertidas em número: Força VIII, Justiça XI. A mulher fecha a boca do leão com delicadeza.</p>
+<p><b>Thoth:</b> a XI vira Luxúria, com uma figura montada em uma besta, que fala de energia, paixão e vitalidade. A VIII vira Ajuste, mais ligada a equilíbrio e causa e efeito.</p></div></details>
+<details><summary>O Mundo</summary><div>
+<p><b>Marselha:</b> figura central dentro de uma guirlanda, cercada pelos quatro seres (anjo, águia, touro e leão).</p>
+<p><b>Waite:</b> dançarina com dois bastões dentro da guirlanda, celebrando o fim do ciclo.</p>
+<p><b>Thoth:</b> vira O Universo, ligado a Saturno, em linguagem mais abstrata e cósmica.</p></div></details>
+<h3>Como cada baralho muda a leitura</h3>
+<div class="grid">
+<div class="card"><b>Marselha</b><br>Olhe cores, direções, posições e números. Os Menores não têm cenas: leia naipe + número + disposição dos símbolos.</div>
+<div class="card"><b>Waite e derivados</b><br>Leia a cena como uma história. Cada Menor tem uma situação pronta, o que facilita o início.</div>
+<div class="card"><b>Thoth</b><br>Use os títulos e as correspondências (astrologia, Cabala). Combina com quem gosta de estudo simbólico profundo.</div>
+<div class="card"><b>Wild Unknown</b><br>Imagens em animais e natureza, mais abstratas. Pergunte o que aquele animal ou elemento comunica a você.</div>
+<div class="card"><b>Mitológico</b><br>Cada carta liga um mito grego ao arquétipo. Ler o mito ajuda a entender o tema psicológico.</div>
+<div class="card"><b>Gatos e Bruxas</b><br>Usam a estrutura Waite com outra estética. Os significados são os mesmos, e o tom (afetivo ou mágico) muda a leitura.</div>
+</div>
+<h3>Diferenças que confundem</h3>
+<div class="grid">
+<div class="card"><b>Justiça e Força</b><br>Marselha: Justiça VIII e Força XI. Waite: Força VIII e Justiça XI. No Thoth: Ajuste (VIII) e Luxúria (XI).</div>
+<div class="card"><b>O Louco</b><br>Marselha o deixa sem número (ou 0 sem posição fixa). Waite e Thoth colocam como 0.</div>
+<div class="card"><b>Nomes no Thoth</b><br>Mundo → Universo, Julgamento → Éon, Temperança → Arte, Pajem → Princesa, Cavaleiro → Príncipe, Rei → Cavaleiro.</div>
+<div class="card"><b>Escolher um baralho</b><br>Para estudar, comece por um Waite (ou derivado). Depois explore outros. O melhor baralho é o que fala com você.</div>
+</div>
+</section>
+
+<section id="cabala">
+<h2>Tarot e Cabala</h2>
+<div class="card"><p>A Cabala (Kabbalah) é a tradição mística judaica que descreve a criação por meio de dez emanações, as <b>sefirot</b>, ligadas por <b>22 caminhos</b> na <b>Árvore da Vida</b>. Os esoteristas ocidentais do século XIX, a partir de Éliphas Lévi, relacionaram essa árvore ao tarot: <b>22 caminhos</b>, <b>22 Arcanos Maiores</b> e <b>22 letras hebraicas</b>.</p>
+<p class="muted">Importante: o tarot nasceu como jogo de cartas na Itália do século XV. A ligação com a Cabala é uma construção esotérica moderna, sistematizada pela Golden Dawn, e não uma origem histórica. É uma ferramenta de estudo, não um dogma.</p></div>
+<h3>As 10 sefirot e os números dos Menores</h3>
+<div class="tw card"><table><thead><tr><th>Nº</th><th>Sefirá</th><th>Significado</th><th>Eco no tarot (Ás a 10)</th></tr></thead><tbody>
+<tr><td>1</td><td>Kether</td><td>Coroa, a fonte</td><td>Ás: semente e potencial puro</td></tr>
+<tr><td>2</td><td>Chokmah</td><td>Sabedoria, impulso</td><td>2: dualidade e primeira escolha</td></tr>
+<tr><td>3</td><td>Binah</td><td>Entendimento, forma</td><td>3: crescimento e expressão</td></tr>
+<tr><td>4</td><td>Chesed</td><td>Misericórdia, abundância</td><td>4: estabilidade e estrutura</td></tr>
+<tr><td>5</td><td>Geburah</td><td>Rigor, força</td><td>5: conflito e provas</td></tr>
+<tr><td>6</td><td>Tiphareth</td><td>Beleza, harmonia</td><td>6: equilíbrio e troca</td></tr>
+<tr><td>7</td><td>Netzach</td><td>Vitória, desejo</td><td>7: teste e perseverança</td></tr>
+<tr><td>8</td><td>Hod</td><td>Esplendor, intelecto</td><td>8: domínio e movimento</td></tr>
+<tr><td>9</td><td>Yesod</td><td>Alicerce, subconsciente</td><td>9: reta final e refúgio interior</td></tr>
+<tr><td>10</td><td>Malkuth</td><td>Reino, mundo material</td><td>10: manifestação e fim de ciclo</td></tr>
+</tbody></table></div>
+<h3>Árvore da Vida</h3>
+<div class="card"><svg id="tree" class="viz" viewBox="0 0 320 550" role="img" aria-label="Árvore da Vida com as 10 sefirot e os 22 caminhos"></svg><p id="tinfo" class="muted" style="text-align:center">Toque numa sefirá ou numa letra de caminho.</p></div>
+<h3>Os quatro mundos e os quatro naipes</h3>
+<div class="tw card"><table><thead><tr><th>Mundo</th><th>Naipe</th><th>Elemento</th><th>Área</th></tr></thead><tbody>
+<tr><td>Atziluth (emanação)</td><td>Paus</td><td>Fogo</td><td>Vontade, espírito</td></tr>
+<tr><td>Briah (criação)</td><td>Copas</td><td>Água</td><td>Emoção, intuição</td></tr>
+<tr><td>Yetzirah (formação)</td><td>Espadas</td><td>Ar</td><td>Mente, pensamento</td></tr>
+<tr><td>Assiah (ação)</td><td>Ouros</td><td>Terra</td><td>Mundo material, corpo</td></tr>
+</tbody></table></div>
+<h3>As cartas da corte e o Nome divino</h3>
+<div class="card"><p>Na Golden Dawn, as quatro letras do Nome divino (Y-H-V-H) correspondem aos quatro níveis da corte: <b>Rei</b> (Yod, fogo), <b>Rainha</b> (Heh, água), <b>Cavaleiro</b> (Vav, ar) e <b>Pajem</b> (Heh final, terra). No Thoth, os títulos mudam: o Cavaleiro (fogo) equivale ao Rei do Waite, o Príncipe (ar) ao Cavaleiro e a Princesa (terra) ao Pajem.</p></div>
+<h3>Os 22 Maiores e as letras hebraicas</h3>
+<div class="tw card"><table><thead><tr><th>Carta</th><th>Letra</th><th>Significado da letra</th></tr></thead><tbody id="cab22"></tbody></table></div>
+<p class="muted">Atribuição da Golden Dawn. No sistema de Crowley (Thoth), o Imperador e a Estrela trocam de letra (Tzaddi e Heh). Em Marselha, a numeração de Justiça e Força também inverte a ordem.</p>
+<h3>Como usar na leitura</h3>
+<div class="grid">
+<div class="card"><b>Números</b><br>Use as sefirot para aprofundar o 5 como “rigor” e o 6 como “beleza”, em qualquer naipe.</div>
+<div class="card"><b>Mundos</b><br>Veja em que plano a questão está: vontade, emoção, mente ou matéria.</div>
+<div class="card"><b>Letras</b><br>A imagem da letra (boi, casa, porta, olho) é uma outra chave para entender o arcano.</div>
+<div class="card"><b>Estudo</b><br>Comece pelo tarot Thoth ou pelo Waite e estude a Árvore da Vida aos poucos, sem pressa.</div>
+</div>
+</section>
+
+<section id="astro">
+<h2>Tarot e Astrologia</h2>
+<div class="card"><p>Desde a Golden Dawn, cada carta tem uma correspondência astrológica: os <b>Maiores</b> ligam-se a planetas, signos e elementos; os <b>Menores</b> (2 a 10) a <b>decanatos</b>, cada um com 10° de um signo e um planeta regente; os <b>Áses</b> aos elementos; e a <b>corte</b> aos elementos do Nome divino.</p>
+<p class="muted">Existem variações entre escolas (Golden Dawn, Thoth, Marselha). Aqui seguimos a mais difundida. Use como camada de estudo, não como regra.</p></div>
+<h3>Elementos, naipes e signos</h3>
+<div class="tw card"><table><thead><tr><th>Elemento</th><th>Naipe</th><th>Signos</th><th>Qualidade</th></tr></thead><tbody>
+<tr><td>Fogo</td><td>Paus</td><td>Áries, Leão, Sagitário</td><td>Ação, paixão, vontade</td></tr>
+<tr><td>Água</td><td>Copas</td><td>Câncer, Escorpião, Peixes</td><td>Emoção, intuição, vínculo</td></tr>
+<tr><td>Ar</td><td>Espadas</td><td>Gêmeos, Libra, Aquário</td><td>Mente, verdade, comunicação</td></tr>
+<tr><td>Terra</td><td>Ouros</td><td>Touro, Virgem, Capricórnio</td><td>Corpo, trabalho, matéria</td></tr>
+</tbody></table></div>
+<h3>Roda zodiacal</h3>
+<div class="card"><svg id="wheel" class="viz" viewBox="0 0 320 320" role="img" aria-label="Roda zodiacal com os Arcanos Maiores de cada signo"></svg><p id="winfo" class="muted" style="text-align:center">Toque num signo para ver o Maior e os três decanatos. Cores: dourado = Fogo, prata = Terra, azul celestial = Ar, azul acinzentado = Água.</p></div>
+<h3>Arcanos Maiores</h3>
+<div class="tw card"><table><thead><tr><th>Carta</th><th>Planeta, signo ou elemento</th></tr></thead><tbody id="astm"></tbody></table></div>
+<p class="muted">O Louco também é ligado a Urano, o Enforcado à Água (ou Netuno) e o Julgamento ao Fogo (ou Plutão), nas atribuições modernas.</p>
+<h3>Menores: decanatos de 2 a 10</h3>
+<div class="tw card"><table><thead><tr><th>Nº</th><th>Paus</th><th>Copas</th><th>Espadas</th><th>Ouros</th></tr></thead><tbody id="dec"></tbody></table></div>
+<p class="muted">Os Áses representam o elemento do naipe. Cada naipe percorre três signos do mesmo elemento, em três decanatos cada um.</p>
+<h3>Corte e elementos</h3>
+<div class="card"><p>Nomes do Waite: <b>Rei:</b> Fogo · <b>Rainha:</b> Água · <b>Cavaleiro:</b> Ar · <b>Pajem:</b> Terra. Combinando com o naipe, a Rainha de Espadas seria “água do ar”, e o Rei de Ouros “fogo da terra”.</p></div>
+<h3>Como usar na leitura</h3>
+<div class="grid">
+<div class="card"><b>Pessoas</b><br>Cartas da corte podem indicar pessoas de signos do elemento correspondente, como pista adicional.</div>
+<div class="card"><b>Tempo</b><br>Use o signo da carta para pensar na época do ano associada, como referência simbólica.</div>
+<div class="card"><b>Planetas</b><br>Marte traz ação e atrito, Vênus afeto e valor, Saturno limite e prova, Júpiter expansão.</div>
+<div class="card"><b>Estudo</b><br>Leia o mapa natal ao lado da leitura: veja quais signos e planetas se repetem nas cartas sorteadas.</div>
+</div>
+</section>
+
+<section id="historia">
+<h2>História do tarot</h2>
+<div class="tl">
+<h3>Século XV, Itália</h3><p>Surgem as cartas de <i>trionfi</i> nas cortes de Milão e Ferrara, como Visconti-Sforza. Eram jogos de cartas com trunfos alegóricos.</p>
+<h3>Séculos XVI–XVIII, França</h3><p>O jogo se espalha pela Europa. O padrão <b>Marselha</b> se consolida nas oficinas francesas.</p>
+<h3>1781, Paris</h3><p>Antoine Court de Gébelin liga o tarot ao Egito antigo, hipótese hoje sem base histórica. A ideia popularizou o uso esotérico.</p>
+<h3>Séculos XVIII–XIX</h3><p>Etteilla cria o primeiro baralho voltado à cartomancia. Éliphas Lévi associa os arcanos às letras hebraicas e à Cabala.</p>
+<h3>1888–1900, Golden Dawn</h3><p>A ordem hermética britânica sistematiza correspondências com astrologia, Cabala e elementos.</p>
+<h3>1909, Rider-Waite-Smith</h3><p>Arthur E. Waite e Pamela Colman Smith publicam o primeiro baralho com cenas nos Menores. Um marco para a leitura moderna.</p>
+<h3>1938–1969, Thoth</h3><p>Aleister Crowley e Lady Frieda Harris pintaram o baralho entre 1938 e 1943. A edição só saiu em 1969, após a morte de ambos.</p>
+<h3>Século XX em diante</h3><p>Jung vê os arcanos como arquétipos. Nos anos 1970 o tarot entra na psicologia e no autoconhecimento. Hoje há milhares de baralhos autorais.</p>
+</div>
+</section>
+
+<section id="glossario">
+<h2>Glossário</h2>
+<div id="gl"></div>
+</section>
+
+<section id="sortear"><h2>Sortear cartas</h2><p class="muted">Respire, pense na pergunta e toque no botão.</p><label class="chk"><input id="inv" type="checkbox"> Incluir cartas invertidas</label><p><button class="btn" onclick="sortear(1)">1 carta</button><button class="btn ghost" onclick="sortear(3)">3 cartas</button></p><div id="drout"></div></section>
+<section id="diario"><h2>Diário de leituras</h2><div class="card"><input id="dq" placeholder="Pergunta ou tema" aria-label="Pergunta"><br><br><input id="dc" placeholder="Cartas sorteadas" aria-label="Cartas"><br><br><textarea id="dt" rows="4" placeholder="Interpretação, sensações e o que aconteceu depois" aria-label="Notas"></textarea><button class="btn" onclick="saveD()">Salvar leitura</button></div><p class="muted">Os registros ficam apenas neste navegador.</p><div id="dlist"></div></section>
+<section id="quiz"><h2>Quiz de treino</h2><div class="card" id="qz"></div></section>
+</main>
+<footer class="deva-footer"><span>DEVA ARCHIVE // TAROT</span><span>Registro 2026.11</span></footer>
+<script>
+const S=[["comecar","Começar"],["manual","Manual"],["cartas","Cartas"],["cheat","Cheat sheet"],["leituras","Tiragens"],["baralhos","Baralhos"],["cabala","Cabala"],["astro","Astrologia"],["historia","História"],["glossario","Glossário"],["sortear","Sortear"],["diario","Diário"],["quiz","Quiz"]];
+const nav=document.getElementById("nav");
+S.forEach(([id,l])=>{const b=document.createElement("button");b.textContent=l;b.dataset.id=id;b.onclick=()=>go(id);nav.appendChild(b)});
+function go(id,skip){if(!S.some(s=>s[0]===id))id="comecar";
+document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.id===id));
+if(!skip){try{history.replaceState(null,"","#"+id)}catch(e){}}window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>go(location.hash.slice(1),true));
+
+const M=[
+["0","O Louco","Início, liberdade, espontaneidade, salto de fé","Imprudência, ingenuidade, medo de arriscar","Ar"],
+["I","O Mago","Vontade, habilidade, manifestação, foco","Manipulação, talento desperdiçado, falta de foco","Mercúrio"],
+["II","A Sacerdotisa","Intuição, mistério, saber interior, silêncio","Segredos, intuição ignorada, desconexão","Lua"],
+["III","A Imperatriz","Fertilidade, abundância, criação, cuidado","Dependência, sufocamento, bloqueio criativo","Vênus"],
+["IV","O Imperador","Estrutura, autoridade, estabilidade, ordem","Rigidez, controle excessivo, tirania","Áries"],
+["V","O Hierofante","Tradição, ensino, instituições, valores","Rebeldia, dogma, rompimento com convenções","Touro"],
+["VI","Os Enamorados","Escolhas, amor, alinhamento de valores","Desequilíbrio, indecisão, desalinhamento","Gêmeos"],
+["VII","O Carro","Determinação, vitória, direção, disciplina","Falta de direção, agressividade, perda de controle","Câncer"],
+["VIII / XI","A Força","Coragem gentil, paciência, domínio de si, compaixão","Insegurança, dúvida, impulsos descontrolados","Leão"],
+["IX","O Eremita","Introspecção, busca interior, sabedoria, solitude","Isolamento, fuga do mundo, solidão forçada","Virgem"],
+["X","A Roda da Fortuna","Ciclos, destino, mudança, sorte","Má fase, resistência à mudança, repetição","Júpiter"],
+["XI / VIII","A Justiça","Verdade, causa e efeito, equilíbrio, lei","Injustiça, desonestidade, fuga de responsabilidade","Libra"],
+["XII","O Enforcado","Pausa, entrega, novo ponto de vista, sacrifício","Estagnação, sacrifício inútil, resistência","Netuno"],
+["XIII","A Morte","Fim de ciclo, transformação, renascimento","Resistência ao fim, apego, transição lenta","Escorpião"],
+["XIV","A Temperança","Equilíbrio, moderação, paciência, integração","Excesso, desequilíbrio, pressa","Sagitário"],
+["XV","O Diabo","Apegos, vícios, sombra, materialismo","Libertação, quebra de correntes, consciência da sombra","Capricórnio"],
+["XVI","A Torre","Ruptura, revelação súbita, queda de ilusões","Evitar o desastre, medo da mudança, colapso lento","Marte"],
+["XVII","A Estrela","Esperança, cura, inspiração, renovação","Desesperança, desconexão, fé abalada","Aquário"],
+["XVIII","A Lua","Ilusão, medo, inconsciente, sonhos, incerteza","Clareza chegando, medos superados, confusão persistente","Peixes"],
+["XIX","O Sol","Alegria, sucesso, vitalidade, clareza","Otimismo exagerado, alegria adiada","Sol"],
+["XX","O Julgamento","Chamado, renascimento, avaliação, perdão","Autocrítica excessiva, negar o chamado","Plutão"],
+["XXI","O Mundo","Conclusão, realização, integração, plenitude","Ciclo incompleto, falta de fecho, atraso","Saturno"]
+];
+const DP={
+"O Louco":"Um jovem caminha à beira de um precipício, com a trouxa leve, uma rosa branca (pureza) e um cachorro que o acompanha (instinto, às vezes aviso). O sol brilha atrás dele. No Marselha ele é um andarilho esfarrapado, sem número, perseguido por um animal que o morde.|Abertura para um encontro novo, sem expectativas e sem roteiro. Invertida: imprudência afetiva, pular de relação em relação sem olhar.|Começar um projeto, mudar de rota, aceitar um desafio fora da zona de conforto. Cuidado com a falta de planejamento.|Mente de iniciante e confiança no processo. A liberdade vem de soltar o controle.|Dê o primeiro passo, mas olhe onde pisa.",
+"O Mago":"Sobre a mesa estão os quatro naipes (bastão, taça, espada e pentáculo): todas as ferramentas à disposição. Uma mão aponta para o céu e a outra para a terra, ligando o que está acima ao que está abaixo. O símbolo do infinito paira sobre a cabeça. No Marselha é o Bateleiro, um ilusionista de feira, o que lembra que talento pode virar truque.|Iniciativa, comunicação e charme. Invertida: sedução com segundas intenções, palavras que não se sustentam.|Habilidade, empreendedorismo, boa comunicação, clareza sobre o que quer. Invertida: talento desperdiçado ou enganação.|Transformar intenção em ato. Magia é alinhar vontade, foco e ação.|Reúna seus recursos e aja com foco.",
+"A Sacerdotisa":"Ela senta entre duas colunas (B e J, Boaz e Jachin) com um véu de romãs atrás de si, uma lua aos pés e um rolo escrito TORA parcialmente escondido. Guarda o conhecimento que só se acessa com silêncio. No Marselha é a Papisa, ligada ao saber e ao mistério.|Intimidade que se constrói em silêncio, algo importante ainda não dito. Confie na intuição. Invertida: segredos, desconfiança, distância.|Pesquisa, estudo, observação antes de agir. Informação que ainda não foi revelada.|Meditação, sonhos, escuta interior. Ela convida a esperar a resposta aparecer.|Ouça antes de falar e confie no que você já sabe.",
+"A Imperatriz":"Uma mulher confortável em um campo de trigo, com coroa de doze estrelas, um escudo com o símbolo de Vênus e uma cachoeira ao fundo. Tudo ao redor cresce. É a natureza, o corpo e a criação em sua forma mais generosa.|Afeto, sensualidade, cuidado mútuo, possibilidade de gravidez ou de nutrir uma relação. Invertida: sufocamento, dependência, negligência de si.|Projetos que crescem com paciência, criatividade, ambiente de trabalho acolhedor. Invertida: bloqueio criativo.|Conexão com a natureza e com o corpo. Prazer também é caminho.|Cuide, crie e permita-se receber.",
+"O Imperador":"Um homem num trono de pedra decorado com cabeças de carneiro (Áries), orbe e cetro em forma de ankh nas mãos, armadura sob o manto, montanhas áridas ao fundo. Representa estrutura, lei e responsabilidade.|Segurança e compromisso, mas também risco de controle e rigidez. Invertida: domínio, frieza, imposição.|Liderança, regras claras, planejamento e autoridade. Invertida: autoritarismo ou falta de pulso firme.|Disciplina e limites saudáveis como base da prática espiritual.|Construa estrutura sem endurecer.",
+"O Hierofante":"Um sacerdote entre duas colunas, de tiara tripla, abençoando dois discípulos, com chaves cruzadas aos pés. Representa a ponte entre o sagrado e a comunidade. No Marselha é O Papa, figura de ensino e tradição.|Compromisso formal, casamento, valores compartilhados. Invertida: relação que foge às convenções ou que obedece a regras que não são suas.|Estudo formal, instituições, mentoria, procedimentos. Invertida: questionar regras que não servem.|Tradição, rito, comunidade e ensino. Aprender com quem veio antes.|Aprenda com a tradição sem abrir mão do discernimento.",
+"Os Enamorados":"No Waite, Adão e Eva estão sob o anjo Rafael, com a Árvore da Vida e a do Conhecimento atrás deles. No Marselha, um homem está entre duas mulheres enquanto um cupido mira uma flecha: a carta fala de escolha tanto quanto de amor.|Conexão profunda e escolha com o coração. Invertida: dúvida, triângulo, desalinhamento de valores.|Decisão importante ligada ao que você valoriza, parcerias, sociedade.|Integração entre opostos e consciência das próprias escolhas.|Escolha o que é coerente com quem você é, não o que parece mais fácil.",
+"O Carro":"Um guerreiro sob um dossel de estrelas conduz um carro puxado por duas esfinges, uma branca e uma preta. Sem rédeas: quem guia é a vontade, não a força. A cidade fica para trás.|Avançar com determinação, ou uma relação que vira disputa. Invertida: impaciência, ausência de direção.|Foco, vitória, viagens, entregas. Invertida: dispersão, agressividade ou perda de controle.|Domínio de forças opostas dentro de si. Disciplina como motor do caminho.|Escolha uma direção e mantenha o rumo.",
+"A Força":"Uma mulher de branco, com o símbolo do infinito sobre a cabeça, fecha com delicadeza a boca de um leão. Sem luta nem violência: a força aqui é suave e vem da calma. No Marselha a carta é a XI e a figura usa um chapéu em forma de infinito. No Waite ela é a VIII.|Paciência e ternura para lidar com ciúme, medo ou impulso. Invertida: insegurança, explosões, dúvida sobre si.|Persistência tranquila, liderança com empatia, lidar com pessoas difíceis sem confronto.|Domar o instinto sem reprimi-lo. Coragem também é acolher o que assusta.|Seja firme e gentil ao mesmo tempo.",
+"O Eremita":"Um ancião de manto cinza em uma montanha nevada segura um bastão e uma lanterna com estrela de seis pontas. A luz alcança só o próximo passo. No Marselha a lanterna fica meio escondida sob o manto.|Tempo sozinho, relação que pede espaço, busca de si antes do outro. Invertida: isolamento, fuga, solidão que pesa.|Especialização, estudo profundo, mentoria. Trabalho que se faz melhor em silêncio.|Retiro, silêncio, escuta de si. Sabedoria que se encontra de dentro para fora.|Reserve um tempo para si e procure a própria luz.",
+"A Roda da Fortuna":"Uma grande roda gira no céu, com as letras TARO, ROTA e símbolos hebraicos. No topo, uma esfinge; descendo, uma serpente; subindo, Anúbis. Nos quatro cantos, um anjo, uma águia, um touro e um leão leem livros. Tudo muda, mas em ciclos. No Marselha há um macaco que desce e uma criatura que sobe.|Virada na vida afetiva, encontros do destino, ciclo que muda. Invertida: repetir padrões, má fase passageira.|Oportunidades e oscilações, mudança de fase, sorte que precisa de preparo. Invertida: resistência à mudança.|Aceitar que tudo passa, o bom e o ruim, e fazer a própria parte.|Adapte-se ao movimento da roda e faça sua parte.",
+"A Justiça":"Uma figura sentada entre colunas, com coroa e véu, segura uma espada erguida na mão direita e uma balança na esquerda. Razão e equilíbrio andam juntos. No Marselha é a carta VIII, no Waite é a XI.|Honestidade, equilíbrio entre dar e receber, conversa franca. Invertida: injustiça, desonestidade, fuga de responsabilidade.|Contratos, decisões, questões legais, responsabilidade pelas escolhas.|Causa e efeito, o que se planta se colhe. Ser coerente entre o que se pensa e se faz.|Aja com verdade e assuma as consequências.",
+"O Enforcado":"Um homem está pendurado de cabeça para baixo por um pé, em uma árvore em forma de T, com a perna dobrada formando um quatro. Seu rosto é sereno e há uma aura ao redor da cabeça. Ele escolheu esperar. No Marselha pende entre dois troncos, com as mãos atrás das costas.|Pausa, entrega, mudar o ponto de vista. Invertida: sacrifício inútil, martírio, resistência à entrega.|Espera, projeto parado, ver o problema por outro ângulo. Nem tudo se resolve forçando.|Rendição e desapego. Ao parar, vem a compreensão.|Pare de forçar e olhe a situação por outro ângulo.",
+"A Morte":"Um esqueleto de armadura negra cavalga um cavalo branco com uma bandeira de rosa branca. Um rei caído, um bispo que pede clemência e uma criança diante dele mostram que ninguém escapa. Ao fundo, o sol nasce entre duas torres. No Marselha a carta não tem nome, só o número XIII.|Fim de um ciclo, relação que muda de forma. Invertida: apego, relação que não termina, medo de soltar.|Fim de fase, mudança de carreira, demissão ou reinício. Raramente é uma morte literal.|Morrer e renascer, deixar o que já cumpriu o papel.|Deixe terminar o que acabou para abrir espaço ao novo.",
+"A Temperança":"Um anjo com um pé na água e outro na terra verte líquido de uma taça para outra, com um triângulo no peito. Ao fundo, um caminho leva a uma montanha e à luz. Ligação entre o consciente e o inconsciente. No Marselha o anjo segura duas jarras.|Harmonia, paciência, conversa que equilibra dois lados. Invertida: excesso, desequilíbrio, pressa.|Mediação, moderação, trabalho constante e bom ritmo.|Alquimia interior, misturar opostos até encontrar a medida certa.|Ajuste, misture e tenha paciência.",
+"O Diabo":"Uma figura com chifres de bode e pentagrama invertido na testa domina um pedestal, onde um homem e uma mulher estão presos por correntes. As correntes estão frouxas: poderiam se soltar. No Marselha, um demônio de asas de morcego está sobre um pedestal, com duas pequenas figuras atadas por cordas.|Atração intensa, apego, ciúme, dependência. Invertida: libertação, rompimento de um padrão tóxico.|Ambição excessiva, trabalho que aprisiona, o dinheiro como cela. Invertida: sair de um contexto que sufoca.|Sombra: encarar os desejos e medos que preferimos não ver, para não ser governado por eles.|Reconheça o que prende você: a corrente está mais frouxa do que parece.",
+"A Torre":"Um raio atinge uma torre e derruba a coroa; duas pessoas caem enquanto chamas saem pelas janelas. Estruturas construídas sobre ilusão não resistem. No Marselha, a Casa de Deus (La Maison Dieu), com figuras caindo.|Ruptura súbita, verdade que vem à tona, fim de uma ilusão. Invertida: ruptura evitada ou adiada, medo de mudar.|Mudança repentina, demissão, estrutura insustentável que cai. Pode abrir espaço para algo mais sólido.|Derrubar falsas certezas. O abalo é doloroso, mas liberta.|Deixe cair o que não tinha base e reconstrua com mais verdade.",
+"A Estrela":"Uma mulher nua ajoelha-se à beira de um lago e derrama água de duas jarras, uma no lago e outra na terra. No céu, oito estrelas, uma maior. Um pássaro pousa em uma árvore ao fundo. Depois da queda da Torre, a esperança volta calma.|Esperança, cura depois da dor, abertura sincera. Invertida: desesperança, afastamento, perda de fé.|Inspiração, projeto que renasce, visão de longo prazo. Invertida: desmotivação.|Fé, serenidade, conexão com algo maior. Voltar a confiar.|Confie e continue, a esperança é um recurso real.",
+"A Lua":"Uma lua cheia com rosto brilha entre duas torres. Um cão e um lobo uivam, um lagostim sai da água e um caminho sinuoso segue ao horizonte. O inconsciente é domesticado e selvagem ao mesmo tempo.|Insegurança, mal-entendidos, o que não é dito. Invertida: clareza chegando, medos superados.|Informação incompleta, cuidado com o que não está claro. Não assine nada às cegas.|Sonhos, medos, intuição, o lado desconhecido da mente.|Não decida no escuro, espere a luz.",
+"O Sol":"Um sol grande com rosto brilha sobre uma criança nua em um cavalo branco, com uma bandeira vermelha. Girassóis ficam atrás de um muro. No Marselha, duas crianças se abraçam diante de um muro.|Alegria, sinceridade, leveza, relacionamento claro. Invertida: alegria adiada, entusiasmo exagerado.|Sucesso, reconhecimento, clareza sobre o caminho. Invertida: otimismo exagerado.|Vitalidade, gratidão, reencontro com a própria luz.|Mostre-se e celebre o que está funcionando.",
+"O Julgamento":"Um anjo (tradicionalmente Gabriel) toca uma trombeta com uma bandeira de cruz. De caixões, pessoas nuas erguem os braços e respondem ao chamado. No Marselha, também há o anjo com a trombeta e figuras que ressurgem.|Perdão, renovação, hora de uma conversa decisiva. Invertida: autocrítica excessiva, culpa.|Avaliação, chamado vocacional, reinvenção profissional. Invertida: ignorar o chamado.|Despertar, acerto de contas com o passado, perdão.|Responda ao chamado e perdoe a si mesmo.",
+"O Mundo":"Uma figura dança dentro de uma guirlanda de louros, com dois bastões e uma fita roxa. Nos quatro cantos estão o anjo, a águia, o touro e o leão. No Marselha a estrutura é a mesma. Fecha a jornada do Louco: o ciclo se completa.|Plenitude, realização, relação que se completa. Invertida: ciclo inacabado, falta de fechamento.|Conclusão de projeto, realização profissional, alcance maior. Invertida: atrasos, algo que ainda falta.|Integração e senso de completude. Tudo o que foi vivido faz sentido.|Celebre o que concluiu e prepare o próximo ciclo."};
+const dp=n=>{const x=DP[n];if(!x)return"";const l=["Simbolismo","No amor","No trabalho","Espiritualidade","Conselho"];return x.split("|").map((t,i)=>`<p><b>${l[i]}:</b> ${t}</p>`).join("")};
+const mj=document.getElementById("majors");
+function drawMajors(f){mj.innerHTML="";const t=f.toLowerCase();let c=0;
+M.forEach(m=>{if(t&&!(m[1]+m[2]+m[3]).toLowerCase().includes(t))return;c++;
+const d=document.createElement("details");
+d.innerHTML=`<summary><span class="n">${m[0]}</span>${m[1]}</summary><div><div class="cimg" data-t="M" data-i="${M.indexOf(m)}"></div><p><span class="up">Em pé:</span> ${m[2]}.</p><p><span class="rv">Invertida:</span> ${m[3]}.</p><p class="muted">Correspondência astrológica: ${m[4]}</p>${dp(m[1])}</div>`;mj.appendChild(d)});
+if(!c)mj.innerHTML='<p class="muted">Nenhuma carta encontrada. Tente outra palavra.</p>'}
+drawMajors("");
+let qt;document.getElementById("q").oninput=e=>{clearTimeout(qt);const v=e.target.value;qt=setTimeout(()=>{drawMajors(v);drawMinors(v)},120)};
+
+const N=[["Ás","Novo começo e oportunidade"],["2","Escolha, parceria ou equilíbrio"],["3","Crescimento e colaboração"],["4","Estabilidade ou estagnação"],["5","Conflito, perda ou desafio"],["6","Harmonia, ajuda ou transição"],["7","Teste, avaliação ou estratégia"],["8","Movimento ou esforço dedicado"],["9","Quase conclusão, solidão ou colheita"],["10","Ciclo completo ou excesso"],["Pajem","Mensagem, estudo, curiosidade"],["Cavaleiro","Ação, busca, impulso"],["Rainha","Maturidade interior, cuidado"],["Rei","Domínio, autoridade, liderança"]];
+const NA=[["Paus (Bastões)","Naipe do fogo: vontade, iniciativa, criatividade e vitalidade. Mostra o que nos move e o que queremos construir.</p><p><b>Sequência:</b> o Ás é a faísca; do 2 ao 4 o projeto ganha forma e se firma; o 5 traz o atrito da competição; do 6 ao 9 vem a vitória, a defesa e o cansaço; o 10 mostra o peso de carregar tudo sozinho.</p><p><b>Na vida:</b> carreira, projetos criativos, paixão, energia física. Em excesso: impaciência, raiva e esgotamento. Em falta: apatia e falta de direção.","Signos associados: Áries, Leão e Sagitário"],
+["Copas","Naipe da água: emoções, vínculos, intuição e sensibilidade.</p><p><b>Sequência:</b> o Ás transborda de amor; o 2 une; o 3 celebra; o 4 entedia; o 5 lamenta o que se perdeu; o 6 lembra; o 7 oferece ilusões; o 8 parte; o 9 realiza o desejo; o 10 mostra plenitude afetiva e familiar.</p><p><b>Na vida:</b> amor, amizades, família, criatividade, cura emocional. Em excesso: dependência e melancolia. Em falta: frieza e fechamento.","Signos associados: Câncer, Escorpião e Peixes"],
+["Espadas","Naipe do ar: mente, verdade, comunicação e conflito. Não é um naipe “ruim”: mostra o que precisa ser visto e dito.</p><p><b>Sequência:</b> o Ás é a clareza; o 2 é o impasse; o 3 é a dor da verdade; o 4 é o descanso; o 5 é o conflito sem vencedor; o 6 é a travessia; o 7 é a estratégia; o 8 é a prisão mental; o 9 é a angústia; o 10 é o fim que abre espaço.</p><p><b>Na vida:</b> decisões, estudos, conversas difíceis, saúde mental. Em excesso: crítica, ansiedade e frieza. Em falta: ingenuidade e evitar a verdade.","Signos associados: Gêmeos, Libra e Aquário"],
+["Ouros (Pentáculos)","Naipe da terra: corpo, trabalho, dinheiro, rotina e natureza. Fala do que é concreto e do que se constrói com o tempo.</p><p><b>Sequência:</b> o Ás é a oportunidade; o 2 equilibra; o 3 é ofício e equipe; o 4 é segurança; o 5 é dificuldade; o 6 é troca justa; o 7 é paciência; o 8 é dedicação; o 9 é independência; o 10 é legado.</p><p><b>Na vida:</b> finanças, saúde do corpo, carreira, casa. Em excesso: apego e rigidez. Em falta: instabilidade e falta de base.","Signos associados: Touro, Virgem e Capricórnio"],
+["Combinações de naipes","<b>Paus + Copas:</b> paixão e afeto. <b>Paus + Espadas:</b> ação com conflito, ideias em movimento. <b>Paus + Ouros:</b> projeto que dá resultado. <b>Copas + Espadas:</b> coração contra cabeça. <b>Copas + Ouros:</b> afeto que vira estabilidade. <b>Espadas + Ouros:</b> decisões práticas, cortes e ajustes.","O mesmo par muda de sentido conforme o tema da pergunta."],
+["Números repetidos","Duas ou mais cartas com o mesmo número reforçam o tema dele: Ases (novos começos), 2s (escolhas e parcerias), 3s (colaboração), 4s (estabilidade ou estagnação), 5s (conflito ou mudança), 6s (transição e ajuda), 7s (testes), 8s (movimento), 9s (reta final), 10s (fim de ciclo ou excesso).","Várias cartas da corte juntas costumam indicar muitas pessoas envolvidas."],
+["Cartas da corte na prática","Elas podem representar uma pessoa, uma atitude sua ou uma mensagem. Pajem: mensagem, aprendiz. Cavaleiro: ação, chegada ou partida. Rainha: cuidado e domínio interno. Rei: autoridade e domínio externo. Se a pergunta é sobre uma pessoa, leia como ela; se não, leia como um traço seu.","Pergunte: quem é essa figura, ou como estou agindo como ela?"],
+["Menores com Maiores","Os Maiores dizem o tema e os Menores mostram como ele aparece no dia a dia. Exemplos: Torre + 5 de Espadas: ruptura por conflito aberto. Estrela + 9 de Copas: esperança com realização. Eremita + 8 de Ouros: estudo concentrado.","Leia o Maior como contexto e o Menor como a cena."]];
+document.getElementById("minors").innerHTML=NA.map(n=>`<details><summary>${n[0]}</summary><div><p>${n[1]}</p><p class="muted">${n[2]}</p></div></details>`).join("")+
+`<details><summary>Significado dos números e da corte</summary><div>${N.map(n=>`<p><b>${n[0]}:</b> ${n[1]}</p>`).join("")}</div></details>`;
+
+const SP=[
+["Conselho do dia",1,[["1","Mensagem do dia"]],"Para decisões rápidas e para o hábito diário."],
+["Passado, presente, futuro",3,[["1","Passado"],["2","Presente"],["3","Futuro provável"]],"A leitura clássica. Também serve para Situação, Desafio, Conselho."],
+["Mente, corpo, espírito",3,[["1","Mente"],["2","Corpo"],["3","Espírito"]],"Para autoconhecimento e bem-estar."],
+["Escolha entre dois caminhos",5,[["1","Situação"],["2","Caminho A"],["3","Caminho B"],["4","Resultado A"],["5","Resultado B"]],"Compare cenários. Cada caminho tem custo e benefício."],
+["Relacionamento",5,[["1","Você"],["2","A outra pessoa"],["3","A conexão"],["4","Desafio"],["5","Potencial"]],"Para amor, amizade ou trabalho."],
+["Cruz Celta",10,[["1","Situação"],["2","Desafio"],["3","Base"],["4","Passado recente"],["5","Consciente"],["6","Futuro próximo"],["7","Você"],["8","Ambiente"],["9","Esperanças e medos"],["10","Resultado"]],"A mais completa e tradicional. Leia em ordem e depois em pares (1–2, 3–6, 4–5)."],
+["Ferradura",7,[["1","Passado"],["2","Presente"],["3","Influências ocultas"],["4","Você"],["5","Outros"],["6","Obstáculos"],["7","Resultado"]],"Boa para visão geral com sete cartas."],
+["Roda do Ano (12 meses)",13,[["1–12","Uma carta por mês"],["13","Tema do ano"]],"Planejamento anual. Ótima no aniversário ou no Ano Novo."],
+["Lua Nova (intenções)",3,[["1","O que liberar"],["2","O que cultivar"],["3","Ação a tomar"]],"Para rituais lunares e metas."]
+];
+const sp=document.getElementById("sp"),box=document.getElementById("spbox");
+SP.forEach((s,i)=>sp.add(new Option(`${s[0]} (${s[1]} carta${s[1]>1?"s":""})`,i)));
+function spSVG(i){const L=[[[0,0]],[[0,0],[1,0],[2,0]],[[0,0],[1,0],[2,0]],[[1,0],[0,1],[2,1],[0,2],[2,2]],[[0,1],[2,1],[1,1],[1,0],[1,2]],[[1,1],[1,1,90],[1,2],[0,1],[1,0],[2,1],[3.2,3],[3.2,2],[3.2,1],[3.2,0]],[[0,0],[.5,1],[1,2],[2,3],[3,2],[3.5,1],[4,0]],null,[[0,0],[1,0],[2,0]]];
+let P=L[i];if(!P){P=[];for(let k=0;k<12;k++){const a=(k*30-90)*Math.PI/180;P.push([1.9+1.9*Math.cos(a),1.35+1.35*Math.sin(a)])}P.push([1.9,1.35])}
+const W=Math.max(...P.map(p=>p[0]))*74+68,H=Math.max(...P.map(p=>p[1]))*104+98;
+return `<svg class="viz" viewBox="0 0 ${W} ${H}" style="max-width:${Math.min(W*1.4,440)|0}px" role="img" aria-label="Formação da tiragem">`+P.map((p,k)=>{const x=p[0]*74+4,y=p[1]*104+4,r=p[2]?` transform="rotate(${p[2]} ${x+30} ${y+45})"`:"",c=i==5&&k==0;return `<g><rect class="sc" x="${x}" y="${y}" width="60" height="90" rx="3"${r}/><text class="sn" x="${x+30}" y="${c?y+12:y+51}" text-anchor="middle"${c?' style="font-size:12px"':""}>${k+1}</text></g>`}).join("")+"</svg>"}
+function drawSp(){const s=SP[sp.value];
+box.innerHTML=`<h3>${s[0]}</h3><p>${s[3]}</p>${spSVG(+sp.value)}<div class="spread" style="grid-template-columns:repeat(auto-fit,minmax(100px,1fr))">${s[2].map(p=>`<div class="pos"><b>${p[0]}</b>${p[1]}</div>`).join("")}</div>`}
+sp.onchange=drawSp;drawSp();
+
+const G=[["Arcano","Do latim <i>arcanum</i>, segredo. Maiores e Menores."],["Tiragem","Disposição das cartas com uma posição para cada pergunta."],["Significador","Carta que representa a pessoa ou o tema da leitura."],["Invertida","Carta com a imagem de cabeça para baixo na tiragem."],["Corte","Pajem, Cavaleiro, Rainha e Rei de cada naipe."],["Dignidades","Relação entre cartas vizinhas: elementos que se reforçam ou se contrariam."],["Cartomancia","Divinação com cartas em geral, incluindo o tarot."],["Sombra","Termo junguiano para o que ignoramos em nós."],["Arquétipo","Padrão universal de comportamento, como o Herói ou a Mãe."],["Cabala","Tradição mística judaica usada por esoteristas para organizar os arcanos."],["Descarte","Embaralhar, cortar e escolher cartas sem seguir regras fixas."],["Consagração","Ritual pessoal de limpar ou apresentar o baralho a quem o usa."]];
+document.getElementById("gl").innerHTML=G.map(g=>`<div class="card"><b>${g[0]}</b><br>${g[1]}</div>`).join("");
+
+const R=["Ás","Dois","Três","Quatro","Cinco","Seis","Sete","Oito","Nove","Dez","Pajem","Cavaleiro","Rainha","Rei"],SU=["Paus","Copas","Espadas","Ouros"];
+const MD=["Centelha criativa, impulso novo|Bloqueio, ideia sem ação;Planejar o próximo passo, visão ampla|Medo de sair da zona de conforto;Expansão, retorno dos planos|Atrasos, falta de visão;Celebração, lar, marco conquistado|Instabilidade, festa adiada;Competição, atrito saudável|Conflito evitado, tensão interna;Vitória, reconhecimento público|Fama vazia, queda de prestígio;Defender sua posição|Exaustão, ceder terreno;Rapidez, notícias, movimento|Atrasos, pressa sem foco;Resiliência, última prova|Esgotamento, desistir perto do fim;Sobrecarga, responsabilidade pesada|Delegar, soltar o fardo;Entusiasmo, ideia, explorar|Impaciência, projeto sem ação;Aventura, paixão, ímpeto|Impulsividade, raiva, dispersão;Carisma, confiança, calor|Ciúme, vaidade, insegurança;Liderança visionária, empreendedorismo|Autoritarismo, impaciência",
+"Amor novo, abertura emocional|Emoção bloqueada, vazio;União, reciprocidade, parceria|Desequilíbrio, ruptura;Amizade, celebração coletiva|Excessos, fofoca, isolamento;Apatia, contemplação, tédio|Despertar, nova oferta aceita;Luto, arrependimento, ver o que resta|Aceitação, seguir em frente;Nostalgia, infância, gentileza|Preso ao passado, ingenuidade;Ilusões, muitas opções|Clareza, decisão, foco;Abandonar o que não serve mais|Medo de partir, estagnação;Satisfação, desejo realizado|Ganância, insatisfação;Felicidade familiar, plenitude|Desarmonia, valores desalinhados;Mensagem afetuosa, intuição|Imaturidade emocional;Romance, proposta, sensibilidade|Promessas vazias, humor instável;Empatia, intuição, acolhimento|Dependência emocional, martírio;Equilíbrio emocional, diplomacia|Manipulação, frieza, emoção reprimida",
+"Verdade, clareza, ideia decisiva|Confusão, palavras duras;Impasse, decisão adiada|Indecisão, informação oculta;Dor, coração partido, verdade que fere|Cura lenta, superar a dor;Descanso, recuperação|Inquietação, esgotamento;Vitória vazia, conflito, egoísmo|Reparação, fim da briga;Transição, travessia calma|Resistência à mudança;Estratégia, astúcia, discrição|Confissão, ser descoberto;Sentir-se preso, limitação mental|Libertação, novo olhar;Ansiedade, insônia, culpa|Esperança, pedir ajuda;Fim doloroso, fundo do poço|Recuperação, alívio;Curiosidade, vigilância, aprender|Fofoca, sarcasmo;Ação rápida, franqueza|Agressividade, pressa;Clareza, independência, sinceridade|Frieza, amargura;Autoridade intelectual, justiça|Abuso de poder, crueldade",
+"Oportunidade material, prosperidade|Chance perdida, ganância;Equilibrar prioridades, adaptação|Desorganização, sobrecarga;Trabalho em equipe, maestria|Falta de cooperação, trabalho medíocre;Segurança, poupar, controle|Apego, avareza ou desperdício;Dificuldade financeira, exclusão|Recuperação, ajuda aparece;Generosidade, troca justa|Dívidas, desigualdade;Paciência, colheita lenta|Impaciência, esforço sem retorno;Dedicação, aperfeiçoamento|Perfeccionismo, tédio no trabalho;Independência, conforto merecido|Dependência, excesso de gastos;Legado, família, riqueza duradoura|Perdas familiares, instabilidade;Estudo, novo projeto prático|Procrastinação, falta de foco;Persistência, rotina, confiabilidade|Estagnação, teimosia;Cuidado prático, abundância, generosidade|Negligência, materialismo;Prosperidade, segurança, estabilidade|Ganância, rigidez, ostentação"];
+const EL=["Fogo","Água","Ar","Terra"],DEC=[["Marte em Áries","Sol em Áries","Vênus em Áries","Saturno em Leão","Júpiter em Leão","Marte em Leão","Mercúrio em Sagitário","Lua em Sagitário","Saturno em Sagitário"],["Vênus em Câncer","Mercúrio em Câncer","Lua em Câncer","Marte em Escorpião","Sol em Escorpião","Vênus em Escorpião","Saturno em Peixes","Júpiter em Peixes","Marte em Peixes"],["Lua em Libra","Saturno em Libra","Júpiter em Libra","Vênus em Aquário","Mercúrio em Aquário","Lua em Aquário","Júpiter em Gêmeos","Marte em Gêmeos","Sol em Gêmeos"],["Júpiter em Capricórnio","Marte em Capricórnio","Sol em Capricórnio","Mercúrio em Touro","Lua em Touro","Saturno em Touro","Sol em Virgem","Vênus em Virgem","Mercúrio em Virgem"]];
+const AS=(i,j)=>j==0?"Elemento "+EL[i]:j<10?"Decanato: "+DEC[i][j-1]:"Corte: "+["Terra","Ar","Água","Fogo"][j-10]+" de "+EL[i];
+const MN=[];SU.forEach((s,i)=>MD[i].split(";").forEach((e,j)=>{const[u,r]=e.split("|");MN.push({n:R[j]+" de "+s,u,r,a:AS(i,j),s:i,k:j})}));
+document.getElementById("dec").innerHTML=DEC[0].map((_,k)=>`<tr><td>${k+2}</td>${DEC.map(d=>`<td>${d[k]}</td>`).join("")}</tr>`).join("");
+document.getElementById("astm").innerHTML=M.map(m=>`<tr><td>${m[0]} ${m[1]}</td><td>${m[4]}</td></tr>`).join("");
+document.getElementById("cmaj").innerHTML=M.map(m=>`<span class="chip"><b>${m[0]}</b> ${m[1]}: ${m[2].split(",")[0].toLowerCase()}</span>`).join("");
+const HL=[["א","Aleph","boi"],["ב","Beth","casa"],["ג","Gimel","camelo"],["ד","Daleth","porta"],["ה","Heh","janela"],["ו","Vav","prego, gancho"],["ז","Zayin","espada"],["ח","Cheth","cerca"],["ט","Teth","serpente"],["י","Yod","mão"],["כ","Kaph","palma da mão"],["ל","Lamed","aguilhão"],["מ","Mem","água"],["נ","Nun","peixe"],["ס","Samekh","suporte"],["ע","Ayin","olho"],["פ","Peh","boca"],["צ","Tzaddi","anzol"],["ק","Qoph","nuca"],["ר","Resh","cabeça"],["ש","Shin","dente"],["ת","Tav","marca, cruz"]];
+document.getElementById("cab22").innerHTML=M.map((m,i)=>`<tr><td>${m[0]} ${m[1]}</td><td>${HL[i][0]} ${HL[i][1]}</td><td>${HL[i][2]}</td></tr>`).join("");
+(function(){
+const P=[[160,40],[250,115],[70,115],[250,235],[70,235],[160,290],[250,400],[70,400],[160,450],[160,520]];
+const SF=[["Kether","Coroa","Ás"],["Chokmah","Sabedoria","2"],["Binah","Entendimento","3"],["Chesed","Misericórdia","4"],["Geburah","Rigor","5"],["Tiphareth","Beleza","6"],["Netzach","Vitória","7"],["Hod","Esplendor","8"],["Yesod","Alicerce","9"],["Malkuth","Reino","10"]];
+const E=[[0,1],[0,2],[0,5],[1,2],[1,5],[1,3],[2,5],[2,4],[3,4],[3,5],[3,6],[4,5],[4,7],[5,6],[5,8],[5,7],[6,7],[6,8],[6,9],[7,8],[7,9],[8,9]];
+let h="";
+E.forEach(e=>h+=`<line class="te" x1="${P[e[0]][0]}" y1="${P[e[0]][1]}" x2="${P[e[1]][0]}" y2="${P[e[1]][1]}"/>`);
+E.forEach((e,i)=>{const x=(P[e[0]][0]+P[e[1]][0])/2,y=(P[e[0]][1]+P[e[1]][1])/2;h+=`<g data-p="${i}" tabindex="0" role="button" aria-label="Caminho ${11+i}"><circle class="tp" cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13">${HL[i][0]}</text></g>`});
+P.forEach((p,i)=>h+=`<g data-s="${i}" tabindex="0" role="button" aria-label="${SF[i][0]}"><circle class="tn" cx="${p[0]}" cy="${p[1]}" r="24"/><text x="${p[0]}" y="${p[1]+3.5}" text-anchor="middle" font-size="9.5" font-weight="700">${SF[i][0]}</text></g>`);
+const t=document.getElementById("tree");t.innerHTML=h;
+t.onkeydown=ev=>{if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();t.onclick(ev)}};
+t.onclick=ev=>{const g=ev.target.closest("[data-s],[data-p]");if(!g)return;t.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));g.classList.add("on");const f=document.getElementById("tinfo");
+if(g.dataset.s!==undefined){const s=SF[g.dataset.s];f.textContent=s[0]+" ("+s[1]+"): corresponde ao "+s[2]+" dos Menores."}else{const i=+g.dataset.p;f.textContent="Caminho "+(11+i)+": "+HL[i][1]+" ("+HL[i][2]+") · "+M[i][0]+" "+M[i][1]+" · "+M[i][4]}};
+})();
+(function(){
+const SG=["Áries","Touro","Gêmeos","Câncer","Leão","Virgem","Libra","Escorpião","Sagitário","Capricórnio","Aquário","Peixes"],GL=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"],MI=[4,5,6,7,8,9,11,13,14,15,17,18],CL=["wf","wt","wa","ww"],EN=["Fogo","Terra","Ar","Água"];
+const DS={};DEC.forEach((d,i)=>d.forEach((s,k)=>{const q=s.split(" em ");(DS[q[1]]=DS[q[1]]||[]).push((k+2)+" de "+SU[i]+" ("+q[0]+")")}));
+const pt=(r,a)=>[160+r*Math.cos(a*Math.PI/180),160+r*Math.sin(a*Math.PI/180)];
+let h="";
+SG.forEach((n,i)=>{const a0=-90+i*30,a1=a0+30,o0=pt(150,a0),o1=pt(150,a1),i0=pt(62,a0),i1=pt(62,a1),g=pt(128,a0+15),m=pt(96,a0+15);
+h+=`<g data-g="${i}" tabindex="0" role="button" aria-label="${SG[i]}"><path class="${CL[i%4]}" d="M${i0}L${o0}A150 150 0 0 1 ${o1}L${i1}A62 62 0 0 0 ${i0}Z"/><text x="${g[0]}" y="${g[1]+7}" text-anchor="middle" font-size="20">${GL[i]}\uFE0E</text><text x="${m[0]}" y="${m[1]+4}" text-anchor="middle" font-size="11" font-weight="700">${M[MI[i]][0].split(" / ")[0]}</text></g>`});
+h+=`<text x="160" y="158" text-anchor="middle" font-size="13" font-weight="700">Zodíaco</text><text x="160" y="174" text-anchor="middle" font-size="9">Maiores e decanatos</text>`;
+const w=document.getElementById("wheel");w.innerHTML=h;
+w.onkeydown=ev=>{if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();w.onclick(ev)}};
+w.onclick=ev=>{const g=ev.target.closest("[data-g]");if(!g)return;w.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));g.querySelector("path").classList.add("on");const i=+g.dataset.g,m=M[MI[i]];
+document.getElementById("winfo").textContent=SG[i]+" ("+EN[i%4]+"): "+m[0]+" "+m[1]+". Decanatos: "+DS[SG[i]].join("; ")+"."};
+})();
+const DECK=M.map(m=>({n:m[1],u:m[2],r:m[3]})).concat(MN);
+const mc=document.getElementById("minorcards");
+function drawMinors(f){const t=f.toLowerCase();mc.innerHTML=MN.filter(c=>!t||(c.n+c.u+c.r).toLowerCase().includes(t)).map(c=>`<details><summary>${c.n}</summary><div><div class="cimg" data-t="m" data-i="${MN.indexOf(c)}"></div><p><span class="up">Em pé:</span> ${c.u}.</p><p><span class="rv">Invertida:</span> ${c.r}.</p><p class="muted">Astrologia: ${c.a}</p></div></details>`).join("")}
+drawMinors("");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let last=[];
+function sortear(n){const inv=document.getElementById("inv").checked;last=shuf(DECK).slice(0,n).map(c=>({...c,inv:inv&&Math.random()<.35}));
+document.getElementById("drout").innerHTML=last.map((c,i)=>`<div class="card"><h3>${n>1?["Passado","Presente","Futuro"][i]+": ":""}${c.n}${c.inv?" (invertida)":""}</h3><p>${c.inv?c.r:c.u}.</p></div>`).join("")+`<button class="btn ghost" onclick="toDiary()">Enviar ao diário</button>`}
+function toDiary(){document.getElementById("dc").value=last.map(c=>c.n+(c.inv?" (inv.)":"")).join(", ");go("diario")}
+const K="tarot-diario";
+function ld(){try{const a=JSON.parse(localStorage.getItem(K));return Array.isArray(a)?a:[]}catch(e){return[]}}
+function sv(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+function drawD(){const a=ld();document.getElementById("dlist").innerHTML=a.length?a.map((e,i)=>`<div class="card"><b>${e.d}</b> <span class="muted">${esc(e.q)}</span><p><b>${esc(e.c)}</b></p><p class="pw">${esc(e.t)}</p><button class="btn ghost" onclick="delD(${i})">Excluir</button></div>`).join(""):'<p class="muted">Nenhuma leitura salva ainda. Sorteie cartas ou registre uma leitura sua.</p>'}
+function saveD(){const g=i=>document.getElementById(i);if(!g("dc").value.trim()&&!g("dt").value.trim())return;const a=ld();a.unshift({d:new Date().toLocaleDateString("pt-BR"),q:g("dq").value,c:g("dc").value,t:g("dt").value});sv(a);["dq","dc","dt"].forEach(i=>g(i).value="");drawD()}
+function delD(i){const a=ld();a.splice(i,1);sv(a);drawD()}
+let qi=0,qs=0,qq=[];
+function startQ(){qq=shuf(DECK).slice(0,10).map(c=>{const k=Math.random()<.4?"r":"u",o=[c[k]];while(o.length<4){const x=DECK[Math.random()*DECK.length|0][k];if(!o.includes(x))o.push(x)}return{t:c.n+(k=="r"?" invertida":" em pé")+" indica:",o:shuf(o),a:c[k]}});qi=qs=0;showQ()}
+function showQ(){const b=document.getElementById("qz");if(qi>=qq.length){b.innerHTML=`<h3>Resultado: ${qs} de ${qq.length}</h3><p>${qs>=8?"Excelente! Você já domina boa parte das cartas.":qs>=5?"Bom caminho. Revise as cartas que errou no dicionário.":"Continue estudando o dicionário e tente de novo."}</p><button class="btn" onclick="startQ()">Jogar de novo</button>`;return}
+const q=qq[qi];b.innerHTML=`<p class="muted">Pergunta ${qi+1} de ${qq.length}</p><h3>${q.t}</h3>`+q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")+`<div id="fb"></div>`;
+b.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{const ok=q.o[x.dataset.i]===q.a;if(ok)qs++;b.querySelectorAll(".opt").forEach(y=>{y.disabled=true;if(q.o[y.dataset.i]===q.a)y.classList.add("ok")});if(!ok)x.classList.add("no");document.getElementById("fb").innerHTML='<button class="btn" id="nx">Próxima</button>';document.getElementById("nx").onclick=()=>{qi++;showQ()}})}
+const GA={"Ar":"△","Mercúrio":"☿","Lua":"☽","Vênus":"♀","Áries":"♈","Touro":"♉","Gêmeos":"♊","Câncer":"♋","Leão":"♌","Virgem":"♍","Júpiter":"♃","Libra":"♎","Netuno":"♆","Escorpião":"♏","Sagitário":"♐","Capricórnio":"♑","Marte":"♂","Aquário":"♒","Peixes":"♓","Sol":"☉","Plutão":"♇","Saturno":"♄"};
+const FR='<rect class="cf" x="2" y="2" width="116" height="186" rx="4"/><rect class="cl" x="7" y="7" width="106" height="176" rx="2"/>';
+const SYM=["M0,-12V14M0,-6L-5,-10M0,0L5,-4M0,6L-5,2","M-7,-6H7C7,5 3,9 0,9S-7,5 -7,-6ZM0,9V14M-5,14H5","M0,-13L3.5,5L0,9L-3.5,5ZM-7,5H7M0,9V15","M0,-6L3.5,4.9L-5.7,-1.9H5.7L-3.5,4.9ZM-8.5,0A8.5 8.5 0 1 0 8.5,0A8.5 8.5 0 1 0 -8.5,0"];
+const PIPS=[[[60,95]],[[60,60],[60,130]],[[60,50],[60,95],[60,140]],[[40,60],[80,60],[40,130],[80,130]],[[40,60],[80,60],[60,95],[40,130],[80,130]],[[40,55],[80,55],[40,95],[80,95],[40,135],[80,135]],[[40,55],[80,55],[60,75],[40,95],[80,95],[40,135],[80,135]],[[40,55],[80,55],[60,75],[40,95],[80,95],[60,115],[40,135],[80,135]],[[40,48],[80,48],[40,78],[80,78],[60,95],[40,112],[80,112],[40,142],[80,142]],[[40,48],[80,48],[60,63],[40,78],[80,78],[40,112],[80,112],[60,127],[40,142],[80,142]]];
+const cs=i=>{const m=M[i];return `<svg viewBox="0 0 120 190" role="img" aria-label="${m[1]}">${FR}<text class="cg" x="60" y="27" text-anchor="middle" font-size="14">${m[0].split(" / ")[0]}</text><circle class="rg" cx="60" cy="88" r="38"/><circle class="rd" cx="60" cy="88" r="32"/><text class="cw hb" x="60" y="103" text-anchor="middle" font-size="40">${HL[i][0]}</text><text class="cb sy" x="60" y="146" text-anchor="middle" font-size="18">${GA[m[4]]||""}\uFE0E</text><text class="cw" x="60" y="174" text-anchor="middle" font-size="8">${m[1].toUpperCase()}</text></svg>`};
+const cm=k=>{const c=MN[k],s=c.s,j=c.k;let b="";
+if(j<10)PIPS[j].forEach(p=>b+=`<g class="s${s}" transform="translate(${p[0]} ${p[1]}) scale(${j?(j>6?.8:1):2.6})"><path d="${SYM[s]}"/></g>`);
+else b=`<text class="cg sy" x="60" y="108" text-anchor="middle" font-size="58">${"♙♘♕♔"[j-10]}\uFE0E</text><g class="s${s}" transform="translate(60 142) scale(1.5)"><path d="${SYM[s]}"/></g>`;
+return `<svg viewBox="0 0 120 190" role="img" aria-label="${c.n}">${FR}<text class="cg" x="60" y="27" text-anchor="middle" font-size="13">${j<10?(j?j+1:"ÁS"):""}</text>${b}<text class="cw" x="60" y="178" text-anchor="middle" font-size="7.5">${c.n.toUpperCase()}</text></svg>`};
+document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS"||!d.open)return;const x=d.querySelector(".cimg");if(x&&!x.firstChild)x.innerHTML=x.dataset.t==="M"?cs(+x.dataset.i):cm(+x.dataset.i)},true);
+drawD();startQ();
+document.querySelectorAll("section>h2").forEach(h=>h.insertAdjacentHTML("afterend",'<div class="astronomical-divider" aria-hidden="true">✦ . * . ⟡ . * . ✦</div>'));
+go(location.hash.slice(1),true);
+</script>
+</body>
+</html>
