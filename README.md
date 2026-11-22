@@ -10,6 +10,8 @@
 
 <code>⟡ HTML · ⟡ CSS · ⟡ JAVASCRIPT</code>
 
+<a href="https://jvitoraraujo.github.io/manual-de-tarot/"><strong>⟡ ACESSAR O MANUAL ⟡</strong></a>
+
 <img src="https://img.shields.io/badge/DEVA-ECOSYSTEM-0B111E?style=flat-square&labelColor=0B111E&color=DFB15B" alt="DEVA Ecosystem">
 <img src="https://img.shields.io/badge/STATUS-ATIVO-0B111E?style=flat-square&labelColor=0F172A&color=7FC4A0" alt="Status">
 <img src="https://img.shields.io/badge/LICENSE-MIT-0B111E?style=flat-square&labelColor=0F172A&color=CBD5E1" alt="Licença">
@@ -20,7 +22,9 @@
 
 ## ✧ Visão Geral
 
-Aplicação web estática de página única que reúne, em português, um manual completo de tarot: dicionário das 78 cartas, método de leitura, tiragens com suas formações, comparação entre baralhos (do Marselha ao Wild Unknown), correspondências com a Cabala e a astrologia, sorteador de cartas, diário de leituras e quiz de treino. Funciona sem servidor, sem dependências e sem cadastro.
+**Acesso online:** [https://jvitoraraujo.github.io/manual-de-tarot/](https://jvitoraraujo.github.io/manual-de-tarot/)
+
+Aplicação web estática de página única que reúne, em português, um manual completo de tarot: dicionário das 78 cartas, método de leitura, 18 tiragens com suas formações, comparação entre baralhos (do Marselha ao Wild Unknown), correspondências com a Cabala e a astrologia, sorteador de cartas, diário de leituras e quiz de treino. Funciona sem servidor, sem dependências e sem cadastro.
 
 As ilustrações das cartas são esquemas simbólicos gerados no próprio código (letra hebraica, glifo astrológico e naipes). Elas não reproduzem a arte de nenhum baralho.
 
@@ -59,7 +63,7 @@ python3 -m http.server 8080   # http://localhost:8080
 | **Começar e Manual** | Passo a passo de leitura, perguntas, cartas vizinhas, invertidas, sim ou não, ética |
 | **Cartas** | 22 Maiores aprofundados e 56 Menores com significado em pé e invertido, busca e ilustração |
 | **Cheat sheet** | Consulta rápida de naipes, números, corte e correspondências |
-| **Tiragens** | Nove tiragens com formação desenhada e legenda das posições |
+| **Tiragens** | 18 tiragens com formação desenhada e legenda das posições (da carta do dia à Cruz Celta, Árvore da Vida, casas astrológicas e Templo de Afrodite) |
 | **Baralhos** | Comparação entre baralhos e a mesma carta em tradições diferentes |
 | **Cabala e Astrologia** | Árvore da Vida, caminhos, decanatos e roda zodiacal interativos |
 | **Sortear, Diário e Quiz** | Ferramentas de prática |
