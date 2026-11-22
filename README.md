@@ -32,7 +32,7 @@ As ilustrações das cartas são esquemas simbólicos gerados no próprio códig
 
 | Componente | Tecnologia / Protocolo | Finalidade |
 |---|---|---|
-| **Interface** | HTML5 semântico, arquivo único (`index.html`) | Seções navegáveis por menu fixo no topo e por hash (`#cartas`, `#cabala`...) |
+| **Interface** | HTML5 semântico, arquivo único (`index.html`) | Seções navegáveis por menu sanduíche e por hash (`#cartas`, `#cabala`...) |
 | **Estilo** | CSS com tokens `--deva-*`, tema escuro único | Identidade DEVA v1.3, layout responsivo e alvos de toque de 44 px |
 | **Lógica** | JavaScript puro (sem frameworks) | Dicionário com busca, sorteador, quiz e renderização das tiragens |
 | **Gráficos** | SVG gerado por JavaScript | Formações das tiragens, Árvore da Vida, roda zodiacal e faces das cartas |
@@ -61,7 +61,7 @@ python3 -m http.server 8080   # http://localhost:8080
 | Seção | O que contém |
 |---|---|
 | **Começar e Manual** | Passo a passo de leitura, perguntas, cartas vizinhas, invertidas, sim ou não, ética |
-| **Cartas** | 22 Maiores aprofundados e 56 Menores com significado em pé e invertido, busca e ilustração |
+| **Cartas** | 22 Maiores aprofundados e 56 Menores com significado em pé e invertido, simbolismo da cena, leitura no amor e no trabalho e conselho, busca e ilustração |
 | **Cheat sheet** | Consulta rápida de naipes, números, corte e correspondências |
 | **Tiragens** | 18 tiragens com formação desenhada e legenda das posições (da carta do dia à Cruz Celta, Árvore da Vida, casas astrológicas e Templo de Afrodite) |
 | **Baralhos** | Comparação entre baralhos e a mesma carta em tradições diferentes |

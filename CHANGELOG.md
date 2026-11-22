@@ -2,6 +2,16 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.4.0] - 2026-11-22
+
+### Adicionado
+- Arcanos Menores aprofundados (56 cartas): simbolismo da cena do Waite, leitura no amor e no trabalho, e conselho.
+
+### Alterado
+- Menu de navegação em formato sanduíche (painel lateral).
+- Limpeza de estilos legados: todo o visual usa os tokens DEVA.
+- Árvore da Vida e roda zodiacal operáveis pelo teclado.
+
 ## [0.3.0] - 2026-11-22
 
 ### Adicionado
