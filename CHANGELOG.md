@@ -2,6 +2,17 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.5.1] - 2026-11-23
+
+### Alterado
+- Navegação responsiva: barra fixa no topo em telas largas e menu sanduíche no celular (até 820 px).
+
+## [0.5.0] - 2026-11-22
+
+### Adicionado
+- Suporte às imagens do Rider-Waite-Smith no dicionário de cartas, a partir da pasta `img/waite/`, com esquema simbólico como alternativa.
+- Guia de nomes dos 78 arquivos em `img/waite/LEIAME.md`.
+
 ## [0.4.0] - 2026-11-22
 
 ### Adicionado

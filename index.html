@@ -102,6 +102,13 @@ nav#nav.open{transform:none;visibility:visible;transition-delay:0s}
 nav#nav button{display:block;width:100%;flex:none;text-align:left;min-height:48px;padding:0 20px;border-radius:0;font-size:13px;box-shadow:none}
 nav#nav button[aria-current="true"]{background:var(--deva-bg-elevated);color:var(--deva-gold-primary);box-shadow:inset 3px 0 0 var(--deva-gold-primary)}
 #scrim{position:fixed;inset:0;background:rgba(5,8,17,.7);z-index:40;opacity:0;visibility:hidden;transition:opacity var(--deva-dur-fast) var(--deva-ease),visibility 0s linear var(--deva-dur-fast)}#scrim.open{opacity:1;visibility:visible;transition-delay:0s}
+.cimg img{display:block;width:112px;height:auto;border:1px solid var(--deva-border-gold);border-radius:2px}
+@media (min-width:821px){
+.bar,#scrim{display:none}
+nav#nav{position:sticky;top:env(safe-area-inset-top,0px);left:auto;bottom:auto;width:auto;flex-direction:row;gap:2px;overflow-x:auto;overflow-y:hidden;padding:6px 8px;border:0;border-top:1px solid var(--deva-border-gold);border-bottom:1px solid var(--deva-border-gold);transform:none;visibility:visible;transition:none;z-index:20}
+nav#nav button{display:inline-block;width:auto;flex:none;min-height:44px;padding:0 14px;border-radius:2px;font-size:12px;white-space:nowrap}
+nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold-primary);box-shadow:inset 0 -2px 0 var(--deva-gold-primary)}
+}
 </style>
 </head>
 <body>
@@ -182,7 +189,7 @@ nav#nav button[aria-current="true"]{background:var(--deva-bg-elevated);color:var
 <section id="cartas">
 <h2>Dicionário das cartas</h2>
 <div class="row"><input id="q" type="search" placeholder="Buscar carta ou palavra-chave (ex.: amor, Lua, mudança)" aria-label="Buscar"></div>
-<p class="muted">As ilustrações são esquemas simbólicos gerados para estudo (letra hebraica, glifo astrológico e naipes). Não reproduzem a arte de nenhum baralho.</p>
+<p class="muted">Se a pasta <code>img/waite/</code> estiver presente (veja o README do repositório), a carta aparece com a arte do Rider-Waite-Smith (1909, Pamela Colman Smith). Sem as imagens, o app mostra esquemas simbólicos gerados para estudo (letra hebraica, glifo astrológico e naipes).</p>
 <div id="majors"></div>
 <h3 style="margin-top:24px">Arcanos Menores</h3>
 <div id="minors"></div>
@@ -385,7 +392,8 @@ const S=[["comecar","Começar"],["manual","Manual"],["cartas","Cartas"],["cheat"
 const nav=document.getElementById("nav");
 S.forEach(([id,l])=>{const b=document.createElement("button");b.textContent=l;b.dataset.id=id;b.onclick=()=>go(id);nav.appendChild(b)});
 const burger=document.getElementById("burger"),scrim=document.getElementById("scrim");
-function setM(o){nav.classList.toggle("open",o);scrim.classList.toggle("open",o);nav.inert=!o;burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");if(o){const c=nav.querySelector('[aria-current="true"]')||nav.querySelector("button");c&&c.focus()}}
+const mq=matchMedia("(max-width:820px)");mq.addEventListener("change",()=>setM(false));
+function setM(o){nav.classList.toggle("open",o);scrim.classList.toggle("open",o);nav.inert=mq.matches&&!o;burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");if(o){const c=nav.querySelector('[aria-current="true"]')||nav.querySelector("button");c&&c.focus()}}
 function closeM(){setM(false)}
 burger.onclick=()=>setM(!nav.classList.contains("open"));scrim.onclick=closeM;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeM();burger.focus()}});
@@ -624,7 +632,9 @@ const cm=k=>{const c=MN[k],s=c.s,j=c.k;let b="";
 if(j<10)PIPS[j].forEach(p=>b+=`<g class="s${s}" transform="translate(${p[0]} ${p[1]}) scale(${j?(j>6?.8:1):2.6})"><path d="${SYM[s]}"/></g>`);
 else b=`<text class="cg sy" x="60" y="108" text-anchor="middle" font-size="58">${"♙♘♕♔"[j-10]}\uFE0E</text><g class="s${s}" transform="translate(60 142) scale(1.5)"><path d="${SYM[s]}"/></g>`;
 return `<svg viewBox="0 0 120 190" role="img" aria-label="${c.n}">${FR}<text class="cg" x="60" y="27" text-anchor="middle" font-size="13">${j<10?(j?j+1:"ÁS"):""}</text>${b}<text class="cw" x="60" y="178" text-anchor="middle" font-size="7.5">${c.n.toUpperCase()}</text></svg>`};
-document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS"||!d.open)return;const x=d.querySelector(".cimg");if(x&&!x.firstChild)x.innerHTML=x.dataset.t==="M"?cs(+x.dataset.i):cm(+x.dataset.i)},true);
+const IMG="img/waite/",NS=["paus","copas","espadas","ouros"];
+const imgSrc=(t,i)=>IMG+(t==="M"?String(i).padStart(2,"0"):NS[MN[i].s]+"-"+String(MN[i].k+1).padStart(2,"0"))+".jpg";
+document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS"||!d.open)return;const x=d.querySelector(".cimg");if(!x||x.firstChild)return;const mj=x.dataset.t==="M",i=+x.dataset.i;x.innerHTML=mj?cs(i):cm(i);const im=new Image();im.alt=(mj?M[i][1]:MN[i].n)+" (Rider-Waite-Smith)";im.onload=()=>{x.replaceChildren(im)};im.src=imgSrc(x.dataset.t,i)},true);
 drawD();startQ();
 document.querySelectorAll("section>h2").forEach(h=>h.insertAdjacentHTML("afterend",'<div class="astronomical-divider" aria-hidden="true">✦ . * . ⟡ . * . ✦</div>'));
 go(location.hash.slice(1),true);

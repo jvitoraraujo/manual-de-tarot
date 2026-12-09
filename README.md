@@ -26,13 +26,13 @@
 
 Aplicação web estática de página única que reúne, em português, um manual completo de tarot: dicionário das 78 cartas, método de leitura, 18 tiragens com suas formações, comparação entre baralhos (do Marselha ao Wild Unknown), correspondências com a Cabala e a astrologia, sorteador de cartas, diário de leituras e quiz de treino. Funciona sem servidor, sem dependências e sem cadastro.
 
-As ilustrações das cartas são esquemas simbólicos gerados no próprio código (letra hebraica, glifo astrológico e naipes). Elas não reproduzem a arte de nenhum baralho.
+Sem as imagens do Rider-Waite-Smith, as cartas aparecem com esquemas simbólicos gerados no próprio código (letra hebraica, glifo astrológico e naipes), que não reproduzem a arte de nenhum baralho.
 
 ## ✧ Especificações Técnicas
 
 | Componente | Tecnologia / Protocolo | Finalidade |
 |---|---|---|
-| **Interface** | HTML5 semântico, arquivo único (`index.html`) | Seções navegáveis por menu sanduíche e por hash (`#cartas`, `#cabala`...) |
+| **Interface** | HTML5 semântico, arquivo único (`index.html`) | Seções navegáveis por barra fixa no desktop, menu sanduíche no celular e hash (`#cartas`, `#cabala`...) |
 | **Estilo** | CSS com tokens `--deva-*`, tema escuro único | Identidade DEVA v1.3, layout responsivo e alvos de toque de 44 px |
 | **Lógica** | JavaScript puro (sem frameworks) | Dicionário com busca, sorteador, quiz e renderização das tiragens |
 | **Gráficos** | SVG gerado por JavaScript | Formações das tiragens, Árvore da Vida, roda zodiacal e faces das cartas |
@@ -67,6 +67,14 @@ python3 -m http.server 8080   # http://localhost:8080
 | **Baralhos** | Comparação entre baralhos e a mesma carta em tradições diferentes |
 | **Cabala e Astrologia** | Árvore da Vida, caminhos, decanatos e roda zodiacal interativos |
 | **Sortear, Diário e Quiz** | Ferramentas de prática |
+
+## ✧ Imagens do Rider-Waite-Smith
+
+O dicionário de cartas mostra a arte do Rider-Waite-Smith quando as imagens estão na pasta `img/waite/`. Sem elas, o app usa esquemas simbólicos no lugar, então nada quebra.
+
+1. Baixe as 78 imagens (por exemplo, no Wikimedia Commons) e confirme a licença.
+2. Renomeie e coloque em `img/waite/` conforme a tabela de [`img/waite/LEIAME.md`](img/waite/LEIAME.md): `00.jpg` a `21.jpg` para os Maiores e `paus-01.jpg`, `copas-01.jpg`, `espadas-01.jpg`, `ouros-01.jpg` (até `-14`) para os Menores.
+3. Faça o commit. Ao abrir uma carta no dicionário, a imagem aparece ao lado do texto.
 
 ## ✧ Observações
 
