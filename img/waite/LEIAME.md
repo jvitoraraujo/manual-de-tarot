@@ -1,8 +1,8 @@
 # Imagens do Rider-Waite-Smith
 
-Coloque aqui as 78 imagens do baralho. O app procura cada arquivo pelo nome abaixo e, se não encontrar, mostra o esquema simbólico no lugar. Formato: `.jpg`, de preferência com 300 a 500 px de largura para o site carregar rápido.
+Esta pasta tem as 78 imagens do baralho. O app procura cada arquivo pelo nome abaixo e, se não encontrar, mostra o esquema simbólico no lugar. Formato: `.jpg`, de preferência com 300 a 500 px de largura para o site carregar rápido.
 
-**Onde obter:** o Rider-Waite-Smith foi publicado em 1909. As digitalizações do baralho estão no Wikimedia Commons. Antes de usar, confirme a licença da edição que você baixar. Imagens recoloridas ou de edições modernas (como o Universal Waite) têm direitos autorais e não devem ser usadas sem autorização.
+**Origem:** arquivo `Cards-jpg.zip` fornecido pelo autor do projeto, com as 78 cartas em 300 × 527 px. Confirme a licença da digitalização antes de publicar. Imagens recoloridas ou de edições modernas (como o Universal Waite) têm direitos autorais.
 
 ## Arcanos Maiores
 

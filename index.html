@@ -102,13 +102,16 @@ nav#nav.open{transform:none;visibility:visible;transition-delay:0s}
 nav#nav button{display:block;width:100%;flex:none;text-align:left;min-height:48px;padding:0 20px;border-radius:0;font-size:13px;box-shadow:none}
 nav#nav button[aria-current="true"]{background:var(--deva-bg-elevated);color:var(--deva-gold-primary);box-shadow:inset 3px 0 0 var(--deva-gold-primary)}
 #scrim{position:fixed;inset:0;background:rgba(5,8,17,.7);z-index:40;opacity:0;visibility:hidden;transition:opacity var(--deva-dur-fast) var(--deva-ease),visibility 0s linear var(--deva-dur-fast)}#scrim.open{opacity:1;visibility:visible;transition-delay:0s}
-.cimg img{display:block;width:112px;height:auto;border:1px solid var(--deva-border-gold);border-radius:2px}
+.cimg img{display:block;width:96px;height:auto;border:1px solid var(--deva-border-gold);border-radius:2px}
 @media (min-width:821px){
 .bar,#scrim{display:none}
 nav#nav{position:sticky;top:env(safe-area-inset-top,0px);left:auto;bottom:auto;width:auto;flex-direction:row;gap:2px;overflow-x:auto;overflow-y:hidden;padding:6px 8px;border:0;border-top:1px solid var(--deva-border-gold);border-bottom:1px solid var(--deva-border-gold);transform:none;visibility:visible;transition:none;z-index:20}
 nav#nav button{display:inline-block;width:auto;flex:none;min-height:44px;padding:0 14px;border-radius:2px;font-size:12px;white-space:nowrap}
 nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold-primary);box-shadow:inset 0 -2px 0 var(--deva-gold-primary)}
 }
+.row label{display:block;font:500 .75rem var(--deva-font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--deva-text-muted)}.row label input{margin-top:6px;font:400 1rem var(--deva-font-sans);letter-spacing:0;text-transform:none}
+.cimg{display:flex;gap:10px;align-items:flex-start}.cimg figure{margin:0;text-align:center}.cimg figcaption{font:500 .65rem var(--deva-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--deva-text-muted);margin-top:4px}
+@media (max-width:520px){.cimg{float:none;justify-content:center;margin:0 0 12px}}
 </style>
 </head>
 <body>
@@ -189,7 +192,7 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 <section id="cartas">
 <h2>Dicionário das cartas</h2>
 <div class="row"><input id="q" type="search" placeholder="Buscar carta ou palavra-chave (ex.: amor, Lua, mudança)" aria-label="Buscar"></div>
-<p class="muted">Se a pasta <code>img/waite/</code> estiver presente (veja o README do repositório), a carta aparece com a arte do Rider-Waite-Smith (1909, Pamela Colman Smith). Sem as imagens, o app mostra esquemas simbólicos gerados para estudo (letra hebraica, glifo astrológico e naipes).</p>
+<p class="muted">Se a pasta <code>img/waite/</code> estiver presente (veja o README do repositório), a arte do Rider-Waite-Smith (1909, Pamela Colman Smith) aparece ao lado do esquema simbólico DEVA (letra hebraica, glifo astrológico e naipes), que é sempre exibido.</p>
 <div id="majors"></div>
 <h3 style="margin-top:24px">Arcanos Menores</h3>
 <div id="minors"></div>
@@ -384,11 +387,17 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 
 <section id="sortear"><h2>Sortear cartas</h2><p class="muted">Respire, pense na pergunta e toque no botão.</p><label class="chk"><input id="inv" type="checkbox"> Incluir cartas invertidas</label><p><button class="btn" onclick="sortear(1)">1 carta</button><button class="btn ghost" onclick="sortear(3)">3 cartas</button></p><div id="drout"></div></section>
 <section id="diario"><h2>Diário de leituras</h2><div class="card"><input id="dq" placeholder="Pergunta ou tema" aria-label="Pergunta"><br><br><input id="dc" placeholder="Cartas sorteadas" aria-label="Cartas"><br><br><textarea id="dt" rows="4" placeholder="Interpretação, sensações e o que aconteceu depois" aria-label="Notas"></textarea><button class="btn" onclick="saveD()">Salvar leitura</button></div><p class="muted">Os registros ficam apenas neste navegador.</p><div id="dlist"></div></section>
+<section id="arcano"><h2>Arcano pessoal e do ano</h2>
+<div class="card"><p>Na numerologia do tarot, a data de nascimento aponta o arcano que representa a sua <b>essência</b> (arcano pessoal) e o arcano que rege o <b>ano</b> consultado (arcano do ano). Some todos os dígitos e, se o total passar de 22, some de novo até chegar a um valor de 1 a 22.</p>
+<div class="row"><label>Data de nascimento<input id="an" type="date"></label><label>Ano a consultar<input id="ay" type="number" min="1900" max="2100"></label></div>
+<button class="btn" onclick="calcArc()">Calcular</button></div>
+<div id="arout"></div>
+<p class="muted">Método: pessoal = dia + mês + ano de nascimento; do ano = dia + mês de nascimento + ano consultado. O resultado 22 corresponde a O Louco (0). O ano pessoal vai de aniversário a aniversário: antes do seu aniversário, consulte o ano anterior. Há variações entre autores (alguns limitam a 21 ou usam só dia e mês para o arcano da alma). Use como ponto de reflexão.</p></section>
 <section id="quiz"><h2>Quiz de treino</h2><div class="card" id="qz"></div></section>
 </main>
 <footer class="deva-footer"><span>DEVA ARCHIVE // TAROT</span><span>Registro 2026.11</span></footer>
 <script>
-const S=[["comecar","Começar"],["manual","Manual"],["cartas","Cartas"],["cheat","Cheat sheet"],["leituras","Tiragens"],["baralhos","Baralhos"],["cabala","Cabala"],["astro","Astrologia"],["historia","História"],["glossario","Glossário"],["sortear","Sortear"],["diario","Diário"],["quiz","Quiz"]];
+const S=[["comecar","Começar"],["manual","Manual"],["cartas","Cartas"],["cheat","Cheat sheet"],["leituras","Tiragens"],["baralhos","Baralhos"],["cabala","Cabala"],["astro","Astrologia"],["historia","História"],["glossario","Glossário"],["sortear","Sortear"],["arcano","Arcano pessoal"],["diario","Diário"],["quiz","Quiz"]];
 const nav=document.getElementById("nav");
 S.forEach(([id,l])=>{const b=document.createElement("button");b.textContent=l;b.dataset.id=id;b.onclick=()=>go(id);nav.appendChild(b)});
 const burger=document.getElementById("burger"),scrim=document.getElementById("scrim");
@@ -633,8 +642,25 @@ if(j<10)PIPS[j].forEach(p=>b+=`<g class="s${s}" transform="translate(${p[0]} ${p
 else b=`<text class="cg sy" x="60" y="108" text-anchor="middle" font-size="58">${"♙♘♕♔"[j-10]}\uFE0E</text><g class="s${s}" transform="translate(60 142) scale(1.5)"><path d="${SYM[s]}"/></g>`;
 return `<svg viewBox="0 0 120 190" role="img" aria-label="${c.n}">${FR}<text class="cg" x="60" y="27" text-anchor="middle" font-size="13">${j<10?(j?j+1:"ÁS"):""}</text>${b}<text class="cw" x="60" y="178" text-anchor="middle" font-size="7.5">${c.n.toUpperCase()}</text></svg>`};
 const IMG="img/waite/",NS=["paus","copas","espadas","ouros"];
-const imgSrc=(t,i)=>IMG+(t==="M"?String(i).padStart(2,"0"):NS[MN[i].s]+"-"+String(MN[i].k+1).padStart(2,"0"))+".jpg";
-document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS"||!d.open)return;const x=d.querySelector(".cimg");if(!x||x.firstChild)return;const mj=x.dataset.t==="M",i=+x.dataset.i;x.innerHTML=mj?cs(i):cm(i);const im=new Image();im.alt=(mj?M[i][1]:MN[i].n)+" (Rider-Waite-Smith)";im.onload=()=>{x.replaceChildren(im)};im.src=imgSrc(x.dataset.t,i)},true);
+const WI={};/*WI*/
+const imgKey=(t,i)=>t==="M"?String(i).padStart(2,"0"):NS[MN[i].s]+"-"+String(MN[i].k+1).padStart(2,"0");
+const imgSrc=(t,i)=>WI[imgKey(t,i)]||IMG+imgKey(t,i)+".jpg";
+function fillImg(x,t,i){const mj=t==="M",nome=mj?M[i][1]:MN[i].n;
+x.innerHTML="<figure>"+(mj?cs(i):cm(i))+"<figcaption>Símbolos</figcaption></figure>";
+const im=new Image();im.alt=nome+" (Rider-Waite-Smith)";
+im.onload=()=>{const f=document.createElement("figure"),c=document.createElement("figcaption");c.textContent="Waite";f.appendChild(im);f.appendChild(c);x.appendChild(f)};
+im.src=imgSrc(t,i)}
+document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS"||!d.open)return;const x=d.querySelector(".cimg");if(!x||x.firstChild)return;const mj=x.dataset.t==="M",i=+x.dataset.i;fillImg(x,x.dataset.t,i)},true);
+function redArc(n){const c=[n];while(n>22){n=[...String(n)].reduce((a,d)=>a+ +d,0);c.push(n)}return c}
+function arcBlock(titulo,digs,ctx){const soma=digs.reduce((a,d)=>a+ +d,0),c=redArc(soma),n=c[c.length-1],i=n===22?0:n,m=M[i];
+const passos=digs.join("+")+" = "+soma+(c.length>1?" → "+c.slice(1).map((v,k)=>[...String(c[k])].join("+")+" = "+v).join(" → "):"");
+return `<div class="card"><h3>${titulo}: ${m[0].split(" / ")[0]} ${m[1]}</h3><div class="cimg" data-i="${i}"></div><p class="muted">${ctx}<br>${passos}${n===22?" (22 = O Louco)":""}</p><p><span class="up">Em pé:</span> ${m[2]}.</p><p><span class="rv">Sombra:</span> ${m[3]}.</p>${dp(m[1])}</div>`}
+function calcArc(){const v=document.getElementById("an").value,y=document.getElementById("ay").value,o=document.getElementById("arout");
+if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!/^\d{4}$/.test(y)){o.innerHTML='<p class="muted">Informe a data de nascimento e um ano com 4 dígitos.</p>';return}
+const [a,mo,d]=v.split("-"),dt=d+"/"+mo+"/"+a;
+o.innerHTML=arcBlock("Arcano pessoal",[...(d+mo+a)],"Nascimento "+dt)+arcBlock("Arcano do ano "+y,[...(d+mo+y)],"Dia e mês "+d+"/"+mo+" + ano "+y);
+o.querySelectorAll(".cimg").forEach(x=>fillImg(x,"M",+x.dataset.i))}
+document.getElementById("ay").value=new Date().getFullYear();
 drawD();startQ();
 document.querySelectorAll("section>h2").forEach(h=>h.insertAdjacentHTML("afterend",'<div class="astronomical-divider" aria-hidden="true">✦ . * . ⟡ . * . ✦</div>'));
 go(location.hash.slice(1),true);

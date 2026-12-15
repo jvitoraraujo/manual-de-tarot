@@ -2,6 +2,21 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.7.0] - 2026-12-15
+
+### Adicionado
+- As 78 imagens do Rider-Waite-Smith em `img/waite/`, exibidas ao lado do esquema simbólico DEVA no dicionário de cartas e no arcano pessoal.
+
+## [0.6.1] - 2026-11-23
+
+### Alterado
+- As cartas mostram o esquema simbólico DEVA e a arte do Rider-Waite-Smith lado a lado, com legendas. O esquema simbólico passa a ser sempre exibido.
+
+## [0.6.0] - 2026-11-23
+
+### Adicionado
+- Seção Arcano pessoal: calcula o arcano da data de nascimento e o arcano do ano consultado, com passo a passo da soma e leitura aprofundada.
+
 ## [0.5.1] - 2026-11-23
 
 ### Alterado

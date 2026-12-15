@@ -24,9 +24,9 @@
 
 **Acesso online:** [https://jvitoraraujo.github.io/manual-de-tarot/](https://jvitoraraujo.github.io/manual-de-tarot/)
 
-Aplicação web estática de página única que reúne, em português, um manual completo de tarot: dicionário das 78 cartas, método de leitura, 18 tiragens com suas formações, comparação entre baralhos (do Marselha ao Wild Unknown), correspondências com a Cabala e a astrologia, sorteador de cartas, diário de leituras e quiz de treino. Funciona sem servidor, sem dependências e sem cadastro.
+Aplicação web estática de página única que reúne, em português, um manual completo de tarot: dicionário das 78 cartas, método de leitura, 18 tiragens com suas formações, comparação entre baralhos (do Marselha ao Wild Unknown), correspondências com a Cabala e a astrologia, sorteador de cartas, cálculo do arcano pessoal e do ano, diário de leituras e quiz de treino. Funciona sem servidor, sem dependências e sem cadastro.
 
-Sem as imagens do Rider-Waite-Smith, as cartas aparecem com esquemas simbólicos gerados no próprio código (letra hebraica, glifo astrológico e naipes), que não reproduzem a arte de nenhum baralho.
+Cada carta é exibida com um esquema simbólico DEVA gerado no próprio código (letra hebraica, glifo astrológico e naipes), que não reproduz a arte de nenhum baralho. A arte do Rider-Waite-Smith, na pasta `img/waite/`, aparece ao lado do esquema.
 
 ## ✧ Especificações Técnicas
 
@@ -66,15 +66,15 @@ python3 -m http.server 8080   # http://localhost:8080
 | **Tiragens** | 18 tiragens com formação desenhada e legenda das posições (da carta do dia à Cruz Celta, Árvore da Vida, casas astrológicas e Templo de Afrodite) |
 | **Baralhos** | Comparação entre baralhos e a mesma carta em tradições diferentes |
 | **Cabala e Astrologia** | Árvore da Vida, caminhos, decanatos e roda zodiacal interativos |
-| **Sortear, Diário e Quiz** | Ferramentas de prática |
+| **Sortear, Arcano pessoal, Diário e Quiz** | Ferramentas de prática, incluindo o cálculo do arcano pessoal (data de nascimento) e do arcano do ano |
 
 ## ✧ Imagens do Rider-Waite-Smith
 
-O dicionário de cartas mostra a arte do Rider-Waite-Smith quando as imagens estão na pasta `img/waite/`. Sem elas, o app usa esquemas simbólicos no lugar, então nada quebra.
+As 78 imagens do baralho estão em `img/waite/` (300 × 527 px, `.jpg`). O dicionário de cartas e o resultado do arcano pessoal mostram a arte do Waite ao lado do esquema simbólico DEVA, com as legendas "Waite" e "Símbolos". Se algum arquivo faltar, só o esquema aparece e nada quebra.
 
-1. Baixe as 78 imagens (por exemplo, no Wikimedia Commons) e confirme a licença.
-2. Renomeie e coloque em `img/waite/` conforme a tabela de [`img/waite/LEIAME.md`](img/waite/LEIAME.md): `00.jpg` a `21.jpg` para os Maiores e `paus-01.jpg`, `copas-01.jpg`, `espadas-01.jpg`, `ouros-01.jpg` (até `-14`) para os Menores.
-3. Faça o commit. Ao abrir uma carta no dicionário, a imagem aparece ao lado do texto.
+Os nomes seguem o padrão descrito em [`img/waite/LEIAME.md`](img/waite/LEIAME.md): `00.jpg` a `21.jpg` para os Maiores e `paus-01.jpg`, `copas-01.jpg`, `espadas-01.jpg`, `ouros-01.jpg` (até `-14`) para os Menores. Para trocar por outro baralho, basta substituir os arquivos mantendo os nomes.
+
+**Licença das imagens:** o Rider-Waite-Smith foi publicado em 1909, mas a licença depende da edição e da digitalização. Confirme a origem do arquivo antes de publicar o repositório.
 
 ## ✧ Observações
 
