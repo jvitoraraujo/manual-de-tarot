@@ -2,6 +2,20 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.9.0] - 2026-12-15
+
+### Adicionado
+- Numerologia estendida em Arcano pessoal: arcanos da alma, da personalidade e do mês, ciclo de 9 anos e compatibilidade entre duas datas (arcano do casal).
+
+## [0.8.0] - 2026-12-15
+
+### Adicionado
+- Baralho Marselha (CBD Tarot de Marseille, Yoav Ben-Dov, CC BY-NC-SA 3.0) em `img/marselha/`, exibido nas cartas e no arcano pessoal.
+- Sortear com seleção de tiragem (todas as tiragens do estudo), escolha de baralho, cartas viradas uma a uma e cartas invertidas giradas.
+- Seis novos modelos de tiragem: Cruz de 5, Sim ou não, Sete chakras, Seis meses, Quatro estações e Tomada de decisão.
+- Quiz por tema (cartas, naipes, astrologia, Cabala, imagem) e por dificuldade.
+- Diário com etiquetas, busca, estatísticas e backup por exportação e importação.
+
 ## [0.7.0] - 2026-12-15
 
 ### Adicionado

@@ -24,7 +24,7 @@
 
 **Acesso online:** [https://jvitoraraujo.github.io/manual-de-tarot/](https://jvitoraraujo.github.io/manual-de-tarot/)
 
-Aplicação web estática de página única que reúne, em português, um manual completo de tarot: dicionário das 78 cartas, método de leitura, 18 tiragens com suas formações, comparação entre baralhos (do Marselha ao Wild Unknown), correspondências com a Cabala e a astrologia, sorteador de cartas, cálculo do arcano pessoal e do ano, diário de leituras e quiz de treino. Funciona sem servidor, sem dependências e sem cadastro.
+Aplicação web estática de página única que reúne, em português, um manual completo de tarot: dicionário das 78 cartas, método de leitura, 24 tiragens com suas formações, comparação entre baralhos (do Marselha ao Wild Unknown), correspondências com a Cabala e a astrologia, sorteador de cartas, numerologia do tarot (arcanos pessoal, da alma, da personalidade, do ano, do mês, ciclo de 9 anos e compatibilidade entre duas datas), diário de leituras e quiz de treino. Funciona sem servidor, sem dependências e sem cadastro.
 
 Cada carta é exibida com um esquema simbólico DEVA gerado no próprio código (letra hebraica, glifo astrológico e naipes), que não reproduz a arte de nenhum baralho. A arte do Rider-Waite-Smith, na pasta `img/waite/`, aparece ao lado do esquema.
 
@@ -63,18 +63,22 @@ python3 -m http.server 8080   # http://localhost:8080
 | **Começar e Manual** | Passo a passo de leitura, perguntas, cartas vizinhas, invertidas, sim ou não, ética |
 | **Cartas** | 22 Maiores aprofundados e 56 Menores com significado em pé e invertido, simbolismo da cena, leitura no amor e no trabalho e conselho, busca e ilustração |
 | **Cheat sheet** | Consulta rápida de naipes, números, corte e correspondências |
-| **Tiragens** | 18 tiragens com formação desenhada e legenda das posições (da carta do dia à Cruz Celta, Árvore da Vida, casas astrológicas e Templo de Afrodite) |
+| **Tiragens** | 24 tiragens com formação desenhada e legenda das posições (da carta do dia à Cruz Celta, Árvore da Vida, casas astrológicas, Templo de Afrodite e sete chakras) |
 | **Baralhos** | Comparação entre baralhos e a mesma carta em tradições diferentes |
 | **Cabala e Astrologia** | Árvore da Vida, caminhos, decanatos e roda zodiacal interativos |
-| **Sortear, Arcano pessoal, Diário e Quiz** | Ferramentas de prática, incluindo o cálculo do arcano pessoal (data de nascimento) e do arcano do ano |
+| **Sortear, Arcano pessoal, Diário e Quiz** | Sorteio dentro de qualquer tiragem (com cartas viradas e baralho à escolha), cálculo do arcano pessoal e do ano, diário com etiquetas, busca, estatísticas e backup, e quiz por tema e dificuldade |
 
-## ✧ Imagens do Rider-Waite-Smith
+## ✧ Imagens dos baralhos
 
-As 78 imagens do baralho estão em `img/waite/` (300 × 527 px, `.jpg`). O dicionário de cartas e o resultado do arcano pessoal mostram a arte do Waite ao lado do esquema simbólico DEVA, com as legendas "Waite" e "Símbolos". Se algum arquivo faltar, só o esquema aparece e nada quebra.
+O app usa imagens de dois baralhos, em `img/waite/` (Rider-Waite-Smith) e `img/marselha/` (CBD Tarot de Marseille). No dicionário de cartas e no resultado do arcano pessoal, cada carta aparece com três representações: o esquema simbólico DEVA ("Símbolos"), o Waite e o Marselha. Em **Sortear**, você escolhe com qual baralho virar as cartas, e o verso (`verso.jpg`) de cada baralho aparece enquanto a carta está fechada. Se um arquivo faltar, as demais representações continuam funcionando.
 
-Os nomes seguem o padrão descrito em [`img/waite/LEIAME.md`](img/waite/LEIAME.md): `00.jpg` a `21.jpg` para os Maiores e `paus-01.jpg`, `copas-01.jpg`, `espadas-01.jpg`, `ouros-01.jpg` (até `-14`) para os Menores. Para trocar por outro baralho, basta substituir os arquivos mantendo os nomes.
+Os nomes seguem o guia [`img/waite/LEIAME.md`](img/waite/LEIAME.md): `00.jpg` a `21.jpg` para os Maiores e `paus-01.jpg`, `copas-01.jpg`, `espadas-01.jpg`, `ouros-01.jpg` (até `-14`) para os Menores. Os dois baralhos usam a mesma numeração do app, em que Força é a carta 08 e Justiça a 11 (a ordem do Waite). No Marselha, os arquivos já foram ajustados para essa convenção.
 
-**Licença das imagens:** o Rider-Waite-Smith foi publicado em 1909, mas a licença depende da edição e da digitalização. Confirme a origem do arquivo antes de publicar o repositório.
+### Créditos e licenças das imagens
+
+- **CBD Tarot de Marseille:** reprodução fiel das cartas do baralho de Nicolas Conver (Marselha, 1760), restaurada e adaptada por **Yoav Ben-Dov** (2010). Licença **CC BY-NC-SA 3.0**: exige atribuição, **uso não comercial** e compartilhamento pela mesma licença para derivados (inclusive imagens redimensionadas). Fonte: [bendov.info](http://www.bendov.info). O arquivo `img/marselha/creditos.jpg` traz o crédito original.
+- **Rider-Waite-Smith:** publicado em 1909. A licença depende da digitalização; confirme a origem do arquivo antes de publicar.
+- O código do projeto segue a licença MIT (arquivo `LICENSE`). As imagens têm licenças próprias, descritas acima.
 
 ## ✧ Observações
 

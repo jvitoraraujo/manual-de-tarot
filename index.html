@@ -112,6 +112,8 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 .row label{display:block;font:500 .75rem var(--deva-font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--deva-text-muted)}.row label input{margin-top:6px;font:400 1rem var(--deva-font-sans);letter-spacing:0;text-transform:none}
 .cimg{display:flex;gap:10px;align-items:flex-start}.cimg figure{margin:0;text-align:center}.cimg figcaption{font:500 .65rem var(--deva-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--deva-text-muted);margin-top:4px}
 @media (max-width:520px){.cimg{float:none;justify-content:center;margin:0 0 12px}}
+.cimg{flex-wrap:wrap}.cimg svg{width:88px;height:140px}.cimg img{width:88px}
+.qimg{display:block;max-height:240px;width:auto;margin:0 auto 8px;border:1px solid var(--deva-border-gold);border-radius:2px}
 </style>
 </head>
 <body>
@@ -192,7 +194,7 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 <section id="cartas">
 <h2>Dicionário das cartas</h2>
 <div class="row"><input id="q" type="search" placeholder="Buscar carta ou palavra-chave (ex.: amor, Lua, mudança)" aria-label="Buscar"></div>
-<p class="muted">Se a pasta <code>img/waite/</code> estiver presente (veja o README do repositório), a arte do Rider-Waite-Smith (1909, Pamela Colman Smith) aparece ao lado do esquema simbólico DEVA (letra hebraica, glifo astrológico e naipes), que é sempre exibido.</p>
+<p class="muted">Se a pasta <code>img/waite/</code> estiver presente (veja o README do repositório), o Rider-Waite-Smith (1909, Pamela Colman Smith) e o Marselha aparecem ao lado do esquema simbólico DEVA (letra hebraica, glifo astrológico e naipes), que é sempre exibido. Marselha: CBD Tarot de Marseille, Yoav Ben-Dov (bendov.info), a partir de Nicolas Conver (1760), licença CC BY-NC-SA 3.0.</p>
 <div id="majors"></div>
 <h3 style="margin-top:24px">Arcanos Menores</h3>
 <div id="minors"></div>
@@ -385,15 +387,20 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 <div id="gl"></div>
 </section>
 
-<section id="sortear"><h2>Sortear cartas</h2><p class="muted">Respire, pense na pergunta e toque no botão.</p><label class="chk"><input id="inv" type="checkbox"> Incluir cartas invertidas</label><p><button class="btn" onclick="sortear(1)">1 carta</button><button class="btn ghost" onclick="sortear(3)">3 cartas</button></p><div id="drout"></div></section>
-<section id="diario"><h2>Diário de leituras</h2><div class="card"><input id="dq" placeholder="Pergunta ou tema" aria-label="Pergunta"><br><br><input id="dc" placeholder="Cartas sorteadas" aria-label="Cartas"><br><br><textarea id="dt" rows="4" placeholder="Interpretação, sensações e o que aconteceu depois" aria-label="Notas"></textarea><button class="btn" onclick="saveD()">Salvar leitura</button></div><p class="muted">Os registros ficam apenas neste navegador.</p><div id="dlist"></div></section>
+<section id="sortear"><h2>Sortear cartas</h2><p class="muted">Pense na pergunta, escolha a tiragem e o baralho e toque em Sortear. Toque em cada carta para virá-la.</p>
+<div class="card"><div class="row"><label>Tiragem<select id="ss"></select></label><label>Baralho<select id="sd"><option value="w">Rider-Waite-Smith</option><option value="m">Marselha</option></select></label></div>
+<label class="chk"><input id="inv" type="checkbox"> Incluir cartas invertidas</label>
+<p><button class="btn" onclick="sortear()">Sortear</button><button class="btn ghost" onclick="revelar()">Revelar todas</button></p></div><div id="drout"></div></section>
+<section id="diario"><h2>Diário de leituras</h2><div class="card"><input id="dq" placeholder="Pergunta ou tema" aria-label="Pergunta"><br><br><input id="dc" placeholder="Cartas sorteadas" aria-label="Cartas"><br><br><input id="dg" placeholder="Etiquetas separadas por vírgula (amor, trabalho...)" aria-label="Etiquetas"><br><br><textarea id="dt" rows="4" placeholder="Interpretação, sensações e o que aconteceu depois" aria-label="Notas"></textarea><button class="btn" onclick="saveD()">Salvar leitura</button></div>
+<div class="row"><input id="dsq" type="search" placeholder="Buscar no diário (carta, etiqueta, texto)" aria-label="Buscar" oninput="drawD()"></div><p id="dst" class="muted"></p><div id="dlist"></div>
+<div class="card"><h3>Backup</h3><p class="muted">Os registros ficam apenas neste navegador. Exporte para guardar uma cópia ou cole um backup para importar.</p><textarea id="dbk" rows="4" aria-label="Backup"></textarea><button class="btn ghost" onclick="expD()">Exportar</button><button class="btn ghost" onclick="impD()">Importar</button></div></section>
 <section id="arcano"><h2>Arcano pessoal e do ano</h2>
 <div class="card"><p>Na numerologia do tarot, a data de nascimento aponta o arcano que representa a sua <b>essência</b> (arcano pessoal) e o arcano que rege o <b>ano</b> consultado (arcano do ano). Some todos os dígitos e, se o total passar de 22, some de novo até chegar a um valor de 1 a 22.</p>
-<div class="row"><label>Data de nascimento<input id="an" type="date"></label><label>Ano a consultar<input id="ay" type="number" min="1900" max="2100"></label></div>
+<div class="row"><label>Data de nascimento<input id="an" type="date"></label><label>Ano a consultar<input id="ay" type="number" min="1900" max="2100"></label><label>Mês a consultar<select id="am"><option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option><option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option><option value="7">Julho</option><option value="8">Agosto</option><option value="9">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option></select></label><label>Outra data (compatibilidade, opcional)<input id="ab" type="date"></label></div>
 <button class="btn" onclick="calcArc()">Calcular</button></div>
 <div id="arout"></div>
-<p class="muted">Método: pessoal = dia + mês + ano de nascimento; do ano = dia + mês de nascimento + ano consultado. O resultado 22 corresponde a O Louco (0). O ano pessoal vai de aniversário a aniversário: antes do seu aniversário, consulte o ano anterior. Há variações entre autores (alguns limitam a 21 ou usam só dia e mês para o arcano da alma). Use como ponto de reflexão.</p></section>
-<section id="quiz"><h2>Quiz de treino</h2><div class="card" id="qz"></div></section>
+<p class="muted">Métodos usados: <b>pessoal</b> = dia + mês + ano de nascimento; <b>alma</b> = dia + mês; <b>personalidade</b> = só o dia; <b>do ano</b> = dia + mês de nascimento + ano consultado; <b>do mês</b> = arcano do ano + número do mês; <b>ciclo de 9 anos</b> = o arcano de cada ano, a partir do ano consultado; <b>do casal</b> = soma dos dois arcanos pessoais. Totais acima de 22 são reduzidos somando os dígitos, e 22 corresponde a O Louco (0). O ano pessoal vai de aniversário a aniversário. Há variações entre autores (alguns limitam a 21). Use como ponto de reflexão.</p></section>
+<section id="quiz"><h2>Quiz de treino</h2><div class="card"><div class="row"><label>Tema<select id="qt"><option value="all">Todas as cartas</option><option value="maiores">Arcanos Maiores</option><option value="menores">Arcanos Menores</option><option value="paus">Paus</option><option value="copas">Copas</option><option value="espadas">Espadas</option><option value="ouros">Ouros</option><option value="astro">Astrologia dos Maiores</option><option value="cabala">Cabala (letras hebraicas)</option><option value="imagem">Reconhecer a imagem</option></select></label><label>Dificuldade<select id="qd"><option value="1">Fácil (3 opções)</option><option value="2" selected>Médio (4 opções, invertidas)</option><option value="3">Difícil (6 opções do mesmo tema)</option></select></label></div><button class="btn" onclick="startQ()">Começar</button></div><div class="card" id="qz"><p class="muted">Escolha o tema e a dificuldade e toque em Começar.</p></div></section>
 </main>
 <footer class="deva-footer"><span>DEVA ARCHIVE // TAROT</span><span>Registro 2026.11</span></footer>
 <script>
@@ -500,12 +507,20 @@ const SP=[
 ["Hexagrama (estrela de seis pontas)",7,[["1","Passado"],["2","Presente"],["3","Futuro"],["4","Você"],["5","Ambiente"],["6","Esperanças e medos"],["7","Resultado (centro)"]],"Visão ampla: o tempo em três pontas, o ser em três pontas e o desfecho no centro."],
 ["Árvore da Vida (10 sefirot)",10,[["1","Kether: propósito maior"],["2","Chokmah: impulso e ideia"],["3","Binah: compreensão e limites"],["4","Chesed: abundância e apoio"],["5","Geburah: rigor e corte"],["6","Tiphareth: equilíbrio do eu"],["7","Netzach: desejo e emoção"],["8","Hod: mente e comunicação"],["9","Yesod: subconsciente"],["10","Malkuth: realidade e resultado"]],"Tiragem cabalística. Leia de cima para baixo: do propósito à manifestação concreta."],
 ["Casas astrológicas",12,[["1","Casa 1: identidade"],["2","Casa 2: valores e dinheiro"],["3","Casa 3: comunicação"],["4","Casa 4: lar e raízes"],["5","Casa 5: criatividade e prazer"],["6","Casa 6: rotina e saúde"],["7","Casa 7: parcerias"],["8","Casa 8: transformação"],["9","Casa 9: estudos e expansão"],["10","Casa 10: carreira"],["11","Casa 11: amigos e projetos"],["12","Casa 12: inconsciente"]],"Uma carta por casa, no sentido anti-horário a partir da Casa 1. Mostra o ano ou o momento em cada área da vida."],
-["Templo de Afrodite (relacionamentos)",7,[["1","Casa 1: você, plano mental (pensamentos e planos)"],["2","Casa 2: você, plano emocional (sentimentos)"],["3","Casa 3: você, plano físico (desejo e expressão)"],["4","Casa 4: a outra pessoa, plano mental"],["5","Casa 5: a outra pessoa, plano emocional"],["6","Casa 6: a outra pessoa, plano físico"],["7","Casa 7: tendência futura do casal"]],"Método de Nei Naiff para analisar uma relação (amor, affair ou amizade). Leia em pares, linha a linha: 1 com 4 (mental), 2 com 5 (emocional), 3 com 6 (físico). Cartas que combinam mostram sintonia; cartas opostas mostram atrito. A Casa 7 resume o rumo da relação. Pode ser feito só com Maiores (7 cartas) ou com Maiores e Menores (14 cartas, um par por casa). Atenção: há versões com as colunas invertidas (na de Naiff, as casas 1 a 3 são da outra pessoa). Escolha uma e mantenha."]
+["Templo de Afrodite (relacionamentos)",7,[["1","Casa 1: você, plano mental (pensamentos e planos)"],["2","Casa 2: você, plano emocional (sentimentos)"],["3","Casa 3: você, plano físico (desejo e expressão)"],["4","Casa 4: a outra pessoa, plano mental"],["5","Casa 5: a outra pessoa, plano emocional"],["6","Casa 6: a outra pessoa, plano físico"],["7","Casa 7: tendência futura do casal"]],"Método de Nei Naiff para analisar uma relação (amor, affair ou amizade). Leia em pares, linha a linha: 1 com 4 (mental), 2 com 5 (emocional), 3 com 6 (físico). Cartas que combinam mostram sintonia; cartas opostas mostram atrito. A Casa 7 resume o rumo da relação. Pode ser feito só com Maiores (7 cartas) ou com Maiores e Menores (14 cartas, um par por casa). Atenção: há versões com as colunas invertidas (na de Naiff, as casas 1 a 3 são da outra pessoa). Escolha uma e mantenha."],
+["Cruz de 5 cartas",5,[["1","Situação (centro)"],["2","Passado"],["3","Futuro"],["4","Obstáculo"],["5","Conselho"]],"Uma cruz simples: o centro é o assunto, a horizontal é o tempo, a vertical é o que trava e o que ajuda."],
+["Sim ou não (3 cartas)",3,[["1","Tendência a favor"],["2","Tendência contra"],["3","Fator decisivo"]],"Compare as duas tendências e use a terceira carta para entender o que pesa. Use como convite à reflexão, não como veredito."],
+["Sete chakras (arco)",7,[["1","Raiz: segurança"],["2","Sacral: prazer e emoção"],["3","Plexo solar: vontade"],["4","Coração: amor"],["5","Garganta: expressão"],["6","Terceiro olho: intuição"],["7","Coroa: sentido maior"]],"Lido da esquerda para a direita, da base à coroa. Mostra onde a energia flui e onde está bloqueada."],
+["Seis meses",6,[["1","Mês 1"],["2","Mês 2"],["3","Mês 3"],["4","Mês 4"],["5","Mês 5"],["6","Mês 6"]],"Panorama do próximo semestre, um mês por carta, lido da esquerda para a direita e de cima para baixo."],
+["Quatro estações",5,[["1","Primavera: começos"],["2","Verão: auge"],["3","Outono: colheita"],["4","Inverno: descanso"],["5","Tema do ano (centro)"]],"Ciclo do ano em quatro tempos, com o tema central ao centro. Leia no sentido horário a partir do topo."],
+["Tomada de decisão",6,[["1","Situação"],["2","O que desejo"],["3","O que temo"],["4","Opção A"],["5","Opção B"],["6","Conselho"]],"Para escolhas importantes: compare o desejo e o medo e veja o que cada opção pede de você."]
 ];
 const sp=document.getElementById("sp"),box=document.getElementById("spbox");
 SP.forEach((s,i)=>sp.add(new Option(`${s[0]} (${s[1]} carta${s[1]>1?"s":""})`,i)));
-function spSVG(i){const L=[[[0,0]],[[0,0],[1,0],[2,0]],[[0,0],[1,0],[2,0]],[[1,0],[0,1],[2,1],[0,2],[2,2]],[[0,1],[2,1],[1,1],[1,0],[1,2]],[[1,1],[1,1,90],[1,2],[0,1],[1,0],[2,1],[3.2,3],[3.2,2],[3.2,1],[3.2,0]],[[0,0],[.5,1],[1,2],[2,3],[3,2],[3.5,1],[4,0]],null,[[0,0],[1,0],[2,0]],[[1,0],[0,1.2],[2,1.2]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[3,0],[4,0]],[[1.1,0],[2.2,.9],[1.8,2.2],[.4,2.2],[0,.9]],[[0,2],[1,2],[2,2],[.5,1],[1.5,1],[1,0]],[[1,0],[2,.75],[2,1.9],[1,2.6],[0,1.9],[0,.75],[1,1.3]],[[1,0],[2,.8],[0,.8],[2,1.9],[0,1.9],[1,1.4],[2,3],[0,3],[1,2.8],[1,4.2]],"c12",[[0,0],[0,1],[0,2],[2,0],[2,1],[2,2],[1,3.1]]];
+function spPos(i){const L=[[[0,0]],[[0,0],[1,0],[2,0]],[[0,0],[1,0],[2,0]],[[1,0],[0,1],[2,1],[0,2],[2,2]],[[0,1],[2,1],[1,1],[1,0],[1,2]],[[1,1],[1,1,90],[1,2],[0,1],[1,0],[2,1],[3.2,3],[3.2,2],[3.2,1],[3.2,0]],[[0,0],[.5,1],[1,2],[2,3],[3,2],[3.5,1],[4,0]],null,[[0,0],[1,0],[2,0]],[[1,0],[0,1.2],[2,1.2]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[3,0],[4,0]],[[1.1,0],[2.2,.9],[1.8,2.2],[.4,2.2],[0,.9]],[[0,2],[1,2],[2,2],[.5,1],[1.5,1],[1,0]],[[1,0],[2,.75],[2,1.9],[1,2.6],[0,1.9],[0,.75],[1,1.3]],[[1,0],[2,.8],[0,.8],[2,1.9],[0,1.9],[1,1.4],[2,3],[0,3],[1,2.8],[1,4.2]],"c12",[[0,0],[0,1],[0,2],[2,0],[2,1],[2,2],[1,3.1]],[[1,1],[0,1],[2,1],[1,0],[1,2]],[[0,0],[1,0],[2,0]],[[0,2],[1,1],[2,.3],[3,0],[4,.3],[5,1],[6,2]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[[1,0],[2,1],[1,2],[0,1],[1,1]],[[1,0],[0,1],[2,1],[0,2],[2,2],[1,3]]];
 let P=L[i];const ct=P===null;if(ct||P==="c12"){P=[];for(let k=0;k<12;k++){const a=(k*30-90)*Math.PI/180;P.push([1.9+1.9*Math.cos(a),1.35+1.35*Math.sin(a)])}if(ct)P.push([1.9,1.35])}
+return P}
+function spSVG(i){const P=spPos(i);
 const W=Math.max(...P.map(p=>p[0]))*74+68,H=Math.max(...P.map(p=>p[1]))*104+98;
 return `<svg class="viz" viewBox="0 0 ${W} ${H}" style="max-width:${Math.min(W*1.4,440)|0}px" role="img" aria-label="Formação da tiragem">`+P.map((p,k)=>{const x=p[0]*74+4,y=p[1]*104+4,r=p[2]?` transform="rotate(${p[2]} ${x+30} ${y+45})"`:"",c=i==5&&k==0;return `<g><rect class="sc" x="${x}" y="${y}" width="60" height="90" rx="3"${r}/><text class="sn" x="${x+30}" y="${c?y+12:y+51}" text-anchor="middle"${c?' style="font-size:12px"':""}>${k+1}</text></g>`}).join("")+"</svg>"}
 function drawSp(){const s=SP[sp.value];
@@ -617,20 +632,49 @@ const mc=document.getElementById("minorcards");
 function drawMinors(f){const t=f.toLowerCase();mc.innerHTML=MN.filter(c=>!t||(c.n+c.u+c.r).toLowerCase().includes(t)).map(c=>`<details><summary>${c.n}</summary><div><div class="cimg" data-t="m" data-i="${MN.indexOf(c)}"></div><p><span class="up">Em pé:</span> ${c.u}.</p><p><span class="rv">Invertida:</span> ${c.r}.</p>${mxp(c)}<p class="muted">Astrologia: ${c.a}</p></div></details>`).join("")}
 drawMinors("");
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let last=[];
-function sortear(n){const inv=document.getElementById("inv").checked;last=shuf(DECK).slice(0,n).map(c=>({...c,inv:inv&&Math.random()<.35}));
-document.getElementById("drout").innerHTML=last.map((c,i)=>`<div class="card"><h3>${n>1?["Passado","Presente","Futuro"][i]+": ":""}${c.n}${c.inv?" (invertida)":""}</h3><p>${c.inv?c.r:c.u}.</p></div>`).join("")+`<button class="btn ghost" onclick="toDiary()">Enviar ao diário</button>`}
-function toDiary(){document.getElementById("dc").value=last.map(c=>c.n+(c.inv?" (inv.)":"")).join(", ");go("diario")}
+let last=[],lastSp=0,rev=new Set();
+const ssel=document.getElementById("ss");SP.forEach((t,i)=>ssel.add(new Option(t[0]+" ("+t[1]+")",i)));
+function sortear(){const i=+ssel.value,P=spPos(i),inv=document.getElementById("inv").checked;
+last=shuf(DECK).slice(0,P.length).map(c=>({...c,inv:inv&&Math.random()<.35}));lastSp=i;rev=new Set();drawS()}
+function flip(k){rev.add(k);drawS()}
+function revelar(){last.forEach((_,k)=>rev.add(k));drawS()}
+document.getElementById("sd").onchange=()=>{if(last.length)drawS()};
+function drawS(){const i=lastSp,t=SP[i],P=spPos(i),dk=document.getElementById("sd").value,lab=k=>t[2].length===P.length?t[2][k][1]:(k<12?"Mês "+(k+1):"Tema do ano");
+const W=Math.max(...P.map(p=>p[0]))*74+68,H=Math.max(...P.map(p=>p[1]))*104+98;
+let h=`<svg class="viz" viewBox="0 0 ${W} ${H}" style="max-width:${Math.min(W*1.5,460)|0}px" role="group" aria-label="Cartas sorteadas">`;
+P.forEach((p,k)=>{const c=last[k],x=p[0]*74+4,y=p[1]*104+4,r=rev.has(k),di=DECK.findIndex(d=>d.n===c.n),src=r?imgSrc(di<22?"M":"m",di<22?di:di-22,dk):backSrc(dk),rot=(p[2]||0)+(r&&c.inv?180:0);
+h+=`<g onclick="flip(${k})" style="cursor:pointer" tabindex="0" role="button" aria-label="Carta ${k+1}${r?": "+c.n:""}" onkeydown="if(event.key=='Enter')flip(${k})"><g transform="rotate(${rot} ${x+30} ${y+45})"><rect class="sc" x="${x}" y="${y}" width="60" height="90" rx="3"/><text class="sn" x="${x+30}" y="${y+51}" text-anchor="middle">${k+1}</text><image href="${src}" x="${x}" y="${y}" width="60" height="90" preserveAspectRatio="xMidYMid slice"/></g></g>`});
+h+="</svg>";
+h+=last.map((c,k)=>rev.has(k)?`<div class="card"><h3>${lab(k)}: ${c.n}${c.inv?" (invertida)":""}</h3><p>${c.inv?c.r:c.u}.</p></div>`:`<div class="card"><h3>${lab(k)}</h3><p class="muted">Toque na carta ${k+1} para virar.</p></div>`).join("");
+h+='<p><button class="btn ghost" onclick="toDiary()">Enviar ao diário</button></p>';
+document.getElementById("drout").innerHTML=h}
+function toDiary(){document.getElementById("dc").value=last.map(c=>c.n+(c.inv?" (inv.)":"")).join(", ");document.getElementById("dq").value=SP[lastSp][0];go("diario")}
 const K="tarot-diario";
 function ld(){try{const a=JSON.parse(localStorage.getItem(K));return Array.isArray(a)?a:[]}catch(e){return[]}}
 function sv(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
-function drawD(){const a=ld();document.getElementById("dlist").innerHTML=a.length?a.map((e,i)=>`<div class="card"><b>${e.d}</b> <span class="muted">${esc(e.q)}</span><p><b>${esc(e.c)}</b></p><p class="pw">${esc(e.t)}</p><button class="btn ghost" onclick="delD(${i})">Excluir</button></div>`).join(""):'<p class="muted">Nenhuma leitura salva ainda. Sorteie cartas ou registre uma leitura sua.</p>'}
-function saveD(){const g=i=>document.getElementById(i);if(!g("dc").value.trim()&&!g("dt").value.trim())return;const a=ld();a.unshift({d:new Date().toLocaleDateString("pt-BR"),q:g("dq").value,c:g("dc").value,t:g("dt").value});sv(a);["dq","dc","dt"].forEach(i=>g(i).value="");drawD()}
+function drawD(){const a=ld(),q=(document.getElementById("dsq").value||"").toLowerCase();
+const f=a.map((e,i)=>({e,i})).filter(({e})=>!q||((e.q||"")+(e.c||"")+(e.t||"")+(e.g||"")).toLowerCase().includes(q));
+document.getElementById("dlist").innerHTML=f.length?f.map(({e,i})=>`<div class="card"><b>${esc(e.d||"")}</b> <span class="muted">${esc(e.q||"")}</span><p><b>${esc(e.c||"")}</b></p><p class="pw">${esc(e.t||"")}</p>${e.g?e.g.split(",").filter(t=>t.trim()).map(t=>`<span class="chip">${esc(t.trim())}</span>`).join(""):""}<p><button class="btn ghost" onclick="delD(${i})">Excluir</button></p></div>`).join(""):'<p class="muted">Nenhuma leitura encontrada.</p>';
+const c={};a.forEach(e=>(e.c||"").split(",").forEach(n=>{n=n.replace(/\((inv\.|invertida)\)/,"").trim();if(n)c[n]=(c[n]||0)+1}));
+const top=Object.entries(c).sort((x,y)=>y[1]-x[1]).slice(0,5);
+document.getElementById("dst").innerHTML=a.length?"<b>"+a.length+(a.length===1?" leitura":" leituras")+"</b>"+(top.length?" · Mais frequentes: "+top.map(([n,v])=>esc(n)+" ("+v+")").join(", "):""):"";}
+function saveD(){const g=i=>document.getElementById(i);if(!g("dc").value.trim()&&!g("dt").value.trim())return;const a=ld();a.unshift({d:new Date().toLocaleDateString("pt-BR"),q:g("dq").value,c:g("dc").value,g:g("dg").value,t:g("dt").value});sv(a);["dq","dc","dg","dt"].forEach(i=>g(i).value="");drawD()}
 function delD(i){const a=ld();a.splice(i,1);sv(a);drawD()}
+function expD(){const b=document.getElementById("dbk");b.value=JSON.stringify(ld(),null,1);b.select()}
+function impD(){const b=document.getElementById("dbk");try{const n=JSON.parse(b.value);if(!Array.isArray(n))throw 0;const a=ld(),k=e=>[e.d,e.c,e.t].join("|"),ex=new Set(a.map(k));const add=n.filter(e=>e&&typeof e==="object"&&!ex.has(k(e))).map(e=>({d:String(e.d||""),q:String(e.q||""),c:String(e.c||""),g:String(e.g||""),t:String(e.t||"")}));sv(add.concat(a));b.value="";drawD();0}catch(e){b.value="Backup inválido."}}
 let qi=0,qs=0,qq=[];
-function startQ(){qq=shuf(DECK).slice(0,10).map(c=>{const k=Math.random()<.4?"r":"u",o=[c[k]];while(o.length<4){const x=DECK[Math.random()*DECK.length|0][k];if(!o.includes(x))o.push(x)}return{t:c.n+(k=="r"?" invertida":" em pé")+" indica:",o:shuf(o),a:c[k]}});qi=qs=0;showQ()}
-function showQ(){const b=document.getElementById("qz");if(qi>=qq.length){b.innerHTML=`<h3>Resultado: ${qs} de ${qq.length}</h3><p>${qs>=8?"Excelente! Você já domina boa parte das cartas.":qs>=5?"Bom caminho. Revise as cartas que errou no dicionário.":"Continue estudando o dicionário e tente de novo."}</p><button class="btn" onclick="startQ()">Jogar de novo</button>`;return}
-const q=qq[qi];b.innerHTML=`<p class="muted">Pergunta ${qi+1} de ${qq.length}</p><h3>${q.t}</h3>`+q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")+`<div id="fb"></div>`;
+function opts(pool,key,n,a){const o=[a];let g=0;while(o.length<n&&g++<500){const v=key(pool[Math.random()*pool.length|0]);if(!o.includes(v))o.push(v)}return shuf(o)}
+function startQ(){const t=document.getElementById("qt").value,d=+document.getElementById("qd").value,n=[3,4,6][d-1],mj=DECK.slice(0,22);
+const pool=t==="maiores"||t==="astro"||t==="cabala"?mj:t==="menores"?MN:NS.includes(t)?MN.filter(c=>NS[c.s]===t):DECK;
+qq=shuf(pool).slice(0,10).map(c=>{const di=DECK.indexOf(c);
+if(t==="astro"){const a=M[di][4];return{t:"Qual correspondência astrológica de <b>"+c.n+"</b>?",o:opts(mj,x=>M[DECK.indexOf(x)][4],n,a),a}}
+if(t==="cabala"){const a=HL[di][1];return{t:"Qual letra hebraica corresponde a <b>"+c.n+"</b>?",o:opts(mj,x=>HL[DECK.indexOf(x)][1],n,a),a}}
+if(t==="imagem"){const dk=d>1&&Math.random()<.5?"m":"w",src=imgSrc(di<22?"M":"m",di<22?di:di-22,dk);return{t:'<img class="qimg" src="'+src+'" alt="Carta a identificar" onerror="this.outerHTML=\'<p class=muted>Imagem indisponível.</p>\'"><br>Qual é esta carta?',o:opts(pool,x=>x.n,n,c.n),a:c.n}}
+const k=Math.random()<[0,.4,.5][d-1]?"r":"u";return{t:c.n+(k==="r"?" invertida":" em pé")+" indica:",o:opts(d===3?pool:DECK,x=>x[k],n,c[k]),a:c[k]}});
+qi=qs=0;showQ()}
+function showQ(){const b=document.getElementById("qz");if(!qq.length)return;
+if(qi>=qq.length){b.innerHTML=`<h3>Resultado: ${qs} de ${qq.length}</h3><p>${qs>=8?"Excelente! Você já domina boa parte das cartas.":qs>=5?"Bom caminho. Revise as cartas que errou no dicionário.":"Continue estudando o dicionário e tente de novo."}</p><button class="btn" onclick="startQ()">Jogar de novo</button>`;return}
+const q=qq[qi];b.innerHTML=`<p class="muted">Pergunta ${qi+1} de ${qq.length}</p><h3>${q.t}</h3>`+q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")+'<div id="fb"></div>';
 b.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{const ok=q.o[x.dataset.i]===q.a;if(ok)qs++;b.querySelectorAll(".opt").forEach(y=>{y.disabled=true;if(q.o[y.dataset.i]===q.a)y.classList.add("ok")});if(!ok)x.classList.add("no");document.getElementById("fb").innerHTML='<button class="btn" id="nx">Próxima</button>';document.getElementById("nx").onclick=()=>{qi++;showQ()}})}
 const GA={"Ar":"△","Mercúrio":"☿","Lua":"☽","Vênus":"♀","Áries":"♈","Touro":"♉","Gêmeos":"♊","Câncer":"♋","Leão":"♌","Virgem":"♍","Júpiter":"♃","Libra":"♎","Netuno":"♆","Escorpião":"♏","Sagitário":"♐","Capricórnio":"♑","Marte":"♂","Aquário":"♒","Peixes":"♓","Sol":"☉","Plutão":"♇","Saturno":"♄"};
 const FR='<rect class="cf" x="2" y="2" width="116" height="186" rx="4"/><rect class="cl" x="7" y="7" width="106" height="176" rx="2"/>';
@@ -643,25 +687,39 @@ else b=`<text class="cg sy" x="60" y="108" text-anchor="middle" font-size="58">$
 return `<svg viewBox="0 0 120 190" role="img" aria-label="${c.n}">${FR}<text class="cg" x="60" y="27" text-anchor="middle" font-size="13">${j<10?(j?j+1:"ÁS"):""}</text>${b}<text class="cw" x="60" y="178" text-anchor="middle" font-size="7.5">${c.n.toUpperCase()}</text></svg>`};
 const IMG="img/waite/",NS=["paus","copas","espadas","ouros"];
 const WI={};/*WI*/
+const WM={};/*WM*/
+const WB={};/*WB*/
 const imgKey=(t,i)=>t==="M"?String(i).padStart(2,"0"):NS[MN[i].s]+"-"+String(MN[i].k+1).padStart(2,"0");
-const imgSrc=(t,i)=>WI[imgKey(t,i)]||IMG+imgKey(t,i)+".jpg";
+const imgSrc=(t,i,dk)=>{const k=imgKey(t,i);return dk==="m"?(WM[k]||"img/marselha/"+k+".jpg"):(WI[k]||IMG+k+".jpg")};
+const backSrc=dk=>dk==="m"?(WB.m||"img/marselha/verso.jpg"):(WB.w||"img/waite/verso.jpg");
 function fillImg(x,t,i){const mj=t==="M",nome=mj?M[i][1]:MN[i].n;
 x.innerHTML="<figure>"+(mj?cs(i):cm(i))+"<figcaption>Símbolos</figcaption></figure>";
-const im=new Image();im.alt=nome+" (Rider-Waite-Smith)";
-im.onload=()=>{const f=document.createElement("figure"),c=document.createElement("figcaption");c.textContent="Waite";f.appendChild(im);f.appendChild(c);x.appendChild(f)};
-im.src=imgSrc(t,i)}
+[["w","Waite",1],["m","Marselha",2]].forEach(([dk,cap,o])=>{const im=new Image();im.alt=nome+" ("+cap+")";
+im.onload=()=>{const f=document.createElement("figure"),c=document.createElement("figcaption");c.textContent=cap;f.style.order=o;f.appendChild(im);f.appendChild(c);x.appendChild(f)};im.src=imgSrc(t,i,dk)})}
 document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS"||!d.open)return;const x=d.querySelector(".cimg");if(!x||x.firstChild)return;const mj=x.dataset.t==="M",i=+x.dataset.i;fillImg(x,x.dataset.t,i)},true);
 function redArc(n){const c=[n];while(n>22){n=[...String(n)].reduce((a,d)=>a+ +d,0);c.push(n)}return c}
 function arcBlock(titulo,digs,ctx){const soma=digs.reduce((a,d)=>a+ +d,0),c=redArc(soma),n=c[c.length-1],i=n===22?0:n,m=M[i];
 const passos=digs.join("+")+" = "+soma+(c.length>1?" → "+c.slice(1).map((v,k)=>[...String(c[k])].join("+")+" = "+v).join(" → "):"");
 return `<div class="card"><h3>${titulo}: ${m[0].split(" / ")[0]} ${m[1]}</h3><div class="cimg" data-i="${i}"></div><p class="muted">${ctx}<br>${passos}${n===22?" (22 = O Louco)":""}</p><p><span class="up">Em pé:</span> ${m[2]}.</p><p><span class="rv">Sombra:</span> ${m[3]}.</p>${dp(m[1])}</div>`}
-function calcArc(){const v=document.getElementById("an").value,y=document.getElementById("ay").value,o=document.getElementById("arout");
-if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!/^\d{4}$/.test(y)){o.innerHTML='<p class="muted">Informe a data de nascimento e um ano com 4 dígitos.</p>';return}
-const [a,mo,d]=v.split("-"),dt=d+"/"+mo+"/"+a;
-o.innerHTML=arcBlock("Arcano pessoal",[...(d+mo+a)],"Nascimento "+dt)+arcBlock("Arcano do ano "+y,[...(d+mo+y)],"Dia e mês "+d+"/"+mo+" + ano "+y);
+function arcN(digs){const soma=digs.reduce((a,d)=>a+ +d,0),c=redArc(soma),n=c[c.length-1];return{n,i:n===22?0:n,soma,c,digs}}
+function arcPassos(r){return r.digs.join("+")+" = "+r.soma+(r.c.length>1?" → "+r.c.slice(1).map((v,k)=>[...String(r.c[k])].join("+")+" = "+v).join(" → "):"")}
+function arcSum(a,b){const c=redArc(a+b),n=c[c.length-1];return{n,i:n===22?0:n,txt:a+" + "+b+" = "+(a+b)+(c.length>1?" → "+c.slice(1).map((v,k)=>[...String(c[k])].join("+")+" = "+v).join(" → "):"")}}
+function arcMini(titulo,r,txt,extra){const m=M[r.i];return `<div class="card"><h3>${titulo}: ${m[0].split(" / ")[0]} ${m[1]}</h3><p class="muted">${txt}</p><p><span class="up">Em pé:</span> ${m[2]}.</p>${extra||""}</div>`}
+function calcArc(){const g=i=>document.getElementById(i).value,v=g("an"),y=g("ay"),mo=+g("am"),b=g("ab"),o=document.getElementById("arout"),ok=/^\d{4}-\d{2}-\d{2}$/;
+if(!ok.test(v)||!/^\d{4}$/.test(y)){o.innerHTML='<p class="muted">Informe a data de nascimento e um ano com 4 dígitos.</p>';return}
+const [a,m,d]=v.split("-"),dt=d+"/"+m+"/"+a,pes=arcN([...(d+m+a)]),ano=arcN([...(d+m+y)]),alma=arcN([...(d+m)]),per=arcN([...String(+d)]);
+let h=arcBlock("Arcano pessoal",[...(d+m+a)],"Nascimento "+dt)+arcBlock("Arcano do ano "+y,[...(d+m+y)],"Dia e mês "+d+"/"+m+" + ano "+y);
+const mes=arcSum(ano.n,mo);
+h+=arcMini("Arcano da alma",alma,"Dia + mês: "+arcPassos(alma))+arcMini("Arcano da personalidade",per,"Só o dia: "+arcPassos(per))+arcMini("Arcano do mês ("+mo+"/"+y+")",mes,"Arcano do ano + mês: "+mes.txt);
+h+='<div class="card"><h3>Ciclo de 9 anos</h3><div class="tw"><table><thead><tr><th>Ano</th><th>Arcano</th><th>Tema</th></tr></thead><tbody>';
+for(let k=0;k<9;k++){const r=arcN([...(d+m+(+y+k))]),mm=M[r.i];h+="<tr><td>"+(+y+k)+"</td><td>"+mm[0].split(" / ")[0]+" "+mm[1]+"</td><td>"+mm[2].split(",")[0]+"</td></tr>"}
+h+="</tbody></table></div></div>";
+if(ok.test(b)){const [a2,m2,d2]=b.split("-"),p2=arcN([...(d2+m2+a2)]),c=arcSum(pes.n,p2.n),mc=M[c.i],love=s=>((DP[M[s.i][1]]||"").split("|")[1]||"");
+h+=arcMini("Pessoa 2: arcano pessoal",p2,"Nascimento "+d2+"/"+m2+"/"+a2+": "+arcPassos(p2))+arcMini("Arcano do casal",c,"Arcano pessoal 1 + 2: "+c.txt,"<p><b>No amor:</b> "+love(c)+"</p><p class=\"muted\">Você é "+M[pes.i][1]+" e a outra pessoa é "+M[p2.i][1]+". A combinação forma "+mc[1]+": o tema que a relação convida a viver.</p>")}
+o.innerHTML=h;
 o.querySelectorAll(".cimg").forEach(x=>fillImg(x,"M",+x.dataset.i))}
-document.getElementById("ay").value=new Date().getFullYear();
-drawD();startQ();
+document.getElementById("ay").value=new Date().getFullYear();document.getElementById("am").value=new Date().getMonth()+1;
+drawD();
 document.querySelectorAll("section>h2").forEach(h=>h.insertAdjacentHTML("afterend",'<div class="astronomical-divider" aria-hidden="true">✦ . * . ⟡ . * . ✦</div>'));
 go(location.hash.slice(1),true);
 </script>

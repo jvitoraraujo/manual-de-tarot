@@ -41,3 +41,8 @@ Numeração: 01 = Ás, 02 a 10 = números, 11 = Pajem, 12 = Cavaleiro, 13 = Rain
 | Copas | `copas-01.jpg` a `copas-14.jpg` |
 | Espadas | `espadas-01.jpg` a `espadas-14.jpg` |
 | Ouros | `ouros-01.jpg` a `ouros-14.jpg` |
+
+
+## Baralho Marselha
+
+A pasta `img/marselha/` usa exatamente os mesmos nomes. Além das 78 cartas, tem `verso.jpg` e `creditos.jpg`. Licença: CC BY-NC-SA 3.0 (veja o README).
