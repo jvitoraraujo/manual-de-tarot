@@ -2,6 +2,73 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.13.1] - 2026-12-17
+
+### Corrigido
+- Formulários: campos e listas na mesma linha agora ficam alinhados (mesma altura de 44 px e mesma base), inclusive na seção Arcano pessoal, onde a lista de mês ficava mais alta e o rótulo "Outra data" ocupava três linhas.
+
+### Alterado
+- O botão Voltar do navegador continua funcionando e, se o navegador impedir alterar o histórico (por exemplo, em páginas embutidas), a navegação entre seções segue normal.
+- Arcano pessoal: o rótulo da segunda data ficou mais curto, com a explicação em uma linha de apoio.
+
+## [0.13.0] - 2026-12-17
+
+### Adicionado
+- Compartilhamento: metadados Open Graph e Twitter, endereço canônico, ícone para iPhone e imagem `assets/deva/og-image.png` (a versão SVG não é exibida pelas redes sociais).
+- Link "Ir para o conteúdo" para quem navega pelo teclado e aviso para quem está sem JavaScript.
+- Título da aba acompanha a seção aberta.
+- Quiz: o resultado de cada pergunta aparece em texto ("Correto" ou "Incorreto" com a resposta), não só em cor.
+
+### Alterado
+- O botão Voltar do navegador agora percorre as seções visitadas.
+- Ao trocar de seção, o foco vai para o título dela, e o item ativo do menu fica visível no desktop.
+- Menu no celular: enquanto aberto, o restante da página fica inacessível ao teclado e a leitores de tela.
+- Quiz: o foco acompanha a pergunta e o botão "Próxima", e o último botão diz "Ver resultado".
+- Imagens do Marselha recomprimidas (de 9,3 MB para 4,9 MB), sem mudar o tamanho em pixels.
+- Rodapé: registro 2026.12 e crédito da digitalização do Waite.
+
+## [0.12.4] - 2026-12-17
+
+### Alterado
+- Menu reordenado: Começar, História, Baralhos, Manual, Cartas, Tiragens, Combinações, Cheat sheet, Astrologia, Cabala, Arcano pessoal, Sortear, Diário, Quiz e Glossário.
+
+## [0.12.3] - 2026-12-17
+
+### Corrigido
+- Sortear: as cartas viram com Enter e com Espaço, e o foco permanece na carta.
+
+### Alterado
+- Origem e situação das imagens do Rider-Waite-Smith documentadas no README e em `img/waite/LEIAME.md`.
+
+## [0.12.2] - 2026-12-17
+
+### Corrigido
+- Diário: se o navegador recusar a gravação, o texto digitado e o backup colado permanecem nos campos e um aviso aparece.
+- Diário: excluir uma leitura agora pede confirmação.
+
+## [0.12.1] - 2026-12-15
+
+### Alterado
+- Nova tagline no cabeçalho.
+- No dicionário de cartas, a ordem das imagens é Símbolos, Marselha e Waite, com o Waite em destaque (maior e com moldura dourada).
+- O texto sobre as imagens saiu da seção Cartas; os créditos das imagens (incluindo a atribuição CC BY-NC-SA do Marselha) ficam no rodapé.
+
+## [0.12.0] - 2026-12-15
+
+### Adicionado
+- Leitura por tema no dicionário de cartas: filtro por amor, trabalho, dinheiro e saúde.
+- Tom de sim, depende ou cautela em cada uma das 78 cartas, com filtro por tom.
+
+## [0.11.0] - 2026-12-15
+
+### Adicionado
+- Seção Combinações: leitura de um par de cartas, com 13 combinações clássicas de Maiores, papel de cada carta, relação entre elementos (Golden Dawn), números e naipes, e conselhos lado a lado. Inclui sorteio de par.
+
+## [0.10.0] - 2026-12-15
+
+### Adicionado
+- Significado geral das 78 cartas, logo abaixo do simbolismo, no dicionário de cartas e no arcano pessoal.
+
 ## [0.9.0] - 2026-12-15
 
 ### Adicionado

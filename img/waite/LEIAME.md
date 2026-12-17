@@ -2,7 +2,7 @@
 
 Esta pasta tem as 78 imagens do baralho. O app procura cada arquivo pelo nome abaixo e, se não encontrar, mostra o esquema simbólico no lugar. Formato: `.jpg`, de preferência com 300 a 500 px de largura para o site carregar rápido.
 
-**Origem:** arquivo `Cards-jpg.zip` fornecido pelo autor do projeto, com as 78 cartas em 300 × 527 px. Confirme a licença da digitalização antes de publicar. Imagens recoloridas ou de edições modernas (como o Universal Waite) têm direitos autorais.
+**Origem:** arquivo `Cards-jpg.zip` do pacote [Rider-Waite Smith Tarot Cards CC0](https://luciellaes.itch.io/rider-waite-smith-tarot-cards-cc0), de Luciella Elisabeth Scarlett (78 cartas e verso, 300 × 527 px). Licença e créditos no README. Imagens recoloridas ou de edições modernas (como o Universal Waite) têm direitos autorais.
 
 ## Arcanos Maiores
 

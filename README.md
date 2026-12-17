@@ -32,7 +32,7 @@ Cada carta é exibida com um esquema simbólico DEVA gerado no próprio código 
 
 | Componente | Tecnologia / Protocolo | Finalidade |
 |---|---|---|
-| **Interface** | HTML5 semântico, arquivo único (`index.html`) | Seções navegáveis por barra fixa no desktop, menu sanduíche no celular e hash (`#cartas`, `#cabala`...) |
+| **Interface** | HTML5 semântico, arquivo único (`index.html`) | Seções navegáveis por barra fixa no desktop, menu sanduíche no celular, hash (`#cartas`, `#cabala`...) e botão Voltar do navegador |
 | **Estilo** | CSS com tokens `--deva-*`, tema escuro único | Identidade DEVA v1.3, layout responsivo e alvos de toque de 44 px |
 | **Lógica** | JavaScript puro (sem frameworks) | Dicionário com busca, sorteador, quiz e renderização das tiragens |
 | **Gráficos** | SVG gerado por JavaScript | Formações das tiragens, Árvore da Vida, roda zodiacal e faces das cartas |
@@ -61,8 +61,9 @@ python3 -m http.server 8080   # http://localhost:8080
 | Seção | O que contém |
 |---|---|
 | **Começar e Manual** | Passo a passo de leitura, perguntas, cartas vizinhas, invertidas, sim ou não, ética |
-| **Cartas** | 22 Maiores aprofundados e 56 Menores com significado em pé e invertido, simbolismo da cena, leitura no amor e no trabalho e conselho, busca e ilustração |
+| **Cartas** | 22 Maiores aprofundados e 56 Menores com significado em pé e invertido, simbolismo da cena, significado geral, leitura no amor e no trabalho e conselho, busca, ilustração, filtro por tema (amor, trabalho, dinheiro, saúde) e tom de sim, depende ou cautela |
 | **Cheat sheet** | Consulta rápida de naipes, números, corte e correspondências |
+| **Combinações** | Escolha duas cartas e veja a leitura do par: combinações clássicas, papel de cada carta, elementos que se reforçam ou se desafiam e conselhos lado a lado |
 | **Tiragens** | 24 tiragens com formação desenhada e legenda das posições (da carta do dia à Cruz Celta, Árvore da Vida, casas astrológicas, Templo de Afrodite e sete chakras) |
 | **Baralhos** | Comparação entre baralhos e a mesma carta em tradições diferentes |
 | **Cabala e Astrologia** | Árvore da Vida, caminhos, decanatos e roda zodiacal interativos |
@@ -77,7 +78,7 @@ Os nomes seguem o guia [`img/waite/LEIAME.md`](img/waite/LEIAME.md): `00.jpg` a 
 ### Créditos e licenças das imagens
 
 - **CBD Tarot de Marseille:** reprodução fiel das cartas do baralho de Nicolas Conver (Marselha, 1760), restaurada e adaptada por **Yoav Ben-Dov** (2010). Licença **CC BY-NC-SA 3.0**: exige atribuição, **uso não comercial** e compartilhamento pela mesma licença para derivados (inclusive imagens redimensionadas). Fonte: [bendov.info](http://www.bendov.info). O arquivo `img/marselha/creditos.jpg` traz o crédito original.
-- **Rider-Waite-Smith:** publicado em 1909. A licença depende da digitalização; confirme a origem do arquivo antes de publicar.
+- **Rider-Waite-Smith:** ilustrações de Pamela Colman Smith (1878–1951), publicadas em 1909. No Brasil, estão em domínio público desde 2022 (Lei 9.610/1998, art. 41). As digitalizações vêm do pacote [Rider-Waite Smith Tarot Cards CC0](https://luciellaes.itch.io/rider-waite-smith-tarot-cards-cc0), de Luciella Elisabeth Scarlett, feito a partir de imagens da Wikipédia; o verso, criação dela, foi liberado sob CC0. A autora do pacote libera o uso pessoal e comercial, pede que as imagens não sejam apenas revendidas como estão e recomenda que cada um avalie a situação no seu país.
 - O código do projeto segue a licença MIT (arquivo `LICENSE`). As imagens têm licenças próprias, descritas acima.
 
 ## ✧ Observações
