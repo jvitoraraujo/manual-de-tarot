@@ -61,10 +61,10 @@ python3 -m http.server 8080   # http://localhost:8080
 | Seção | O que contém |
 |---|---|
 | **Começar e Manual** | Passo a passo de leitura, perguntas, cartas vizinhas, invertidas, sim ou não, ética |
-| **Cartas** | 22 Maiores aprofundados e 56 Menores com significado em pé e invertido, simbolismo da cena, significado geral, leitura no amor e no trabalho e conselho, busca, ilustração, filtro por tema (amor, trabalho, dinheiro, saúde) e tom de sim, depende ou cautela |
+| **Cartas** | 22 Maiores aprofundados e 56 Menores com significado em pé e invertido, simbolismo da cena, significado geral, leitura no amor e no trabalho, conselho e aviso, correspondências populares (cor, cristal, erva, lua e arquétipo junguiano), busca, ilustração, filtro por tema (amor, trabalho, dinheiro, saúde) e tom de sim, depende ou cautela |
 | **Cheat sheet** | Consulta rápida de naipes, números, corte e correspondências |
 | **Combinações** | Escolha duas cartas e veja a leitura do par: combinações clássicas, papel de cada carta, elementos que se reforçam ou se desafiam e conselhos lado a lado |
-| **Tiragens** | 24 tiragens com formação desenhada e legenda das posições (da carta do dia à Cruz Celta, Árvore da Vida, casas astrológicas, Templo de Afrodite e sete chakras) |
+| **Tiragens** | 24 tiragens com formação desenhada, texto de quando usar e como ler, e legenda das posições (da carta do dia à Cruz Celta, Árvore da Vida, casas astrológicas, Templo de Afrodite e sete chakras) |
 | **Baralhos** | Comparação entre baralhos e a mesma carta em tradições diferentes |
 | **Cabala e Astrologia** | Árvore da Vida, caminhos, decanatos e roda zodiacal interativos |
 | **Sortear, Arcano pessoal, Diário e Quiz** | Sorteio dentro de qualquer tiragem (com cartas viradas e baralho à escolha), cálculo do arcano pessoal e do ano, diário com etiquetas, busca, estatísticas e backup, e quiz por tema e dificuldade |

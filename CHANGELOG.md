@@ -2,6 +2,24 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.15.1] - 2026-12-18
+
+### Corrigido
+- Revisão geral dos textos: "errarência" corrigido para "errância" (Louco, Marselha) e "Áses" para "Ases" (plural de Ás, em três trechos).
+- "aba Leituras" corrigido para "aba Tiragens" em Por onde começar, que usava o nome antigo da seção.
+- História: o Rider-Waite-Smith deixou de ser descrito como o primeiro baralho com cenas nos Menores (o Sola Busca, do século XV, já tinha), e passou a ser o que popularizou essas cenas.
+
+## [0.15.0] - 2026-12-17
+
+### Adicionado
+- Correspondências populares em cada carta: cor, cristal, erva e fase da lua. Nos Maiores, também o arquétipo junguiano; nos Menores, a função psicológica de Jung do naipe.
+
+## [0.14.0] - 2026-12-17
+
+### Adicionado
+- Texto descritivo em cada uma das 24 tiragens, com "Quando usar" e "Como ler".
+- Campo "Aviso" abaixo de "Conselho" nas 78 cartas (dicionário e arcano pessoal), com o ponto de atenção de cada carta.
+
 ## [0.13.1] - 2026-12-17
 
 ### Corrigido
