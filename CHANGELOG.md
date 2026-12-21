@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.17.0] - 2026-12-18
+
+### Adicionado
+- História ampliada: linha do tempo com 16 marcos (das cartas de jogo ao tarot de hoje), seis mitos e verdades, dez biografias curtas e leituras recomendadas.
+
+### Corrigido
+- Etteilla: o baralho passa a constar como "c. 1789", data mais consistente nas fontes consultadas.
+
 ## [0.16.2] - 2026-12-18
 
 ### Alterado

@@ -66,6 +66,7 @@ python3 -m http.server 8080   # http://localhost:8080
 | **Combinações** | Escolha duas cartas e veja a leitura do par: combinações clássicas, papel de cada carta, elementos que se reforçam ou se desafiam e conselhos lado a lado |
 | **Tiragens** | 24 tiragens com formação desenhada, texto de quando usar e como ler, e legenda das posições (da carta do dia à Cruz Celta, Árvore da Vida, casas astrológicas, Templo de Afrodite e sete chakras) |
 | **Baralhos** | Comparação entre baralhos e a mesma carta em tradições diferentes |
+| **História** | Linha do tempo do tarot (das cartas de jogo aos baralhos de hoje), mitos e verdades, biografias curtas e leituras recomendadas |
 | **Cabala e Astrologia** | Árvore da Vida, caminhos, decanatos e roda zodiacal interativos |
 | **Sortear, Arcano pessoal, Diário e Quiz** | Sorteio dentro de qualquer tiragem (com cartas viradas e baralho à escolha), cálculo do arcano pessoal e do ano, diário com etiquetas, busca, estatísticas e backup, e quiz por tema e dificuldade |
 
