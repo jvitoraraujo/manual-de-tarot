@@ -2,6 +2,11 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.16.2] - 2026-12-18
+
+### Alterado
+- A "Tradução Gen Z" foi ajustada para evitar termos e referências muito de nicho (jogos, séries e siglas específicas), mantendo gírias e referências conhecidas por quase todo mundo.
+
 ## [0.16.1] - 2026-12-18
 
 ### Alterado
