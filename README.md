@@ -61,7 +61,7 @@ python3 -m http.server 8080   # http://localhost:8080
 | Seção | O que contém |
 |---|---|
 | **Começar e Manual** | Passo a passo de leitura, perguntas, cartas vizinhas, invertidas, sim ou não, ética |
-| **Cartas** | 22 Maiores aprofundados e 56 Menores com significado em pé e invertido, simbolismo da cena, significado geral, leitura no amor e no trabalho, conselho e aviso, correspondências populares (cor, cristal, erva, lua e arquétipo junguiano), busca, ilustração, filtro por tema (amor, trabalho, dinheiro, saúde) e tom de sim, depende ou cautela |
+| **Cartas** | 22 Maiores aprofundados e 56 Menores com significado em pé e invertido, simbolismo da cena, significado geral, leitura no amor e no trabalho, conselho, aviso, uma "tradução Gen Z" bem-humorada, correspondências populares (cor, cristal, erva, lua e arquétipo junguiano), busca, ilustração, filtro por tema (amor, trabalho, dinheiro, saúde) e tom de sim, depende ou cautela |
 | **Cheat sheet** | Consulta rápida de naipes, números, corte e correspondências |
 | **Combinações** | Escolha duas cartas e veja a leitura do par: combinações clássicas, papel de cada carta, elementos que se reforçam ou se desafiam e conselhos lado a lado |
 | **Tiragens** | 24 tiragens com formação desenhada, texto de quando usar e como ler, e legenda das posições (da carta do dia à Cruz Celta, Árvore da Vida, casas astrológicas, Templo de Afrodite e sete chakras) |

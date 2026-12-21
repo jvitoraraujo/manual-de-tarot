@@ -2,6 +2,16 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.16.1] - 2026-12-18
+
+### Alterado
+- A "Tradução Gen Z" das 78 cartas foi reescrita com mais gírias e referências da cultura pop (séries, jogos, redes sociais), em tom mais casual e contemporâneo. Os textos continuam originais.
+
+## [0.16.0] - 2026-12-18
+
+### Adicionado
+- "Tradução Gen Z" em cada uma das 78 cartas, logo abaixo do Aviso: um resumo de uma frase, bem-humorado e sarcástico. Os textos são originais.
+
 ## [0.15.1] - 2026-12-18
 
 ### Corrigido
