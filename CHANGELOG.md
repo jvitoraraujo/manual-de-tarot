@@ -2,6 +2,47 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.19.1] - 2026-12-21
+
+### Alterado
+- O service worker entrega os arquivos sem esperar a gravação no cache.
+
+## [0.19.0] - 2026-12-21
+
+### Adicionado
+- PWA: o manual pode ser instalado e funciona offline (manifesto, ícones e service worker).
+
+## [0.18.2] - 2026-12-21
+
+### Adicionado
+- Diagrama de arquitetura (Mermaid) no README.
+
+## [0.18.1] - 2026-12-21
+
+### Segurança
+- Política de segurança de conteúdo (CSP): bloqueia scripts externos, conexões de rede e envio de formulários.
+
+### Corrigido
+- Um registro inválido no armazenamento do navegador impedia o manual inteiro de abrir.
+- Um diário ilegível era sobrescrito ao salvar; agora uma cópia fica em `tarot-diario-corrompido`.
+- Palavras como "constructor" no campo de cartas geravam estatísticas erradas.
+
+## [0.18.0] - 2026-12-21
+
+### Alterado
+- Os dados saíram do `index.html` para `dados/cartas.js`, `dados/tiragens.js` e `dados/referencia.js`, sem mudança de conteúdo. Continua funcionando sem servidor.
+
+## [0.17.1] - 2026-12-21
+
+### Corrigido
+- Busca: o aviso de "nenhuma carta" aparecia nos Maiores mesmo com resultados nos Menores, e os Menores ficavam vazios sem aviso.
+- Importação de backup: leituras que diferiam só na pergunta ou nas etiquetas eram descartadas; repetidas no mesmo backup entravam duas vezes; um texto inválido apagava o que foi colado.
+- Diário: salvar sem cartas nem notas não dava retorno; a lista não se atualizava com mudanças feitas em outra aba.
+- Navegação: o botão Voltar redesenhava a seção duas vezes.
+
+### Alterado
+- A busca de cartas e do diário aceita termos sem acento (ex.: "forca" encontra "Força").
+
 ## [0.17.0] - 2026-12-18
 
 ### Adicionado

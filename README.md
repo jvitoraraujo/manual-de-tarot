@@ -32,12 +32,53 @@ Cada carta é exibida com um esquema simbólico DEVA gerado no próprio código 
 
 | Componente | Tecnologia / Protocolo | Finalidade |
 |---|---|---|
-| **Interface** | HTML5 semântico, arquivo único (`index.html`) | Seções navegáveis por barra fixa no desktop, menu sanduíche no celular, hash (`#cartas`, `#cabala`...) e botão Voltar do navegador |
+| **Interface** | HTML5 semântico em `index.html`, com os textos em `dados/` (`cartas.js`, `tiragens.js`, `referencia.js`) | Seções navegáveis por barra fixa no desktop, menu sanduíche no celular, hash (`#cartas`, `#cabala`...) e botão Voltar do navegador |
 | **Estilo** | CSS com tokens `--deva-*`, tema escuro único | Identidade DEVA v1.3, layout responsivo e alvos de toque de 44 px |
 | **Lógica** | JavaScript puro (sem frameworks) | Dicionário com busca, sorteador, quiz e renderização das tiragens |
 | **Gráficos** | SVG gerado por JavaScript | Formações das tiragens, Árvore da Vida, roda zodiacal e faces das cartas |
 | **Persistência** | `localStorage` do navegador | Diário de leituras salvo apenas no aparelho de quem usa |
 | **Fontes** | Google Fonts (Cinzel, Inter, JetBrains Mono) | Tipografia da marca, com alternativas do sistema se não carregarem |
+
+## ✧ Arquitetura
+
+```mermaid
+flowchart TD
+    U(["Visitante"]) --> H["index.html<br/>marcação, estilo e lógica"]
+
+    subgraph D["dados/"]
+        C["cartas.js"]
+        T["tiragens.js"]
+        R["referencia.js"]
+    end
+
+    subgraph M["Arquivos visuais"]
+        IW["img/waite/"]
+        IM["img/marselha/"]
+        A["assets/deva/<br/>ícones e imagem social"]
+    end
+
+    C --> H
+    T --> H
+    R --> H
+    IW --> H
+    IM --> H
+    A --> H
+    GF["Google Fonts"] -.-> H
+    SW["sw.js<br/>cache offline"] <--> H
+
+    H --> F["Consulta<br/>Cartas, Combinações, Cheat sheet"]
+    H --> P["Prática<br/>Sortear, Arcano pessoal, Quiz"]
+    H --> E["Estudo<br/>Manual, História, Astrologia, Cabala"]
+    H --> J["Diário"]
+    P -- "Enviar ao diário" --> J
+    J <--> LS[("localStorage<br/>só no navegador")]
+```
+
+O diagrama resume as principais partes; nem todas as seções aparecem nele. A linha tracejada é a única dependência externa, com fontes alternativas do sistema caso não carregue.
+
+## ✧ Instalação e uso offline (PWA)
+
+No site publicado, use **Instalar app** (Chrome e Edge) ou **Compartilhar → Adicionar à Tela de Início** (iPhone). Os textos ficam disponíveis offline após a primeira visita; as imagens das cartas, depois de vistas uma vez. O PWA exige HTTPS ou `localhost` e não é ativado ao abrir o arquivo direto do disco.
 
 ## ✧ Execução do Projeto
 
