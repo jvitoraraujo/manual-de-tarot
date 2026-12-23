@@ -1,7 +1,7 @@
 // Textos e código: rede primeiro (atualizações chegam sozinhas), cache se estiver offline.
 // Imagens e fontes: cache primeiro, guardadas conforme são usadas.
-const BASE="tarot-base-v1",MIDIA="tarot-midia-v1"; // mude o v1 da mídia ao trocar uma imagem
-const ARQ=["./","dados/cartas.js","dados/tiragens.js","dados/referencia.js","pwa.js","manifest.webmanifest","assets/deva/favicon.ico","assets/deva/icon-192.png","img/waite/verso.jpg","img/marselha/verso.jpg"];
+const BASE="tarot-base-v2",MIDIA="tarot-midia-v1"; // mude o v1 da mídia ao trocar uma imagem
+const ARQ=["./","estilo.css","app.js","dados/cartas.js","dados/tiragens.js","dados/referencia.js","pwa.js","manifest.webmanifest","assets/deva/favicon.ico","assets/deva/icon-192.png","img/waite/verso.jpg","img/marselha/verso.jpg"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(BASE).then(c=>c.addAll(ARQ.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 // Só apaga caches deste app: o domínio github.io é compartilhado com outros projetos.
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("tarot-")&&n!==BASE&&n!==MIDIA).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));

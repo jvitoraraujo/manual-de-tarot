@@ -2,6 +2,17 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.20.0] - 2026-12-22
+
+### Segurança
+- A política de segurança deixou de aceitar scripts e estilos embutidos (`'unsafe-inline'` removido de `script-src` e `style-src`). Antes, qualquer script injetado na página ainda executaria. Agora só rodam arquivos do próprio site.
+- Para isso, a lógica saiu do `index.html` para `app.js`, os estilos para `estilo.css`, e os `onclick`, `onchange`, `oninput`, `onkeydown` e `onerror` do HTML foram trocados por ouvintes centrais (`data-act`, `data-chg`, `data-inp`). Os 14 estilos embutidos viraram classes.
+
+### Alterado
+- Nome do PWA: "Manual de Tarot" (antes "Manual de Tarot · DEVA ARCHIVE", com nome curto "Tarot"). Também adicionados `application-name` e `apple-mobile-web-app-title`, usados pelo iPhone na tela inicial.
+- O service worker passou a guardar `estilo.css` e `app.js`; cache base renomeado para `tarot-base-v2`, e o `v1` é apagado na atualização.
+- A página, as telas e os resultados são idênticos aos da 0.19.1: 33 capturas de tela (celular e desktop) comparadas pixel a pixel, sem diferença.
+
 ## [0.19.1] - 2026-12-21
 
 ### Alterado

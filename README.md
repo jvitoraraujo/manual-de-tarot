@@ -32,18 +32,21 @@ Cada carta é exibida com um esquema simbólico DEVA gerado no próprio código 
 
 | Componente | Tecnologia / Protocolo | Finalidade |
 |---|---|---|
-| **Interface** | HTML5 semântico em `index.html`, com os textos em `dados/` (`cartas.js`, `tiragens.js`, `referencia.js`) | Seções navegáveis por barra fixa no desktop, menu sanduíche no celular, hash (`#cartas`, `#cabala`...) e botão Voltar do navegador |
-| **Estilo** | CSS com tokens `--deva-*`, tema escuro único | Identidade DEVA v1.3, layout responsivo e alvos de toque de 44 px |
+| **Interface** | HTML5 semântico em `index.html`, com os textos em `dados/` (`cartas.js`, `tiragens.js`, `referencia.js`) e a lógica em `app.js` | Seções navegáveis por barra fixa no desktop, menu sanduíche no celular, hash (`#cartas`, `#cabala`...) e botão Voltar do navegador |
+| **Estilo** | CSS em `estilo.css`, com tokens `--deva-*`, tema escuro único | Identidade DEVA v1.3, layout responsivo e alvos de toque de 44 px |
 | **Lógica** | JavaScript puro (sem frameworks) | Dicionário com busca, sorteador, quiz e renderização das tiragens |
 | **Gráficos** | SVG gerado por JavaScript | Formações das tiragens, Árvore da Vida, roda zodiacal e faces das cartas |
 | **Persistência** | `localStorage` do navegador | Diário de leituras salvo apenas no aparelho de quem usa |
+| **Segurança** | Política de segurança (CSP) que não aceita scripts nem estilos embutidos: `script-src` e `style-src` só permitem arquivos do próprio site (e a folha de fontes do Google); sem conexões de rede, formulários ou objetos | Reduz o estrago de qualquer código injetado. Os botões usam ouvintes centrais em `app.js`, e não `onclick` no HTML |
 | **Fontes** | Google Fonts (Cinzel, Inter, JetBrains Mono) | Tipografia da marca, com alternativas do sistema se não carregarem |
 
 ## ✧ Arquitetura
 
 ```mermaid
 flowchart TD
-    U(["Visitante"]) --> H["index.html<br/>marcação, estilo e lógica"]
+    U(["Visitante"]) --> H["index.html<br/>marcação"]
+    ST["estilo.css"] --> H
+    AJ["app.js<br/>lógica"] --> H
 
     subgraph D["dados/"]
         C["cartas.js"]

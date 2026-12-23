@@ -2,12 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' file: data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' file: data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manual de Tarot · DEVA ARCHIVE</title>
 <meta name="description" content="Manual de tarot: dicionário das 78 cartas, tiragens, baralhos, Cabala, astrologia, sorteador, diário e quiz.">
 <meta name="theme-color" content="#050811">
+<meta name="application-name" content="Manual de Tarot">
+<meta name="apple-mobile-web-app-title" content="Manual de Tarot">
 <link rel="icon" href="assets/deva/favicon.ico">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://jvitoraraujo.github.io/manual-de-tarot/">
@@ -27,127 +29,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:70px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);}
-h1,h2,h3{line-height:1.15;margin:0 0 .5em}
-header{background:var(--night);color:var(--on-night);padding:34px 20px 22px;text-align:center}
-header h1{font-weight:700}
-header p{margin:0 auto;max-width:560px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--night);display:flex;gap:2px;overflow-x:auto;padding:6px 8px;border-bottom:1px solid var(--deva-border-gold)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--deva-bg-surface)}
-nav button{flex:none;background:none;border:0;padding:8px 14px;border-radius:20px;cursor:pointer}
-nav button[aria-current="true"]{background:var(--chip);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}nav button{min-height:44px}
-nav button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
-main{max-width:860px;margin:0 auto;padding:24px 16px 40px}
-section{display:none}section.on{display:block}
-h2{font-size:2rem;color:var(--rose)}h3{font-size:1.4rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.muted{color:var(--mute)}
-.chip{display:inline-block;background:var(--chip);border-radius:14px;padding:1px 10px;font-size:.88rem;margin:0 4px 4px 0}
-input,select{width:100%;padding:11px 14px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.row>*{flex:1 1 180px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:0 0 8px}
-summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline}
-summary::-webkit-details-marker{display:none}
-summary .n{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:1.3rem;min-width:2.2ch}
-details>div{padding:0 16px 14px}
-.up{color:var(--gold);font-weight:700}.rv{color:var(--rose);font-weight:700}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--gold);font-weight:700}
-.spread{display:grid;gap:6px;justify-content:center;margin:12px 0}
-.pos{background:var(--chip);border:1px dashed var(--gold);border-radius:8px;padding:8px;text-align:center;font-size:.85rem;min-width:84px}
-.pos b{display:block;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:1.3rem}
-.tl{border-left:2px solid var(--gold);padding-left:16px;margin-left:6px}.tl h3{margin:14px 0 2px}
-ol.steps li{margin-bottom:8px}
-.btn{background:var(--night);color:var(--on-night);border:1px solid var(--gold);border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer;margin:4px 6px 4px 0}.btn.ghost{background:var(--chip);color:var(--ink);border-color:var(--line)}
-.opt{display:block;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px;font:inherit;min-height:44px}
-textarea{width:100%;padding:11px 14px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-bottom:10px}.pw{white-space:pre-wrap}
-svg.viz{display:block;width:100%;max-width:440px;margin:0 auto}svg.viz text{fill:var(--ink);pointer-events:none}svg.viz [data-s],svg.viz [data-p],svg.viz [data-g]{cursor:pointer}
-.te{stroke:var(--mute);stroke-width:1;opacity:.55}.tn{fill:var(--surface);stroke:var(--gold);stroke-width:1.5}.tp{fill:var(--chip);stroke:var(--gold);stroke-width:1}
-.wf,.wt,.wa,.ww{stroke:var(--line);stroke-width:1}
-svg.viz .on>circle,svg.viz path.on{stroke:var(--rose);stroke-width:3}
-/* DEVA, Manual de Marca v1.3: tokens oficiais; espaçamento/raio/movimento são derivados */
-:root{color-scheme:dark;--deva-bg-canvas:#050811;--deva-bg-surface:#0B111E;--deva-bg-elevated:#0F172A;--deva-border-subtle:#1E293B;--deva-border-line:rgba(141,169,196,.2);--deva-border-gold:rgba(223,177,91,.35);--deva-border-control:#5B7490;--deva-gold-primary:#DFB15B;--deva-gold-hover:#E2B857;--deva-blue-celestial:#8DA9C4;--deva-white-parchment:#E2E8F0;--deva-text-muted:#94A3B8;--deva-silver:#CBD5E1;--deva-success:#7FC4A0;--deva-warning:#E9A64A;--deva-error:#E8837C;--deva-font-serif:'Cinzel','Cormorant Garamond',Georgia,serif;--deva-font-mono:'JetBrains Mono','Fira Code','Courier New',monospace;--deva-font-sans:'Inter','Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--deva-glow-gold:0 0 15px rgba(223,177,91,.15);--deva-glow-blue:0 0 12px rgba(141,169,196,.12);--deva-focus-ring:0 0 0 2px #050811,0 0 0 4px #DFB15B;--deva-radius-sm:2px;--deva-radius:4px;--deva-dur-fast:200ms;--deva-ease:cubic-bezier(.4,0,.2,1);
---bg:var(--deva-bg-canvas);--surface:var(--deva-bg-surface);--chip:var(--deva-bg-elevated);--ink:var(--deva-white-parchment);--mute:var(--deva-text-muted);--line:var(--deva-border-subtle);--gold:var(--deva-gold-primary);--rose:var(--deva-blue-celestial);--night:var(--deva-bg-surface);--on-night:var(--deva-white-parchment)}
-body{font-family:var(--deva-font-sans);line-height:1.55;font-size:16px}
-h1,h2,h3{font-family:var(--deva-font-serif);text-transform:uppercase}
-h2{color:var(--deva-gold-primary);letter-spacing:.15em;font-size:1.5rem;border-bottom:1px solid var(--deva-border-gold);padding-bottom:6px}
-h3{font-family:var(--deva-font-mono);color:var(--deva-blue-celestial);letter-spacing:.12em;font-size:.875rem;font-weight:500}
-.card h3,details h3{font-family:var(--deva-font-serif);color:var(--deva-gold-primary);letter-spacing:.1em;text-transform:none;font-size:1.05rem;font-weight:600}
-header{background:var(--deva-bg-canvas);color:var(--deva-white-parchment);border-bottom:1px solid var(--deva-border-gold)}
-header h1{font-size:clamp(1.25rem,5.2vw,2.3rem);letter-spacing:.2em;color:var(--deva-gold-primary);margin:.4em 0}
-header p{color:var(--deva-silver)}.hd-label{font-family:var(--deva-font-mono);font-size:.75rem;letter-spacing:.25em;color:var(--deva-blue-celestial);margin-top:8px}
-.astronomical-divider{text-align:center;color:var(--deva-blue-celestial);font-family:var(--deva-font-mono);letter-spacing:.3em;margin:12px 0;font-size:.8rem}
-.tag{font-family:var(--deva-font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:2px;background:var(--deva-bg-elevated);border:1px solid var(--deva-success);color:var(--deva-success);display:inline-flex;align-items:center;gap:6px;margin-top:10px}.tag i{width:5px;height:5px;border-radius:50%;background:var(--deva-success)}
-nav{border-top:1px solid var(--deva-border-gold)}
-nav button{font:500 12px/1 var(--deva-font-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--deva-blue-celestial);border-radius:2px}
-nav button[aria-current="true"]{background:transparent;color:var(--deva-gold-primary);box-shadow:inset 0 -2px 0 var(--deva-gold-primary)}
-.card,details{background:var(--deva-bg-surface);border:1px solid rgba(223,177,91,.2);border-radius:var(--deva-radius);box-shadow:var(--deva-glow-blue);transition:all var(--deva-dur-fast) var(--deva-ease)}
-.card:hover,details:hover{border-color:var(--deva-gold-primary);box-shadow:var(--deva-glow-gold)}
-summary .n{font-family:var(--deva-font-serif);color:var(--deva-gold-primary)}
-.chip{font-family:var(--deva-font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;background:var(--deva-bg-elevated);border:1px solid var(--deva-border-line);color:var(--deva-blue-celestial);border-radius:2px;padding:4px 8px}
-.up{color:var(--deva-gold-primary)}.rv{color:var(--deva-blue-celestial)}
-th{font-family:var(--deva-font-mono);color:var(--deva-blue-celestial);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;background:var(--deva-bg-canvas);border-bottom:1px solid var(--deva-border-gold)}td{border-bottom:1px solid var(--deva-border-subtle)}tr:hover td{background:var(--deva-bg-elevated)}
-input,select,textarea{font-family:var(--deva-font-sans);min-height:44px;background:var(--deva-bg-elevated);border:1px solid var(--deva-border-control);border-radius:2px;color:var(--deva-white-parchment)}input::placeholder,textarea::placeholder{color:var(--deva-text-muted)}input:hover,select:hover,textarea:hover{border-color:var(--deva-blue-celestial)}
-.btn{font:700 .8rem/1 var(--deva-font-serif);text-transform:uppercase;letter-spacing:.15em;color:var(--deva-bg-canvas);background:var(--deva-gold-primary);border:1px solid var(--deva-gold-primary);border-radius:2px;min-height:44px;padding:.75rem 1.2rem;transition:all var(--deva-dur-fast) var(--deva-ease)}
-.btn:hover{background:var(--deva-gold-hover);border-color:var(--deva-gold-hover);box-shadow:var(--deva-glow-gold)}
-.btn.ghost{background:transparent;color:var(--deva-gold-primary);border-color:var(--deva-gold-primary)}.btn.ghost:hover{background:var(--deva-gold-primary);color:var(--deva-bg-canvas)}
-.opt{border-radius:2px;background:var(--deva-bg-elevated);border-color:var(--deva-border-control)}.opt:hover:not(:disabled){border-color:var(--deva-blue-celestial)}.opt.ok{border-color:var(--deva-success);background:rgba(127,196,160,.14)}.opt.no{border-color:var(--deva-error);background:rgba(232,131,124,.14)}
-.pos{border-radius:2px;border:1px dashed var(--deva-border-gold);background:var(--deva-bg-elevated)}.pos b{font-family:var(--deva-font-serif);color:var(--deva-gold-primary)}
-.tl{border-left:1px solid var(--deva-border-gold)}
-.wf{fill:rgba(223,177,91,.25)}.wt{fill:rgba(203,213,225,.14)}.wa{fill:rgba(141,169,196,.26)}.ww{fill:rgba(91,116,144,.38)}
-svg.viz,svg.viz text{font-family:var(--deva-font-sans)}.tn{stroke:var(--deva-gold-primary)}.te{stroke:var(--deva-blue-celestial)}.tp{stroke:var(--deva-border-gold)}
-nav button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:none;box-shadow:var(--deva-focus-ring)}
-.deva-footer{max-width:860px;margin:0 auto;padding:1rem 16px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px dashed rgba(141,169,196,.25);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--deva-font-mono);font-size:.75rem;color:var(--deva-blue-celestial);text-transform:uppercase;letter-spacing:.1em}
-.cf{fill:var(--deva-bg-elevated);stroke:var(--deva-gold-primary);stroke-width:1.2}.cl{fill:none;stroke:var(--deva-border-gold)}.cg{fill:var(--deva-gold-primary)}.cb{fill:var(--deva-blue-celestial)}.cw{fill:var(--deva-white-parchment)}.rg{fill:none;stroke:var(--deva-blue-celestial);stroke-width:.8}.rd{fill:none;stroke:var(--deva-gold-primary);stroke-width:1;stroke-dasharray:.6 3;stroke-linecap:round}
-.s0,.s1,.s2,.s3{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.s0{stroke:var(--deva-gold-primary)}.s1{stroke:var(--deva-blue-celestial)}.s2{stroke:var(--deva-silver)}.s3{stroke:var(--deva-text-muted)}.s0 path,.s1 path,.s2 path,.s3 path{vector-effect:non-scaling-stroke}
-.cimg{float:right;margin:0 0 8px 12px}.cimg svg{width:96px;height:152px;display:block}.cimg text{font-family:var(--deva-font-serif)}.cimg .hb,.cimg .sy{font-family:var(--deva-font-sans)}details>div::after{content:"";display:block;clear:both}
-.sc{fill:var(--deva-bg-elevated);stroke:var(--deva-gold-primary);stroke-width:1.2}.sn{fill:var(--deva-gold-primary);font:700 18px var(--deva-font-serif)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important;scroll-behavior:auto!important}}
-.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--deva-blue-celestial);cursor:pointer}
-svg.viz g:focus-visible{outline:none}svg.viz g:focus-visible>circle,svg.viz g:focus-visible>path{stroke:var(--deva-gold-primary);stroke-width:3}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;padding:6px 12px;background:var(--deva-bg-surface);border-top:1px solid var(--deva-border-gold);border-bottom:1px solid var(--deva-border-gold)}
-#burger{width:44px;height:44px;flex:none;background:transparent;border:1px solid var(--deva-border-gold);border-radius:2px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 10px;cursor:pointer}#burger span{display:block;height:2px;background:var(--deva-gold-primary);transition:transform var(--deva-dur-fast) var(--deva-ease),opacity var(--deva-dur-fast)}
-#burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}#burger[aria-expanded="true"] span:nth-child(2){opacity:0}#burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.cur{font:500 12px/1 var(--deva-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--deva-gold-primary)}
-nav#nav{position:fixed;top:0;left:0;bottom:0;width:min(300px,85vw);display:flex;flex-direction:column;gap:0;overflow-y:auto;overflow-x:hidden;padding:calc(16px + env(safe-area-inset-top,0px)) 0 calc(16px + env(safe-area-inset-bottom,0px));border:0;border-right:1px solid var(--deva-border-gold);background:var(--deva-bg-surface);z-index:50;transform:translateX(-100%);visibility:hidden;transition:transform var(--deva-dur-fast) var(--deva-ease),visibility 0s linear var(--deva-dur-fast)}
-nav#nav.open{transform:none;visibility:visible;transition-delay:0s}
-nav#nav button{display:block;width:100%;flex:none;text-align:left;min-height:48px;padding:0 20px;border-radius:0;font-size:13px;box-shadow:none}
-nav#nav button[aria-current="true"]{background:var(--deva-bg-elevated);color:var(--deva-gold-primary);box-shadow:inset 3px 0 0 var(--deva-gold-primary)}
-#scrim{position:fixed;inset:0;background:rgba(5,8,17,.7);z-index:40;opacity:0;visibility:hidden;transition:opacity var(--deva-dur-fast) var(--deva-ease),visibility 0s linear var(--deva-dur-fast)}#scrim.open{opacity:1;visibility:visible;transition-delay:0s}
-.cimg img{display:block;width:96px;height:auto;border:1px solid var(--deva-border-gold);border-radius:2px}
-@media (min-width:821px){
-.bar,#scrim{display:none}
-nav#nav{position:sticky;top:env(safe-area-inset-top,0px);left:auto;bottom:auto;width:auto;flex-direction:row;gap:2px;overflow-x:auto;overflow-y:hidden;padding:6px 8px;border:0;border-top:1px solid var(--deva-border-gold);border-bottom:1px solid var(--deva-border-gold);transform:none;visibility:visible;transition:none;z-index:20}
-nav#nav button{display:inline-block;width:auto;flex:none;min-height:44px;padding:0 14px;border-radius:2px;font-size:12px;white-space:nowrap}
-nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold-primary);box-shadow:inset 0 -2px 0 var(--deva-gold-primary)}
-}
-.row label{display:block;font:500 .75rem var(--deva-font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--deva-text-muted)}.row label input{margin-top:6px;font:400 1rem var(--deva-font-sans);letter-spacing:0;text-transform:none}
-.cimg{display:flex;gap:10px;align-items:flex-start}.cimg figure{margin:0;text-align:center}.cimg figcaption{font:500 .65rem var(--deva-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--deva-text-muted);margin-top:4px}
-@media (max-width:520px){.cimg{float:none;justify-content:center;margin:0 0 12px}}
-.cimg{flex-wrap:wrap}.cimg svg{width:88px;height:140px}.cimg img{width:88px}
-.qimg{display:block;max-height:240px;width:auto;margin:0 auto 8px;border:1px solid var(--deva-border-gold);border-radius:2px}
-.pair{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}.pair figure{margin:0;text-align:center;max-width:110px}.pair svg{width:88px;height:140px;display:block}.pair .rot{transform:rotate(180deg)}.pair figcaption{font:500 .7rem var(--deva-font-mono);color:var(--deva-text-muted);margin-top:4px}
-.tom{font:500 .65rem var(--deva-font-mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:2px;border:1px solid;margin-left:auto;align-self:center}.tom-s{color:var(--deva-success);border-color:var(--deva-success)}.tom-t{color:var(--deva-warning);border-color:var(--deva-warning)}.tom-n{color:var(--deva-error);border-color:var(--deva-error)}
-.tema{background:var(--deva-bg-elevated);border-left:3px solid var(--deva-blue-celestial);padding:8px 12px;margin:0 0 10px}
-.cimg figure:first-child{order:1}.cimg figure.dest img{width:112px;border-color:var(--deva-gold-primary)}
-.skip{position:absolute;left:8px;top:-80px;z-index:100;padding:10px 14px;background:var(--deva-gold-primary);color:var(--deva-bg-canvas);font:700 .8rem/1 var(--deva-font-mono);text-decoration:none}.skip:focus{top:calc(8px + env(safe-area-inset-top,0px))}
-[tabindex="-1"]:focus{outline:none}
-.nojs{margin:0;padding:16px;text-align:center;color:var(--deva-silver)}
-.fbk{margin:0 0 8px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
-.row label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
-.row label input,.row label select,.row>input{margin-top:0;width:100%;height:44px;min-height:44px;box-sizing:border-box}
-.row label select{font:400 1rem var(--deva-font-sans)}
-.gz{font-style:italic;color:var(--deva-silver);border-left:3px solid var(--deva-border-gold);padding-left:10px}.gz b{font-style:normal;color:var(--deva-gold-primary)}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<a class="skip" href="#" onclick="event.preventDefault();document.getElementById('conteudo').focus()">Ir para o conteúdo</a>
+<a class="skip" href="#" data-act="pular">Ir para o conteúdo</a>
 <header>
 <svg width="64" height="64" viewBox="0 0 200 200" role="img" aria-label="Sigilo DEVA"><circle cx="100" cy="100" r="92" fill="none" stroke="#DFB15B" stroke-width="1.4"/><circle cx="100" cy="100" r="88" fill="none" stroke="#DFB15B" stroke-width="1.2" stroke-dasharray="0.6 2.6" stroke-linecap="round"/><circle cx="100" cy="100" r="68" fill="none" stroke="#DFB15B" stroke-width="1.3"/><circle cx="100" cy="100" r="45" fill="none" stroke="#DFB15B" stroke-width="0.6" stroke-dasharray="0.6 2.4" stroke-linecap="round" opacity="0.7"/><g fill="none" stroke="#8DA9C4" stroke-linecap="round"><path d="M133.81 27.49 A80 80 0 0 1 133.81 172.51 M66.19 172.51 A80 80 0 0 1 66.19 27.49" stroke-width="1.2"/><path d="M131.9 31 A76 76 0 0 1 131.9 169 M68.1 169 A76 76 0 0 1 68.1 31" stroke-width="0.8" stroke-dasharray="0.6 2.2"/></g><g transform="rotate(-35 100 100)"><ellipse cx="100" cy="100" rx="62" ry="17" fill="none" stroke="#8DA9C4" stroke-width="1.6"/><circle cx="162" cy="100" r="3.2" fill="#8DA9C4"/><circle cx="38" cy="100" r="3.2" fill="#8DA9C4"/></g><circle cx="71" cy="53" r="2.6" fill="#8DA9C4"/><polygon fill="#DFB15B" points="100,38 103.83,90.76 126.87,73.13 109.24,96.17 162,100 109.24,103.83 126.87,126.87 103.83,109.24 100,162 96.17,109.24 73.13,126.87 90.76,103.83 38,100 90.76,96.17 73.13,73.13 96.17,90.76"/><g fill="#B88A3E"><polygon points="100,38 103.83,90.76 100,100"/><polygon points="162,100 109.24,103.83 100,100"/><polygon points="100,162 96.17,109.24 100,100"/><polygon points="38,100 90.76,96.17 100,100"/></g></svg>
 <div class="hd-label">DEVA ARCHIVE</div>
@@ -225,12 +110,12 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 
 <section id="cartas">
 <h2>Dicionário das cartas</h2>
-<div class="row"><input id="q" type="search" placeholder="Buscar carta ou palavra-chave (ex.: amor, Lua, mudança)" aria-label="Buscar"><label>Tema<select id="tm" onchange="TEMA=this.value;redraw()"><option value="all">Todos os temas</option><option>Amor</option><option>Trabalho</option><option>Dinheiro</option><option value="Saúde">Saúde</option></select></label><label>Tom (sim ou não)<select id="tf" onchange="TOMF=this.value;redraw()"><option value="all">Todos</option><option value="s">Sim</option><option value="t">Depende</option><option value="n">Cautela</option></select></label></div>
+<div class="row"><input id="q" type="search" placeholder="Buscar carta ou palavra-chave (ex.: amor, Lua, mudança)" aria-label="Buscar"><label>Tema<select id="tm" data-chg="tema"><option value="all">Todos os temas</option><option>Amor</option><option>Trabalho</option><option>Dinheiro</option><option value="Saúde">Saúde</option></select></label><label>Tom (sim ou não)<select id="tf" data-chg="tom"><option value="all">Todos</option><option value="s">Sim</option><option value="t">Depende</option><option value="n">Cautela</option></select></label></div>
 <p class="muted">O tom é uma referência rápida de sim, depende ou cautela, e não um veredito. Em Dinheiro e Saúde, os Maiores têm texto próprio e os Menores aplicam o tema do naipe ao significado geral. Não substitui orientação médica ou financeira. As correspondências de cor, cristal, erva e lua são tradições populares e esotéricas, que variam entre autores, e as ervas são só simbólicas, sem indicação de uso medicinal.</p>
 <div id="majors"></div>
-<h3 style="margin-top:24px">Arcanos Menores</h3>
+<h3 class="mt24">Arcanos Menores</h3>
 <div id="minors"></div>
-<h3 style="margin-top:18px">As 56 cartas</h3><div id="minorcards"></div>
+<h3 class="mt18">As 56 cartas</h3><div id="minorcards"></div>
 </section>
 
 <section id="cheat">
@@ -255,15 +140,15 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 <div class="card"><h3>Pergunta-chave por naipe</h3>
 <p><b>Paus:</b> o que eu quero fazer?<br><b>Copas:</b> o que eu sinto?<br><b>Espadas:</b> o que eu penso e preciso dizer?<br><b>Ouros:</b> o que posso construir?</p></div>
 <div class="card"><h3>Roteiro de leitura em 6 passos</h3>
-<ol style="margin:0;padding-left:20px"><li>Olhe as imagens e a sensação geral</li><li>Conte os Maiores</li><li>Veja o naipe dominante</li><li>Procure números repetidos</li><li>Leia em pares ou trios</li><li>Feche com uma frase e um conselho</li></ol></div>
+<ol class="lst"><li>Olhe as imagens e a sensação geral</li><li>Conte os Maiores</li><li>Veja o naipe dominante</li><li>Procure números repetidos</li><li>Leia em pares ou trios</li><li>Feche com uma frase e um conselho</li></ol></div>
 <div class="card"><h3>Tom da carta pela posição</h3>
 <p><b>Passado:</b> o que sustenta a situação. <b>Presente:</b> o que está ativo agora. <b>Futuro:</b> tendência se nada mudar. <b>Conselho:</b> o que fazer. <b>Obstáculo:</b> o que trava.</p></div>
 <div class="card"><h3>Cartas “difíceis”, leitura prática</h3>
 <p><b>Morte:</b> fim e renascimento. <b>Torre:</b> ruptura que revela. <b>Diabo:</b> apego, vício, sombra. <b>3, 5 e 10 de Espadas:</b> dor que esclarece. <b>9 de Espadas:</b> ansiedade. Quase nunca são literais.</p></div>
 <div class="card"><h3>Invertidas em 4 leituras</h3>
 <p>Bloqueio · energia interior · excesso ou falta · oposto. Escolha uma e mantenha nela durante a leitura.</p></div>
-<div class="card" style="grid-column:1/-1"><h3>Os 22 Maiores de relance</h3><div id="cmaj"></div></div>
-<div class="card" style="grid-column:1/-1"><h3>Correspondências astrológicas dos Maiores</h3>
+<div class="card span-all"><h3>Os 22 Maiores de relance</h3><div id="cmaj"></div></div>
+<div class="card span-all"><h3>Correspondências astrológicas dos Maiores</h3>
 <p><b>Planetas:</b> Mago (Mercúrio), Sacerdotisa (Lua), Imperatriz (Vênus), Roda da Fortuna (Júpiter), Torre (Marte), Sol (Sol), Mundo (Saturno).<br>
 <b>Signos:</b> Imperador (Áries), Hierofante (Touro), Enamorados (Gêmeos), Carro (Câncer), Força (Leão), Eremita (Virgem), Justiça (Libra), Morte (Escorpião), Temperança (Sagitário), Diabo (Capricórnio), Estrela (Aquário), Lua (Peixes).<br>
 <span class="muted">As correspondências variam entre as tradições (Golden Dawn, Thoth, Marselha).</span></p></div>
@@ -348,7 +233,7 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 <tr><td>10</td><td>Malkuth</td><td>Reino, mundo material</td><td>10: manifestação e fim de ciclo</td></tr>
 </tbody></table></div>
 <h3>Árvore da Vida</h3>
-<div class="card"><svg id="tree" class="viz" viewBox="0 0 320 550" role="img" aria-label="Árvore da Vida com as 10 sefirot e os 22 caminhos"></svg><p id="tinfo" class="muted" style="text-align:center">Toque numa sefirá ou numa letra de caminho.</p></div>
+<div class="card"><svg id="tree" class="viz" viewBox="0 0 320 550" role="img" aria-label="Árvore da Vida com as 10 sefirot e os 22 caminhos"></svg><p id="tinfo" class="muted ctr">Toque numa sefirá ou numa letra de caminho.</p></div>
 <h3>Os quatro mundos e os quatro naipes</h3>
 <div class="tw card"><table><thead><tr><th>Mundo</th><th>Naipe</th><th>Elemento</th><th>Área</th></tr></thead><tbody>
 <tr><td>Atziluth (emanação)</td><td>Paus</td><td>Fogo</td><td>Vontade, espírito</td></tr>
@@ -382,7 +267,7 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 <tr><td>Terra</td><td>Ouros</td><td>Touro, Virgem, Capricórnio</td><td>Corpo, trabalho, matéria</td></tr>
 </tbody></table></div>
 <h3>Roda zodiacal</h3>
-<div class="card"><svg id="wheel" class="viz" viewBox="0 0 320 320" role="img" aria-label="Roda zodiacal com os Arcanos Maiores de cada signo"></svg><p id="winfo" class="muted" style="text-align:center">Toque num signo para ver o Maior e os três decanatos. Cores: dourado = Fogo, prata = Terra, azul celestial = Ar, azul acinzentado = Água.</p></div>
+<div class="card"><svg id="wheel" class="viz" viewBox="0 0 320 320" role="img" aria-label="Roda zodiacal com os Arcanos Maiores de cada signo"></svg><p id="winfo" class="muted ctr">Toque num signo para ver o Maior e os três decanatos. Cores: dourado = Fogo, prata = Terra, azul celestial = Ar, azul acinzentado = Água.</p></div>
 <h3>Arcanos Maiores</h3>
 <div class="tw card"><table><thead><tr><th>Carta</th><th>Planeta, signo ou elemento</th></tr></thead><tbody id="astm"></tbody></table></div>
 <p class="muted">O Louco também é ligado a Urano, o Enforcado à Água (ou Netuno) e o Julgamento ao Fogo (ou Plutão), nas atribuições modernas.</p>
@@ -442,7 +327,7 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 <details><summary>Stuart Kaplan</summary><div><p>Fundador da U.S. Games Systems. Em 1971 assegurou os direitos do Rider-Waite e ajudou a espalhar o baralho pelo mundo.</p></div></details>
 <details><summary>Alejandro Jodorowsky e Yoav Ben-Dov</summary><div><p>Jodorowsky, com Philippe Camoin, restaurou o Marselha em 1997 e difundiu o seu uso terapêutico. Ben-Dov criou o CBD Tarot de Marseille, em 2010, baseado no baralho de Nicolas Conver.</p></div></details>
 <h3>Para ir além</h3>
-<div class="card"><ul style="margin:0;padding-left:20px"><li>Decker, Depaulis e Dummett, <i>A Wicked Pack of Cards: The Origins of the Occult Tarot</i> (1996).</li><li>Michael Dummett, <i>The Game of Tarot</i> (1980).</li><li>Helen Farley, <i>A Cultural History of Tarot</i> (2009).</li><li>Stuart R. Kaplan, <i>Pamela Colman Smith: The Untold Story</i> (2018).</li></ul></div>
+<div class="card"><ul class="lst"><li>Decker, Depaulis e Dummett, <i>A Wicked Pack of Cards: The Origins of the Occult Tarot</i> (1996).</li><li>Michael Dummett, <i>The Game of Tarot</i> (1980).</li><li>Helen Farley, <i>A Cultural History of Tarot</i> (2009).</li><li>Stuart R. Kaplan, <i>Pamela Colman Smith: The Untold Story</i> (2018).</li></ul></div>
 </section>
 
 <section id="glossario">
@@ -453,251 +338,30 @@ nav#nav button[aria-current="true"]{background:transparent;color:var(--deva-gold
 <section id="sortear"><h2>Sortear cartas</h2><p class="muted">Pense na pergunta, escolha a tiragem e o baralho e toque em Sortear. Toque em cada carta para virá-la.</p>
 <div class="card"><div class="row"><label>Tiragem<select id="ss"></select></label><label>Baralho<select id="sd"><option value="w">Rider-Waite-Smith</option><option value="m">Marselha</option></select></label></div>
 <label class="chk"><input id="inv" type="checkbox"> Incluir cartas invertidas</label>
-<p><button class="btn" onclick="sortear()">Sortear</button><button class="btn ghost" onclick="revelar()">Revelar todas</button></p></div><div id="drout"></div></section>
-<section id="diario"><h2>Diário de leituras</h2><div class="card"><input id="dq" placeholder="Pergunta ou tema" aria-label="Pergunta"><br><br><input id="dc" placeholder="Cartas sorteadas" aria-label="Cartas"><br><br><input id="dg" placeholder="Etiquetas separadas por vírgula (amor, trabalho...)" aria-label="Etiquetas"><br><br><textarea id="dt" rows="4" placeholder="Interpretação, sensações e o que aconteceu depois" aria-label="Notas"></textarea><button class="btn" onclick="saveD()">Salvar leitura</button><p class="dmsg rv" role="alert"></p></div>
-<div class="row"><input id="dsq" type="search" placeholder="Buscar no diário (carta, etiqueta, texto)" aria-label="Buscar" oninput="drawD()"></div><p id="dst" class="muted"></p><div id="dlist"></div>
-<div class="card"><h3>Backup</h3><p class="muted">Os registros ficam apenas neste navegador. Exporte para guardar uma cópia ou cole um backup para importar.</p><textarea id="dbk" rows="4" aria-label="Backup"></textarea><button class="btn ghost" onclick="expD()">Exportar</button><button class="btn ghost" onclick="impD()">Importar</button><p class="dmsg rv" role="alert"></p></div></section>
+<p><button class="btn" data-act="sortear">Sortear</button><button class="btn ghost" data-act="revelar">Revelar todas</button></p></div><div id="drout"></div></section>
+<section id="diario"><h2>Diário de leituras</h2><div class="card"><input id="dq" placeholder="Pergunta ou tema" aria-label="Pergunta"><br><br><input id="dc" placeholder="Cartas sorteadas" aria-label="Cartas"><br><br><input id="dg" placeholder="Etiquetas separadas por vírgula (amor, trabalho...)" aria-label="Etiquetas"><br><br><textarea id="dt" rows="4" placeholder="Interpretação, sensações e o que aconteceu depois" aria-label="Notas"></textarea><button class="btn" data-act="saveD">Salvar leitura</button><p class="dmsg rv" role="alert"></p></div>
+<div class="row"><input id="dsq" type="search" placeholder="Buscar no diário (carta, etiqueta, texto)" aria-label="Buscar" data-inp="drawD"></div><p id="dst" class="muted"></p><div id="dlist"></div>
+<div class="card"><h3>Backup</h3><p class="muted">Os registros ficam apenas neste navegador. Exporte para guardar uma cópia ou cole um backup para importar.</p><textarea id="dbk" rows="4" aria-label="Backup"></textarea><button class="btn ghost" data-act="expD">Exportar</button><button class="btn ghost" data-act="impD">Importar</button><p class="dmsg rv" role="alert"></p></div></section>
 <section id="arcano"><h2>Arcano pessoal e do ano</h2>
 <div class="card"><p>Na numerologia do tarot, a data de nascimento aponta o arcano que representa a sua <b>essência</b> (arcano pessoal) e o arcano que rege o <b>ano</b> consultado (arcano do ano). Some todos os dígitos e, se o total passar de 22, some de novo até chegar a um valor de 1 a 22.</p>
 <div class="row"><label>Data de nascimento<input id="an" type="date"></label><label>Ano a consultar<input id="ay" type="number" min="1900" max="2100"></label><label>Mês a consultar<select id="am"><option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option><option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option><option value="7">Julho</option><option value="8">Agosto</option><option value="9">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option></select></label><label>Outra data (opcional)<input id="ab" type="date"></label></div>
-<p class="muted" style="margin:0 0 10px">Preencha a outra data para ver a compatibilidade entre duas pessoas.</p>
-<button class="btn" onclick="calcArc()">Calcular</button></div>
+<p class="muted mb10">Preencha a outra data para ver a compatibilidade entre duas pessoas.</p>
+<button class="btn" data-act="calcArc">Calcular</button></div>
 <div id="arout"></div>
 <p class="muted">Métodos usados: <b>pessoal</b> = dia + mês + ano de nascimento; <b>alma</b> = dia + mês; <b>personalidade</b> = só o dia; <b>do ano</b> = dia + mês de nascimento + ano consultado; <b>do mês</b> = arcano do ano + número do mês; <b>ciclo de 9 anos</b> = o arcano de cada ano, a partir do ano consultado; <b>do casal</b> = soma dos dois arcanos pessoais. Totais acima de 22 são reduzidos somando os dígitos, e 22 corresponde a O Louco (0). O ano pessoal vai de aniversário a aniversário. Há variações entre autores (alguns limitam a 21). Use como ponto de reflexão.</p></section>
 <section id="combina"><h2>Combinações entre cartas</h2>
 <div class="card"><p>Escolha duas cartas e veja como elas conversam: elementos que se reforçam ou se desafiam, o papel de cada uma e os conselhos lado a lado. A leitura é montada a partir dos significados do app, como ponto de partida, e não substitui a sua interpretação.</p>
 <div class="row"><label>Carta 1<select id="cb1"></select></label><label>Carta 2<select id="cb2"></select></label></div>
 <label class="chk"><input id="ci1" type="checkbox"> Carta 1 invertida</label><label class="chk"><input id="ci2" type="checkbox"> Carta 2 invertida</label>
-<p><button class="btn" onclick="combinar()">Combinar</button><button class="btn ghost" onclick="parAleatorio()">Sortear um par</button></p></div><div id="cbout"></div></section>
-<section id="quiz"><h2>Quiz de treino</h2><div class="card"><div class="row"><label>Tema<select id="qt"><option value="all">Todas as cartas</option><option value="maiores">Arcanos Maiores</option><option value="menores">Arcanos Menores</option><option value="paus">Paus</option><option value="copas">Copas</option><option value="espadas">Espadas</option><option value="ouros">Ouros</option><option value="astro">Astrologia dos Maiores</option><option value="cabala">Cabala (letras hebraicas)</option><option value="imagem">Reconhecer a imagem</option></select></label><label>Dificuldade<select id="qd"><option value="1">Fácil (3 opções)</option><option value="2" selected>Médio (4 opções, invertidas)</option><option value="3">Difícil (6 opções do mesmo tema)</option></select></label></div><button class="btn" onclick="startQ()">Começar</button></div><div class="card" id="qz"><p class="muted">Escolha o tema e a dificuldade e toque em Começar.</p></div></section>
+<p><button class="btn" data-act="combinar">Combinar</button><button class="btn ghost" data-act="parAleatorio">Sortear um par</button></p></div><div id="cbout"></div></section>
+<section id="quiz"><h2>Quiz de treino</h2><div class="card"><div class="row"><label>Tema<select id="qt"><option value="all">Todas as cartas</option><option value="maiores">Arcanos Maiores</option><option value="menores">Arcanos Menores</option><option value="paus">Paus</option><option value="copas">Copas</option><option value="espadas">Espadas</option><option value="ouros">Ouros</option><option value="astro">Astrologia dos Maiores</option><option value="cabala">Cabala (letras hebraicas)</option><option value="imagem">Reconhecer a imagem</option></select></label><label>Dificuldade<select id="qd"><option value="1">Fácil (3 opções)</option><option value="2" selected>Médio (4 opções, invertidas)</option><option value="3">Difícil (6 opções do mesmo tema)</option></select></label></div><button class="btn" data-act="startQ">Começar</button></div><div class="card" id="qz"><p class="muted">Escolha o tema e a dificuldade e toque em Começar.</p></div></section>
 </main>
-<footer class="deva-footer"><span>DEVA ARCHIVE // TAROT</span><span>Registro 2026.12</span><span style="flex-basis:100%;text-transform:none;letter-spacing:0">Imagens: Rider-Waite-Smith (1909), digitalização de Luciella Scarlett (CC0) · CBD Tarot de Marseille, Yoav Ben-Dov (bendov.info), a partir de Nicolas Conver (1760), CC BY-NC-SA 3.0</span></footer>
+<footer class="deva-footer"><span>DEVA ARCHIVE // TAROT</span><span>Registro 2026.12</span><span class="cred">Imagens: Rider-Waite-Smith (1909), digitalização de Luciella Scarlett (CC0) · CBD Tarot de Marseille, Yoav Ben-Dov (bendov.info), a partir de Nicolas Conver (1760), CC BY-NC-SA 3.0</span></footer>
 <script src="dados/cartas.js"></script>
 <script src="dados/tiragens.js"></script>
 <script src="dados/referencia.js"></script>
-<script>
-const S=[["comecar","Começar"],["historia","História"],["baralhos","Baralhos"],["manual","Manual"],["cartas","Cartas"],["leituras","Tiragens"],["combina","Combinações"],["cheat","Cheat sheet"],["astro","Astrologia"],["cabala","Cabala"],["arcano","Arcano pessoal"],["sortear","Sortear"],["diario","Diário"],["quiz","Quiz"],["glossario","Glossário"]];
-const nav=document.getElementById("nav");
-S.forEach(([id,l])=>{const b=document.createElement("button");b.textContent=l;b.dataset.id=id;b.onclick=()=>go(id);nav.appendChild(b)});
-const burger=document.getElementById("burger"),scrim=document.getElementById("scrim");
-const mq=matchMedia("(max-width:820px)");mq.addEventListener("change",()=>setM(false));
-function setM(o){nav.classList.toggle("open",o);scrim.classList.toggle("open",o);nav.inert=mq.matches&&!o;["header","main","footer"].forEach(t=>document.querySelector(t).inert=mq.matches&&o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");if(o){const c=nav.querySelector('[aria-current="true"]')||nav.querySelector("button");c&&c.focus()}}
-function closeM(){setM(false)}
-burger.onclick=()=>setM(!nav.classList.contains("open"));scrim.onclick=closeM;
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeM();burger.focus()}});
-setM(false);
-function go(id,skip){if(!S.some(s=>s[0]===id))id="comecar";document.getElementById("cur").textContent=S.find(s=>s[0]===id)[1];closeM();
-document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
-nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.id===id));
-if(!skip){try{if(location.hash.slice(1)!==id){try{history.pushState(null,"","#"+id)}catch(e){}}}catch(e){}}
-document.title=(id==="comecar"?"":S.find(s=>s[0]===id)[1]+" · ")+"Manual de Tarot · DEVA ARCHIVE";
-const ab=nav.querySelector('[aria-current="true"]');if(ab&&!mq.matches)ab.scrollIntoView({inline:"center",block:"nearest"});
-window.scrollTo(0,0);
-if(!skip){const h=document.querySelector("section.on>h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
-window.addEventListener("hashchange",()=>go(location.hash.slice(1),true));
+<script src="app.js"></script>
 
-const dp=n=>{const x=DP[n];if(!x)return"";const l=["Simbolismo","No amor","No trabalho","Espiritualidade","Conselho"],gi=M.findIndex(m=>m[1]===n);return x.split("|").map((t,i)=>`<p><b>${l[i]}:</b> ${t}</p>`+(i===0&&GM[gi]?`<p><b>Significado geral:</b> ${GM[gi]}</p>`:"")+(i===4&&AV[gi]?`<p><b>Aviso:</b> ${AV[gi]}</p><p class="gz"><b>Tradução Gen Z:</b> ${GZ[gi]}</p>`:"")).join("")};
-let TEMA="all",TOMF="all";
-
-function tomOf(t,i){if(t==="M")return TOMM.s.includes(i)?"s":TOMM.n.includes(i)?"n":"t";const o=TOMN[(i/14)|0],k=i%14;return o.n&&o.n.includes(k)?"n":o.s&&o.s.includes(k)?"s":o.t&&o.t.includes(k)?"t":o.d}
-const badge=(t,i)=>{const x=tomOf(t,i);return `<span class="tom tom-${x}">${TL[x]}</span>`};
-function temaBox(t,i){if(TEMA==="all")return"";let x="";
-if(t==="M"){const f=(DP[M[i][1]]||"").split("|");x={Amor:f[1],Trabalho:f[2],Dinheiro:DM[i][0],"Saúde":DM[i][1]}[TEMA]}
-else{const su=(i/14)|0,f=((MX[su]||[])[i%14]||"").split("|"),g=GM[22+i];x={Amor:f[1],Trabalho:f[2],Dinheiro:su===3?f[2]:"Em "+NAI[su]+" ("+DOMD[su]+"), leia assim: "+g,"Saúde":NAI[su]+" ("+DOMS[su]+"): "+g}[TEMA]}
-return x?`<div class="tema"><b>${TEMA}:</b> ${x}<br>${badge(t,i)} <span class="muted">Invertida: tende a mais cautela.</span></div>`:""}
-const sem=s=>s.normalize("NFD").replace(/\p{M}/gu,""),casa=(txt,f)=>{const t=f.trim().toLowerCase();txt=txt.toLowerCase();return !t||(sem(t)===t?sem(txt):txt).includes(t)},NADA=g=>`<p class="muted">Nenhum Arcano ${g} encontrado com essa busca ou filtro.</p>`;
-function redraw(){const v=document.getElementById("q").value;drawMajors(v);drawMinors(v)}
-
-const corrM=i=>{const c=CM[i];return `<p class="muted"><b>Correspondências populares:</b> cor ${c[0]}; cristal ${c[1]}; erva ${c[2]}; ${c[3]}; arquétipo junguiano: ${c[4]}.</p>`};
-const corrN=k=>{const c=CSU[(k/14)|0];return `<p class="muted"><b>Correspondências populares:</b> cor ${c[0]}; cristais ${c[1]}; ervas ${c[2]}; ${LUA10[k%14]}; função psicológica (Jung): ${c[3]}.</p>`};
-const mj=document.getElementById("majors");
-function drawMajors(f){mj.innerHTML="";let c=0;
-M.forEach(m=>{if(!casa(m[1]+" "+m[2]+" "+m[3],f))return;if(TOMF!=="all"&&tomOf("M",M.indexOf(m))!==TOMF)return;c++;
-const d=document.createElement("details");
-d.innerHTML=`<summary><span class="n">${m[0]}</span>${m[1]} ${badge("M",M.indexOf(m))}</summary><div>${temaBox("M",M.indexOf(m))}<div class="cimg" data-t="M" data-i="${M.indexOf(m)}"></div><p><span class="up">Em pé:</span> ${m[2]}.</p><p><span class="rv">Invertida:</span> ${m[3]}.</p><p class="muted">Correspondência astrológica: ${m[4]}</p>${corrM(M.indexOf(m))}${dp(m[1])}</div>`;mj.appendChild(d)});
-if(!c)mj.innerHTML=NADA("Maior")}
-drawMajors("");
-let qt;document.getElementById("q").oninput=e=>{clearTimeout(qt);const v=e.target.value;qt=setTimeout(()=>{drawMajors(v);drawMinors(v)},120)};
-
-document.getElementById("minors").innerHTML=NA.map(n=>`<details><summary>${n[0]}</summary><div><p>${n[1]}</p><p class="muted">${n[2]}</p></div></details>`).join("")+
-`<details><summary>Significado dos números e da corte</summary><div>${N.map(n=>`<p><b>${n[0]}:</b> ${n[1]}</p>`).join("")}</div></details>`;
-
-const sp=document.getElementById("sp"),box=document.getElementById("spbox");
-SP.forEach((s,i)=>sp.add(new Option(`${s[0]} (${s[1]} carta${s[1]>1?"s":""})`,i)));
-
-function spInfo(i){const d=SPD[i];return d?`<p><b>Quando usar:</b> ${d[0]}</p><p><b>Como ler:</b> ${d[1]}</p>`:""}
-function spPos(i){const L=[[[0,0]],[[0,0],[1,0],[2,0]],[[0,0],[1,0],[2,0]],[[1,0],[0,1],[2,1],[0,2],[2,2]],[[0,1],[2,1],[1,1],[1,0],[1,2]],[[1,1],[1,1,90],[1,2],[0,1],[1,0],[2,1],[3.2,3],[3.2,2],[3.2,1],[3.2,0]],[[0,0],[.5,1],[1,2],[2,3],[3,2],[3.5,1],[4,0]],null,[[0,0],[1,0],[2,0]],[[1,0],[0,1.2],[2,1.2]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[3,0],[4,0]],[[1.1,0],[2.2,.9],[1.8,2.2],[.4,2.2],[0,.9]],[[0,2],[1,2],[2,2],[.5,1],[1.5,1],[1,0]],[[1,0],[2,.75],[2,1.9],[1,2.6],[0,1.9],[0,.75],[1,1.3]],[[1,0],[2,.8],[0,.8],[2,1.9],[0,1.9],[1,1.4],[2,3],[0,3],[1,2.8],[1,4.2]],"c12",[[0,0],[0,1],[0,2],[2,0],[2,1],[2,2],[1,3.1]],[[1,1],[0,1],[2,1],[1,0],[1,2]],[[0,0],[1,0],[2,0]],[[0,2],[1,1],[2,.3],[3,0],[4,.3],[5,1],[6,2]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[[1,0],[2,1],[1,2],[0,1],[1,1]],[[1,0],[0,1],[2,1],[0,2],[2,2],[1,3]]];
-let P=L[i];const ct=P===null;if(ct||P==="c12"){P=[];for(let k=0;k<12;k++){const a=(k*30-90)*Math.PI/180;P.push([1.9+1.9*Math.cos(a),1.35+1.35*Math.sin(a)])}if(ct)P.push([1.9,1.35])}
-return P}
-function spSVG(i){const P=spPos(i);
-const W=Math.max(...P.map(p=>p[0]))*74+68,H=Math.max(...P.map(p=>p[1]))*104+98;
-return `<svg class="viz" viewBox="0 0 ${W} ${H}" style="max-width:${Math.min(W*1.4,440)|0}px" role="img" aria-label="Formação da tiragem">`+P.map((p,k)=>{const x=p[0]*74+4,y=p[1]*104+4,r=p[2]?` transform="rotate(${p[2]} ${x+30} ${y+45})"`:"",c=i==5&&k==0;return `<g><rect class="sc" x="${x}" y="${y}" width="60" height="90" rx="3"${r}/><text class="sn" x="${x+30}" y="${c?y+12:y+51}" text-anchor="middle"${c?' style="font-size:12px"':""}>${k+1}</text></g>`}).join("")+"</svg>"}
-function drawSp(){const s=SP[sp.value];
-box.innerHTML=`<h3>${s[0]}</h3><p>${s[3]}</p>${spInfo(+sp.value)}${spSVG(+sp.value)}<div class="spread" style="grid-template-columns:repeat(auto-fit,minmax(100px,1fr))">${s[2].map(p=>`<div class="pos"><b>${p[0]}</b>${p[1]}</div>`).join("")}</div>`}
-sp.onchange=drawSp;drawSp();
-
-document.getElementById("gl").innerHTML=G.map(g=>`<div class="card"><b>${g[0]}</b><br>${g[1]}</div>`).join("");
-
-const AS=(i,j)=>j==0?"Elemento "+EL[i]:j<10?"Decanato: "+DEC[i][j-1]:"Corte: "+["Terra","Ar","Água","Fogo"][j-10]+" de "+EL[i];
-const MN=[];SU.forEach((s,i)=>MD[i].split(";").forEach((e,j)=>{const[u,r]=e.split("|");MN.push({n:R[j]+" de "+s,u,r,a:AS(i,j),s:i,k:j})}));
-document.getElementById("dec").innerHTML=DEC[0].map((_,k)=>`<tr><td>${k+2}</td>${DEC.map(d=>`<td>${d[k]}</td>`).join("")}</tr>`).join("");
-document.getElementById("astm").innerHTML=M.map(m=>`<tr><td>${m[0]} ${m[1]}</td><td>${m[4]}</td></tr>`).join("");
-document.getElementById("cmaj").innerHTML=M.map(m=>`<span class="chip"><b>${m[0]}</b> ${m[1]}: ${m[2].split(",")[0].toLowerCase()}</span>`).join("");
-
-document.getElementById("cab22").innerHTML=M.map((m,i)=>`<tr><td>${m[0]} ${m[1]}</td><td>${HL[i][0]} ${HL[i][1]}</td><td>${HL[i][2]}</td></tr>`).join("");
-(function(){
-const P=[[160,40],[250,115],[70,115],[250,235],[70,235],[160,290],[250,400],[70,400],[160,450],[160,520]];
-const SF=[["Kether","Coroa","Ás"],["Chokmah","Sabedoria","2"],["Binah","Entendimento","3"],["Chesed","Misericórdia","4"],["Geburah","Rigor","5"],["Tiphareth","Beleza","6"],["Netzach","Vitória","7"],["Hod","Esplendor","8"],["Yesod","Alicerce","9"],["Malkuth","Reino","10"]];
-const E=[[0,1],[0,2],[0,5],[1,2],[1,5],[1,3],[2,5],[2,4],[3,4],[3,5],[3,6],[4,5],[4,7],[5,6],[5,8],[5,7],[6,7],[6,8],[6,9],[7,8],[7,9],[8,9]];
-let h="";
-E.forEach(e=>h+=`<line class="te" x1="${P[e[0]][0]}" y1="${P[e[0]][1]}" x2="${P[e[1]][0]}" y2="${P[e[1]][1]}"/>`);
-E.forEach((e,i)=>{const x=(P[e[0]][0]+P[e[1]][0])/2,y=(P[e[0]][1]+P[e[1]][1])/2;h+=`<g data-p="${i}" tabindex="0" role="button" aria-label="Caminho ${11+i}"><circle class="tp" cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13">${HL[i][0]}</text></g>`});
-P.forEach((p,i)=>h+=`<g data-s="${i}" tabindex="0" role="button" aria-label="${SF[i][0]}"><circle class="tn" cx="${p[0]}" cy="${p[1]}" r="24"/><text x="${p[0]}" y="${p[1]+3.5}" text-anchor="middle" font-size="9.5" font-weight="700">${SF[i][0]}</text></g>`);
-const t=document.getElementById("tree");t.innerHTML=h;
-t.onkeydown=ev=>{if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();t.onclick(ev)}};
-t.onclick=ev=>{const g=ev.target.closest("[data-s],[data-p]");if(!g)return;t.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));g.classList.add("on");const f=document.getElementById("tinfo");
-if(g.dataset.s!==undefined){const s=SF[g.dataset.s];f.textContent=s[0]+" ("+s[1]+"): corresponde ao "+s[2]+" dos Menores."}else{const i=+g.dataset.p;f.textContent="Caminho "+(11+i)+": "+HL[i][1]+" ("+HL[i][2]+") · "+M[i][0]+" "+M[i][1]+" · "+M[i][4]}};
-})();
-(function(){
-const SG=["Áries","Touro","Gêmeos","Câncer","Leão","Virgem","Libra","Escorpião","Sagitário","Capricórnio","Aquário","Peixes"],GL=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"],MI=[4,5,6,7,8,9,11,13,14,15,17,18],CL=["wf","wt","wa","ww"],EN=["Fogo","Terra","Ar","Água"];
-const DS={};DEC.forEach((d,i)=>d.forEach((s,k)=>{const q=s.split(" em ");(DS[q[1]]=DS[q[1]]||[]).push((k+2)+" de "+SU[i]+" ("+q[0]+")")}));
-const pt=(r,a)=>[160+r*Math.cos(a*Math.PI/180),160+r*Math.sin(a*Math.PI/180)];
-let h="";
-SG.forEach((n,i)=>{const a0=-90+i*30,a1=a0+30,o0=pt(150,a0),o1=pt(150,a1),i0=pt(62,a0),i1=pt(62,a1),g=pt(128,a0+15),m=pt(96,a0+15);
-h+=`<g data-g="${i}" tabindex="0" role="button" aria-label="${SG[i]}"><path class="${CL[i%4]}" d="M${i0}L${o0}A150 150 0 0 1 ${o1}L${i1}A62 62 0 0 0 ${i0}Z"/><text x="${g[0]}" y="${g[1]+7}" text-anchor="middle" font-size="20">${GL[i]}\uFE0E</text><text x="${m[0]}" y="${m[1]+4}" text-anchor="middle" font-size="11" font-weight="700">${M[MI[i]][0].split(" / ")[0]}</text></g>`});
-h+=`<text x="160" y="158" text-anchor="middle" font-size="13" font-weight="700">Zodíaco</text><text x="160" y="174" text-anchor="middle" font-size="9">Maiores e decanatos</text>`;
-const w=document.getElementById("wheel");w.innerHTML=h;
-w.onkeydown=ev=>{if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();w.onclick(ev)}};
-w.onclick=ev=>{const g=ev.target.closest("[data-g]");if(!g)return;w.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));g.querySelector("path").classList.add("on");const i=+g.dataset.g,m=M[MI[i]];
-document.getElementById("winfo").textContent=SG[i]+" ("+EN[i%4]+"): "+m[0]+" "+m[1]+". Decanatos: "+DS[SG[i]].join("; ")+"."};
-})();
-const DECK=M.map(m=>({n:m[1],u:m[2],r:m[3]})).concat(MN);
-
-const mxp=c=>{const x=(MX[c.s]||[])[c.k];if(!x)return"";const l=["Simbolismo","No amor","No trabalho","Conselho"];return x.split("|").map((t,i)=>`<p><b>${l[i]}:</b> ${t}</p>`+(i===0&&GM[22+MN.indexOf(c)]?`<p><b>Significado geral:</b> ${GM[22+MN.indexOf(c)]}</p>`:"")+(i===3&&AV[22+MN.indexOf(c)]?`<p><b>Aviso:</b> ${AV[22+MN.indexOf(c)]}</p><p class="gz"><b>Tradução Gen Z:</b> ${GZ[22+MN.indexOf(c)]}</p>`:"")).join("")};
-const mc=document.getElementById("minorcards");
-function drawMinors(f){mc.innerHTML=MN.filter(c=>casa(c.n+" "+c.u+" "+c.r,f)&&(TOMF==="all"||tomOf("m",MN.indexOf(c))===TOMF)).map(c=>`<details><summary>${c.n} ${badge("m",MN.indexOf(c))}</summary><div>${temaBox("m",MN.indexOf(c))}<div class="cimg" data-t="m" data-i="${MN.indexOf(c)}"></div><p><span class="up">Em pé:</span> ${c.u}.</p><p><span class="rv">Invertida:</span> ${c.r}.</p>${mxp(c)}<p class="muted">Astrologia: ${c.a}</p>${corrN(MN.indexOf(c))}</div></details>`).join("")||NADA("Menor")}
-drawMinors("");
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let last=[],lastSp=0,rev=new Set();
-const ssel=document.getElementById("ss");SP.forEach((t,i)=>ssel.add(new Option(t[0]+" ("+t[1]+")",i)));
-function sortear(){const i=+ssel.value,P=spPos(i),inv=document.getElementById("inv").checked;
-last=shuf(DECK).slice(0,P.length).map(c=>({...c,inv:inv&&Math.random()<.35}));lastSp=i;rev=new Set();drawS()}
-function flip(k){rev.add(k);drawS()}
-function revelar(){last.forEach((_,k)=>rev.add(k));drawS()}
-document.getElementById("sd").onchange=()=>{if(last.length)drawS()};
-function drawS(){const i=lastSp,t=SP[i],P=spPos(i),dk=document.getElementById("sd").value,lab=k=>t[2].length===P.length?t[2][k][1]:(k<12?"Mês "+(k+1):"Tema do ano");
-const W=Math.max(...P.map(p=>p[0]))*74+68,H=Math.max(...P.map(p=>p[1]))*104+98;
-let h=`<svg class="viz" viewBox="0 0 ${W} ${H}" style="max-width:${Math.min(W*1.5,460)|0}px" role="group" aria-label="Cartas sorteadas">`;
-P.forEach((p,k)=>{const c=last[k],x=p[0]*74+4,y=p[1]*104+4,r=rev.has(k),di=DECK.findIndex(d=>d.n===c.n),src=r?imgSrc(di<22?"M":"m",di<22?di:di-22,dk):backSrc(dk),rot=(p[2]||0)+(r&&c.inv?180:0);
-h+=`<g onclick="flip(${k})" style="cursor:pointer" tabindex="0" role="button" aria-label="Carta ${k+1}${r?": "+c.n:""}" onkeydown="teclaCarta(event,${k})"><g transform="rotate(${rot} ${x+30} ${y+45})"><rect class="sc" x="${x}" y="${y}" width="60" height="90" rx="3"/><text class="sn" x="${x+30}" y="${y+51}" text-anchor="middle">${k+1}</text><image href="${src}" x="${x}" y="${y}" width="60" height="90" preserveAspectRatio="xMidYMid slice"/></g></g>`});
-h+="</svg>";
-h+=last.map((c,k)=>rev.has(k)?`<div class="card"><h3>${lab(k)}: ${c.n}${c.inv?" (invertida)":""}</h3><p>${c.inv?c.r:c.u}.</p></div>`:`<div class="card"><h3>${lab(k)}</h3><p class="muted">Toque na carta ${k+1} para virar.</p></div>`).join("");
-h+='<p><button class="btn ghost" onclick="toDiary()">Enviar ao diário</button></p>';
-document.getElementById("drout").innerHTML=h}
-function teclaCarta(ev,k){if(ev.key!=="Enter"&&ev.key!==" ")return;ev.preventDefault();if(ev.repeat)return;flip(k);const g=document.querySelectorAll('#drout g[role="button"]')[k];if(g)g.focus()}
-function toDiary(){document.getElementById("dc").value=last.map(c=>c.n+(c.inv?" (inv.)":"")).join(", ");document.getElementById("dq").value=SP[lastSp][0];go("diario")}
-const K="tarot-diario";
-function ld(){let s=null;try{s=localStorage.getItem(K);const a=JSON.parse(s||"[]");if(Array.isArray(a))return a.filter(e=>e&&typeof e==="object").map(e=>Object.fromEntries(["d","q","c","g","t"].map(x=>[x,String(e[x]||"")])))}catch(e){}
-if(s)try{localStorage.setItem(K+"-corrompido",s)}catch(e){}return[]}
-function sv(a){try{localStorage.setItem(K,JSON.stringify(a));dmsg("");return true}catch(e){dmsg("Não foi possível gravar neste navegador: o armazenamento está cheio ou bloqueado. Nada foi alterado. Copie seu texto antes de fechar a página.");return false}}
-function dmsg(t){document.querySelectorAll(".dmsg").forEach(x=>x.textContent=t)}
-function drawD(){const a=ld(),q=document.getElementById("dsq").value;
-const f=a.map((e,i)=>({e,i})).filter(({e})=>casa([e.q,e.c,e.t,e.g].join(" "),q));
-document.getElementById("dlist").innerHTML=f.length?f.map(({e,i})=>`<div class="card"><b>${esc(e.d||"")}</b> <span class="muted">${esc(e.q||"")}</span><p><b>${esc(e.c||"")}</b></p><p class="pw">${esc(e.t||"")}</p>${e.g?e.g.split(",").filter(t=>t.trim()).map(t=>`<span class="chip">${esc(t.trim())}</span>`).join(""):""}<p><button class="btn ghost" onclick="delD(${i})">Excluir</button></p></div>`).join(""):'<p class="muted">Nenhuma leitura encontrada.</p>';
-const c=Object.create(null);a.forEach(e=>(e.c||"").split(",").forEach(n=>{n=n.replace(/\((inv\.|invertida)\)/,"").trim();if(n)c[n]=(c[n]||0)+1}));
-const top=Object.entries(c).sort((x,y)=>y[1]-x[1]).slice(0,5);
-document.getElementById("dst").innerHTML=a.length?"<b>"+a.length+(a.length===1?" leitura":" leituras")+"</b>"+(top.length?" · Mais frequentes: "+top.map(([n,v])=>esc(n)+" ("+v+")").join(", "):""):"";}
-function saveD(){const g=i=>document.getElementById(i);if(!g("dc").value.trim()&&!g("dt").value.trim()){dmsg("Preencha as cartas ou as notas para salvar.");return}const a=ld();a.unshift({d:new Date().toLocaleDateString("pt-BR"),q:g("dq").value,c:g("dc").value,g:g("dg").value,t:g("dt").value});if(!sv(a))return;["dq","dc","dg","dt"].forEach(i=>g(i).value="");drawD()}
-function delD(i){const a=ld(),e=a[i];if(!e||!confirm("Excluir a leitura de "+(e.d||"data desconhecida")+(e.q?" ("+e.q+")":"")+"? Essa ação não pode ser desfeita."))return;a.splice(i,1);if(sv(a))drawD()}
-function expD(){const b=document.getElementById("dbk");b.value=JSON.stringify(ld(),null,1);b.select()}
-function impD(){const b=document.getElementById("dbk");try{const n=JSON.parse(b.value);if(!Array.isArray(n))throw 0;const a=ld(),k=e=>JSON.stringify(["d","q","c","g","t"].map(x=>String(e[x]||""))),ex=new Set(a.map(k));const add=n.filter(e=>{if(!e||typeof e!=="object"||ex.has(k(e)))return false;ex.add(k(e));return true}).map(e=>({d:String(e.d||""),q:String(e.q||""),c:String(e.c||""),g:String(e.g||""),t:String(e.t||"")}));if(!sv(add.concat(a)))return;b.value="";drawD();dmsg("Leituras importadas: "+add.length+".")}catch(e){dmsg("Backup inválido: cole o texto exportado, completo.")}}
-let qi=0,qs=0,qq=[];
-function opts(pool,key,n,a){const o=[a];let g=0;while(o.length<n&&g++<500){const v=key(pool[Math.random()*pool.length|0]);if(!o.includes(v))o.push(v)}return shuf(o)}
-function startQ(){const t=document.getElementById("qt").value,d=+document.getElementById("qd").value,n=[3,4,6][d-1],mj=DECK.slice(0,22);
-const pool=t==="maiores"||t==="astro"||t==="cabala"?mj:t==="menores"?MN:NS.includes(t)?MN.filter(c=>NS[c.s]===t):DECK;
-qq=shuf(pool).slice(0,10).map(c=>{const di=DECK.indexOf(c);
-if(t==="astro"){const a=M[di][4];return{t:"Qual correspondência astrológica de <b>"+c.n+"</b>?",o:opts(mj,x=>M[DECK.indexOf(x)][4],n,a),a}}
-if(t==="cabala"){const a=HL[di][1];return{t:"Qual letra hebraica corresponde a <b>"+c.n+"</b>?",o:opts(mj,x=>HL[DECK.indexOf(x)][1],n,a),a}}
-if(t==="imagem"){const dk=d>1&&Math.random()<.5?"m":"w",src=imgSrc(di<22?"M":"m",di<22?di:di-22,dk);return{t:'<img class="qimg" src="'+src+'" alt="Carta a identificar" onerror="this.outerHTML=\'<p class=muted>Imagem indisponível.</p>\'"><br>Qual é esta carta?',o:opts(pool,x=>x.n,n,c.n),a:c.n}}
-const k=Math.random()<[0,.4,.5][d-1]?"r":"u";return{t:c.n+(k==="r"?" invertida":" em pé")+" indica:",o:opts(d===3?pool:DECK,x=>x[k],n,c[k]),a:c[k]}});
-qi=qs=0;showQ()}
-function showQ(){const b=document.getElementById("qz");if(!qq.length)return;
-if(qi>=qq.length){b.innerHTML=`<h3>Resultado: ${qs} de ${qq.length}</h3><p>${qs>=8?"Excelente! Você já domina boa parte das cartas.":qs>=5?"Bom caminho. Revise as cartas que errou no dicionário.":"Continue estudando o dicionário e tente de novo."}</p><button class="btn" onclick="startQ()">Jogar de novo</button>`;const hr=b.querySelector("h3");hr.tabIndex=-1;hr.focus({preventScroll:true});return}
-const q=qq[qi];b.innerHTML=`<p class="muted">Pergunta ${qi+1} de ${qq.length}</p><h3>${q.t}</h3>`+q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")+'<div id="fb"></div>';
-const hq=b.querySelector("h3");hq.tabIndex=-1;hq.focus({preventScroll:true});
-b.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{const ok=q.o[x.dataset.i]===q.a;if(ok)qs++;b.querySelectorAll(".opt").forEach(y=>{y.disabled=true;if(q.o[y.dataset.i]===q.a)y.classList.add("ok")});if(!ok)x.classList.add("no");document.getElementById("fb").innerHTML='<p class="fbk" role="status"><b>'+(ok?"Correto.":"Incorreto.")+"</b>"+(ok?"":" Resposta: "+esc(q.a)+".")+'</p><button class="btn" id="nx">'+(qi===qq.length-1?"Ver resultado":"Próxima")+"</button>";const nx=document.getElementById("nx");nx.onclick=()=>{qi++;showQ()};nx.focus()})}
-const GA={"Ar":"△","Mercúrio":"☿","Lua":"☽","Vênus":"♀","Áries":"♈","Touro":"♉","Gêmeos":"♊","Câncer":"♋","Leão":"♌","Virgem":"♍","Júpiter":"♃","Libra":"♎","Netuno":"♆","Escorpião":"♏","Sagitário":"♐","Capricórnio":"♑","Marte":"♂","Aquário":"♒","Peixes":"♓","Sol":"☉","Plutão":"♇","Saturno":"♄"};
-const FR='<rect class="cf" x="2" y="2" width="116" height="186" rx="4"/><rect class="cl" x="7" y="7" width="106" height="176" rx="2"/>';
-const SYM=["M0,-12V14M0,-6L-5,-10M0,0L5,-4M0,6L-5,2","M-7,-6H7C7,5 3,9 0,9S-7,5 -7,-6ZM0,9V14M-5,14H5","M0,-13L3.5,5L0,9L-3.5,5ZM-7,5H7M0,9V15","M0,-6L3.5,4.9L-5.7,-1.9H5.7L-3.5,4.9ZM-8.5,0A8.5 8.5 0 1 0 8.5,0A8.5 8.5 0 1 0 -8.5,0"];
-const PIPS=[[[60,95]],[[60,60],[60,130]],[[60,50],[60,95],[60,140]],[[40,60],[80,60],[40,130],[80,130]],[[40,60],[80,60],[60,95],[40,130],[80,130]],[[40,55],[80,55],[40,95],[80,95],[40,135],[80,135]],[[40,55],[80,55],[60,75],[40,95],[80,95],[40,135],[80,135]],[[40,55],[80,55],[60,75],[40,95],[80,95],[60,115],[40,135],[80,135]],[[40,48],[80,48],[40,78],[80,78],[60,95],[40,112],[80,112],[40,142],[80,142]],[[40,48],[80,48],[60,63],[40,78],[80,78],[40,112],[80,112],[60,127],[40,142],[80,142]]];
-const cs=i=>{const m=M[i];return `<svg viewBox="0 0 120 190" role="img" aria-label="${m[1]}">${FR}<text class="cg" x="60" y="27" text-anchor="middle" font-size="14">${m[0].split(" / ")[0]}</text><circle class="rg" cx="60" cy="88" r="38"/><circle class="rd" cx="60" cy="88" r="32"/><text class="cw hb" x="60" y="103" text-anchor="middle" font-size="40">${HL[i][0]}</text><text class="cb sy" x="60" y="146" text-anchor="middle" font-size="18">${GA[m[4]]||""}\uFE0E</text><text class="cw" x="60" y="174" text-anchor="middle" font-size="8">${m[1].toUpperCase()}</text></svg>`};
-const cm=k=>{const c=MN[k],s=c.s,j=c.k;let b="";
-if(j<10)PIPS[j].forEach(p=>b+=`<g class="s${s}" transform="translate(${p[0]} ${p[1]}) scale(${j?(j>6?.8:1):2.6})"><path d="${SYM[s]}"/></g>`);
-else b=`<text class="cg sy" x="60" y="108" text-anchor="middle" font-size="58">${"♙♘♕♔"[j-10]}\uFE0E</text><g class="s${s}" transform="translate(60 142) scale(1.5)"><path d="${SYM[s]}"/></g>`;
-return `<svg viewBox="0 0 120 190" role="img" aria-label="${c.n}">${FR}<text class="cg" x="60" y="27" text-anchor="middle" font-size="13">${j<10?(j?j+1:"ÁS"):""}</text>${b}<text class="cw" x="60" y="178" text-anchor="middle" font-size="7.5">${c.n.toUpperCase()}</text></svg>`};
-const IMG="img/waite/",NS=["paus","copas","espadas","ouros"];
-const WI={};/*WI*/
-const WM={};/*WM*/
-const WB={};/*WB*/
-const imgKey=(t,i)=>t==="M"?String(i).padStart(2,"0"):NS[MN[i].s]+"-"+String(MN[i].k+1).padStart(2,"0");
-const imgSrc=(t,i,dk)=>{const k=imgKey(t,i);return dk==="m"?(WM[k]||"img/marselha/"+k+".jpg"):(WI[k]||IMG+k+".jpg")};
-const backSrc=dk=>dk==="m"?(WB.m||"img/marselha/verso.jpg"):(WB.w||"img/waite/verso.jpg");
-function fillImg(x,t,i){const mj=t==="M",nome=mj?M[i][1]:MN[i].n;
-x.innerHTML="<figure>"+(mj?cs(i):cm(i))+"<figcaption>Símbolos</figcaption></figure>";
-[["w","Waite",3],["m","Marselha",2]].forEach(([dk,cap,o])=>{const im=new Image();im.decoding="async";im.alt=nome+" ("+cap+")";
-im.onload=()=>{const f=document.createElement("figure"),c=document.createElement("figcaption");c.textContent=cap;f.style.order=o;if(dk==="w")f.className="dest";f.appendChild(im);f.appendChild(c);x.appendChild(f)};im.src=imgSrc(t,i,dk)})}
-document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS"||!d.open)return;const x=d.querySelector(".cimg");if(!x||x.firstChild)return;const mj=x.dataset.t==="M",i=+x.dataset.i;fillImg(x,x.dataset.t,i)},true);
-function redArc(n){const c=[n];while(n>22){n=[...String(n)].reduce((a,d)=>a+ +d,0);c.push(n)}return c}
-function arcBlock(titulo,digs,ctx){const soma=digs.reduce((a,d)=>a+ +d,0),c=redArc(soma),n=c[c.length-1],i=n===22?0:n,m=M[i];
-const passos=digs.join("+")+" = "+soma+(c.length>1?" → "+c.slice(1).map((v,k)=>[...String(c[k])].join("+")+" = "+v).join(" → "):"");
-return `<div class="card"><h3>${titulo}: ${m[0].split(" / ")[0]} ${m[1]}</h3><div class="cimg" data-i="${i}"></div><p class="muted">${ctx}<br>${passos}${n===22?" (22 = O Louco)":""}</p><p><span class="up">Em pé:</span> ${m[2]}.</p><p><span class="rv">Sombra:</span> ${m[3]}.</p>${dp(m[1])}</div>`}
-function arcN(digs){const soma=digs.reduce((a,d)=>a+ +d,0),c=redArc(soma),n=c[c.length-1];return{n,i:n===22?0:n,soma,c,digs}}
-function arcPassos(r){return r.digs.join("+")+" = "+r.soma+(r.c.length>1?" → "+r.c.slice(1).map((v,k)=>[...String(r.c[k])].join("+")+" = "+v).join(" → "):"")}
-function arcSum(a,b){const c=redArc(a+b),n=c[c.length-1];return{n,i:n===22?0:n,txt:a+" + "+b+" = "+(a+b)+(c.length>1?" → "+c.slice(1).map((v,k)=>[...String(c[k])].join("+")+" = "+v).join(" → "):"")}}
-function arcMini(titulo,r,txt,extra){const m=M[r.i];return `<div class="card"><h3>${titulo}: ${m[0].split(" / ")[0]} ${m[1]}</h3><p class="muted">${txt}</p><p><span class="up">Em pé:</span> ${m[2]}.</p>${extra||""}</div>`}
-function calcArc(){const g=i=>document.getElementById(i).value,v=g("an"),y=g("ay"),mo=+g("am"),b=g("ab"),o=document.getElementById("arout"),ok=/^\d{4}-\d{2}-\d{2}$/;
-if(!ok.test(v)||!/^\d{4}$/.test(y)){o.innerHTML='<p class="muted">Informe a data de nascimento e um ano com 4 dígitos.</p>';return}
-const [a,m,d]=v.split("-"),dt=d+"/"+m+"/"+a,pes=arcN([...(d+m+a)]),ano=arcN([...(d+m+y)]),alma=arcN([...(d+m)]),per=arcN([...String(+d)]);
-let h=arcBlock("Arcano pessoal",[...(d+m+a)],"Nascimento "+dt)+arcBlock("Arcano do ano "+y,[...(d+m+y)],"Dia e mês "+d+"/"+m+" + ano "+y);
-const mes=arcSum(ano.n,mo);
-h+=arcMini("Arcano da alma",alma,"Dia + mês: "+arcPassos(alma))+arcMini("Arcano da personalidade",per,"Só o dia: "+arcPassos(per))+arcMini("Arcano do mês ("+mo+"/"+y+")",mes,"Arcano do ano + mês: "+mes.txt);
-h+='<div class="card"><h3>Ciclo de 9 anos</h3><div class="tw"><table><thead><tr><th>Ano</th><th>Arcano</th><th>Tema</th></tr></thead><tbody>';
-for(let k=0;k<9;k++){const r=arcN([...(d+m+(+y+k))]),mm=M[r.i];h+="<tr><td>"+(+y+k)+"</td><td>"+mm[0].split(" / ")[0]+" "+mm[1]+"</td><td>"+mm[2].split(",")[0]+"</td></tr>"}
-h+="</tbody></table></div></div>";
-if(ok.test(b)){const [a2,m2,d2]=b.split("-"),p2=arcN([...(d2+m2+a2)]),c=arcSum(pes.n,p2.n),mc=M[c.i],love=s=>((DP[M[s.i][1]]||"").split("|")[1]||"");
-h+=arcMini("Pessoa 2: arcano pessoal",p2,"Nascimento "+d2+"/"+m2+"/"+a2+": "+arcPassos(p2))+arcMini("Arcano do casal",c,"Arcano pessoal 1 + 2: "+c.txt,"<p><b>No amor:</b> "+love(c)+"</p><p class=\"muted\">Você é "+M[pes.i][1]+" e a outra pessoa é "+M[p2.i][1]+". A combinação forma "+mc[1]+": o tema que a relação convida a viver.</p>")}
-o.innerHTML=h;
-o.querySelectorAll(".cimg").forEach(x=>fillImg(x,"M",+x.dataset.i))}
-const EL4=["Fogo","Água","Ar","Terra"];
-
-function elOf(c){const di=DECK.indexOf(c);if(di>=22)return EL4[(MN.indexOf(c)/14)|0];const a=M[di][4],f=["Áries","Leão","Sagitário"],w=["Câncer","Escorpião","Peixes"],r=["Gêmeos","Libra","Aquário"],t=["Touro","Virgem","Capricórnio"];return f.includes(a)?"Fogo":w.includes(a)?"Água":r.includes(a)?"Ar":t.includes(a)?"Terra":a==="Ar"?"Ar":di===12?"Água":di===20?"Fogo":""}
-function relEl(a,b){if(!a||!b)return"";if(a===b)return"Os dois são de "+a+": o tema se intensifica e fala a mesma língua.";const q=new Set([a,b]);return(q.has("Ar")&&q.has("Fogo"))||(q.has("Água")&&q.has("Terra"))?a+" e "+b+" se reforçam: a energia flui e uma carta alimenta a outra.":a+" e "+b+" se desafiam: há tensão, e é nela que está o trabalho a fazer."}
-const kwd=c=>(c.inv?c.r:c.u).split(",")[0].trim().toLowerCase(),cons=c=>{const di=DECK.indexOf(c);return di<22?((DP[c.n]||"").split("|")[4]||""):(((MX[(MN.indexOf(c)/14)|0]||[])[MN.indexOf(c)%14]||"").split("|")[3]||"")};
-function cbFig(c,di){const mj=di<22,k=mj?di:di-22;return `<figure><div class="${c.inv?"rot":""}">${mj?cs(di):cm(k)}</div><figcaption>${c.n}${c.inv?" (inv.)":""}</figcaption></figure>`}
-function combinar(){const g=id=>document.getElementById(id),i=+g("cb1").value,j=+g("cb2").value,o=g("cbout");if(i===j){o.innerHTML='<p class="muted">Escolha duas cartas diferentes.</p>';return}
-const A={...DECK[i],inv:g("ci1").checked},B={...DECK[j],inv:g("ci2").checked},ma=i<22,mb=j<22,t=[],ea=elOf(DECK[i]),eb=elOf(DECK[j]);
-const cl=CL.find(x=>(x[0]===i&&x[1]===j)||(x[0]===j&&x[1]===i));if(cl&&!A.inv&&!B.inv)t.push("<p><b>Combinação clássica:</b> "+cl[2]+"</p>");
-t.push("<p><b>Cenário:</b> "+kwd(A)+" ("+A.n+(A.inv?", invertida":"")+") encontra "+kwd(B)+" ("+B.n+(B.inv?", invertida":"")+").</p>");
-let papel="";
-if(ma&&mb)papel="Dois Arcanos Maiores: o assunto é maior que o dia a dia, um tema de vida.";
-else if(ma!==mb){const mm=ma?A:B,nn=ma?B:A,si=(MN.indexOf(DECK[ma?j:i])/14)|0;papel="O Maior ("+mm.n+") dá o tema; o Menor ("+nn.n+") mostra como ele aparece na prática, na área de "+SMN[si]+"."}
-else{const a=MN.indexOf(DECK[i]),b=MN.indexOf(DECK[j]),sa=(a/14)|0,sb=(b/14)|0,ka=a%14,kb=b%14;
-if(sa===sb)papel="Mesmo naipe: a área de "+SMN[sa]+" ganha força.";else papel=SPR[[Math.min(sa,sb),Math.max(sa,sb)].join("-")];
-if(ka===kb&&ka<10)papel+=" Números iguais reforçam o tema "+NT[ka]+".";else if(ka<10&&kb<10)papel+=" Fases diferentes: "+NT[ka]+" e "+NT[kb]+".";else if(ka>=10||kb>=10)papel+=" Há figura da corte: uma pessoa ou atitude está envolvida."}
-t.push("<p><b>Papel das cartas:</b> "+papel+"</p>");
-const re=relEl(ea,eb);if(re)t.push("<p><b>Elementos:</b> "+re+"</p>");
-[A,B].forEach(c=>{if(c.inv)t.push("<p><b>"+c.n+" invertida:</b> "+c.r+".</p>")});
-t.push("<p><b>Conselhos lado a lado:</b><br>"+A.n+": "+cons(DECK[i])+"<br>"+B.n+": "+cons(DECK[j])+"</p>");
-o.innerHTML='<div class="card"><div class="pair">'+cbFig(A,i)+cbFig(B,j)+"</div>"+t.join("")+'<p class="muted">Leitura montada automaticamente a partir dos significados do app. Use como ponto de partida.</p></div>'}
-function parAleatorio(){const a=shuf(DECK).slice(0,2);document.getElementById("cb1").value=DECK.indexOf(a[0]);document.getElementById("cb2").value=DECK.indexOf(a[1]);combinar()}
-[["cb1"],["cb2"]].forEach(([id])=>{let h='<optgroup label="Arcanos Maiores">';DECK.forEach((c,k)=>{if(k===22)h+='</optgroup><optgroup label="Paus">';else if(k>22&&(k-22)%14===0)h+='</optgroup><optgroup label="'+["Paus","Copas","Espadas","Ouros"][(k-22)/14]+'">';h+='<option value="'+k+'">'+c.n+"</option>"});document.getElementById(id).innerHTML=h+"</optgroup>"});
-document.getElementById("cb2").value=1;
-document.getElementById("ay").value=new Date().getFullYear();document.getElementById("am").value=new Date().getMonth()+1;
-drawD();
-window.addEventListener("storage",e=>{if(e.key===K||e.key===null)drawD()});
-document.querySelectorAll("section>h2").forEach(h=>h.insertAdjacentHTML("afterend",'<div class="astronomical-divider" aria-hidden="true">✦ . * . ⟡ . * . ✦</div>'));
-go(location.hash.slice(1),true);
-</script>
 <script src="pwa.js"></script>
 </body>
 </html>
